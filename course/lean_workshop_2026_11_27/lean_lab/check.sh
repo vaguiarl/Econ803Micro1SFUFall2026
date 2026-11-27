@@ -35,6 +35,8 @@ run_lean() {
   lake env bash -c 'export LEAN_PATH="$1:${LEAN_PATH:-}"; shift; exec lean "$@"' _ "$build_dir" --root="$lab_dir" "$@"
 }
 run_lean -o "$build_dir/HouseholdSupplied.olean" "$lab_dir/HouseholdSupplied.lean"
+run_lean -o "$build_dir/LindahlDemo.olean" "$lab_dir/LindahlDemo.lean"
+run_lean "$lab_dir/LindahlExercise.lean"
 run_lean -o "$build_dir/CollectiveStarter.olean" "$lab_dir/CollectiveStarter.lean"
 run_lean -o "$build_dir/BoundarySupplied.olean" "$lab_dir/BoundarySupplied.lean"
 run_lean -o "$build_dir/BargainingBoundaryStarter.olean" "$lab_dir/BargainingBoundaryStarter.lean"
@@ -85,5 +87,5 @@ LEAN
   run_lean "$build_dir/BoundarySubmissionCheck.lean"
   echo "Boundary submission theorem types, excluded endpoint, and printed dependencies checked."
 else
-  echo "Setup passed. For completed exercises use --submission or --boundary-submission."
+  echo "Setup passed. For the Lindahl exercise, compile all three uncommented proofs. The optional private goods and boundary labs use --submission and --boundary-submission."
 fi

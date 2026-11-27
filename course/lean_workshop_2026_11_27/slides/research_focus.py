@@ -43,7 +43,11 @@ new=[
  {'title':'Build and publish your proof','items':['Use the pinned Lean 4.35.0 and MathEconLib revision.','Run the startup check, then the completed boundary submission check.','Inspect the exact theorem statements and printed axiom dependencies.','Commit your proof and explanation to your own repository, then push.'],'caption':'A compiling unsolved starter establishes setup, not completion','notes':'The README gives exact commands including --boundary-submission. Keep .lake and credentials out of Git. Students use their own repository or authorized fork, not the instructor’s main branch.'},
  {'title':'What the theorem does and does not establish','items':['The explicit supporting-certificate boundary claim has a checked proof.','Positive-price regular utility envelopes provide the sufficient economic model.','The converse economic support argument is documented separately.','Literature novelty, statistical inference, and empirical relevance remain separate questions.'],'notes':'This slide states verification boundaries needed for a PhD audience. It does not downgrade the mathematical result. We have not established a literature-first claim, run a data application, or kernel checked the whole general dual theorem.'},
 ]
-final=d[:14]+d[16:20]+new+json.loads((R/'matching.json').read_text())
+research = d[12:14] + d[16:20] + new
+research[0]['title'] = 'Optional research: variation in bargaining weights'
+research[1]['title'] = 'The research model uses private goods'
+next(slide for slide in research if slide['title']=='The in class research lab')['title']='Optional research exercise'
+final = d[:12] + json.loads((R/'lindahl.json').read_text()) + json.loads((R/'matching.json').read_text()) + research
 for s in final:
  if 'code' in s:s['code']=s['code'].replace('\\n','\n')
 (R/'content_research.json').write_text(json.dumps(final,ensure_ascii=False,indent=2)+'\n')

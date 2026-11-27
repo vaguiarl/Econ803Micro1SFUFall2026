@@ -31,6 +31,15 @@ an incompatible toolchain. It checks the supplied modules and both student
 starters; `lake build` checks the standalone package targets. No instructor
 solution is included here.
 
+## Main household exercise
+
+Both people use the same hours of heating. Give each person a private consumption budget and a personalized price per hour. Once the two prices add to the market price, their individual Afriat support inequalities can be added to prove household efficiency.
+
+1. Work through the [heating worksheet](https://github.com/vaguiarl/Econ803Micro1SFUFall2026/blob/main/course/lean_workshop_2026_11_27/Lindahl_Household_Lab.pdf).
+2. After the initial build, run `lake env lean LindahlDemo.lean`. The statement `LindahlDemo.Example.both_dates_efficient` covers all feasible alternatives at either date.
+3. Open [LindahlExercise.lean](LindahlExercise.lean). Move the three example declarations out of their comments, give each a proof, and run `lake env lean LindahlExercise.lean`. A fresh starter compiles because its exercises are commented. Submit the three active proofs and explain where the market price enters your argument.
+4. Push the proof and explanation to your own repository.
+
 ## A three by three matching demonstration
 
 Open [MatchingDemo.lean](MatchingDemo.lean) in this folder or run:
@@ -47,7 +56,7 @@ This file uses only Lean's standard library. The three printed lists give the pa
 
 In the second run, the interview assignment is stable on the final screens. B and X would both switch if X were available to B. The theorem `primitive_block` checks that pair directly. The example takes the sequence of screens as given and illustrates how LA-DA updates tentative assignments in [my paper with Dian Hong, *The Attention Cost of Stable Matching*](https://arxiv.org/abs/2609.09693).
 
-## Bargaining-boundary lab: new theorem exercise
+## Optional research exercise on bargaining weights
 
 Start with `BargainingBoundaryStarter.lean`. `BoundarySupplied.lean` provides
 strictly positive three-date data, the exact expenditure-gap identities, and a
@@ -97,7 +106,7 @@ The exercise makes no historical novelty claim and uses no empirical household
 data. Formal certificate results alone do not establish the converse for every
 possible household utility representation.
 
-## Classical collective Afriat lab: 50–75 minutes
+## Optional private goods collective Afriat exercise
 
 `AfriatDemo.lean` demonstrates the author's ordinary finite Afriat theorem.
 `HouseholdSupplied.lean` supplies the envelope construction, positive scalarization,

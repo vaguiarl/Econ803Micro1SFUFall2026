@@ -1,0 +1,94 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,microtype,amsmath,amssymb,booktabs,array,enumitem,xcolor,fancyhdr}
+\usepackage[margin=.9in,top=.78in,bottom=.82in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage[colorlinks=true,allcolors=teal!70!black,pdfauthor={Victor Aguiar},pdftitle={An efficient household with one shared good}]{hyperref}
+\definecolor{ink}{HTML}{193C4C}
+\definecolor{accent}{HTML}{006A69}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} ECON 803\quad Microeconomic Theory I}
+\fancyhead[R]{\small\sffamily\color{ink} Victor Aguiar}
+\fancyfoot[L]{\small\sffamily\color{accent} Collective household lab}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist[enumerate]{leftmargin=1.65em,itemsep=6pt,topsep=4pt}
+\newcommand{\parttitle}[1]{\par\smallskip{\large\sffamily\bfseries\color{accent}#1}\par}
+\newcommand{\A}{\mathrm A}\newcommand{\B}{\mathrm B}
+\begin{document}
+{\huge\sffamily\bfseries\color{ink} An efficient household with one shared good}\par
+A and B share an apartment. Each consumes personal goods. Both enjoy every hour of heating in the living room. Can their choices be Pareto efficient even if they value an extra hour differently?
+
+\parttitle{1\quad Divide the price of heat}
+Write $c_i\ge 0$ for member $i$'s private consumption, measured in dollars, and $Q\ge 0$ for hours of heat. Member $i$ has utility $u_i(c_i,Q)$. The same $Q$ enters both utilities. The household buys each hour once at price $P$ and has income $M$. Its budget is
+\[
+ c_{\A}+c_{\B}+P Q\le M.
+\]
+A \textbf{Lindahl price} $\pi_i$ is a personalized unit price for the shared good. An additional hour costs A $\pi_{\A}$ and B $\pi_{\B}$ in their respective supporting budgets. The prices must satisfy $\pi_{\A}+\pi_{\B}=P$. The implied budget for member $i$ at date $t$ is $m_{it}=c_{it}+\pi_{it}Q_t$. At these prices, each member maximizes $u_i(c,q)$ subject to $c+\pi_{it}q\le m_{it}$. Both members must demand the same $Q_t$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}c@{\hspace{11pt}}rrrrr@{\hspace{16pt}}rr@{\hspace{16pt}}rr@{}}
+\toprule
+ & \multicolumn{5}{c}{\textsf{Given quantities and market data}} &
+ \multicolumn{4}{c}{\textsf{Proposed witnesses}}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-10}
+Date & $c_{\A t}$ & $c_{\B t}$ & $Q_t$ & $P_t$ & $M_t$ & $\pi_{\A t}$ & $\pi_{\B t}$ & $U_{\A t}$ & $U_{\B t}$\\
+\midrule
+1 & 4 & 3 & 1 & 5 & 12 & 3 & 2 & 7 & 5\\
+2 & 4 & 3 & 3 & 2 & 13 & 1 & 1 & 11 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $U_{it}$ is a candidate level for $u_i(c_{it},Q_t)$. The analyst is given both private amounts in this exercise. The prices $\pi_{it}$ and levels $U_{it}$ are proposed as one possible explanation of those observations.
+
+\begin{enumerate}
+\item Compute $m_{\A t}$ and $m_{\B t}$ at each date. Show why $m_{\A t}+m_{\B t}=M_t$ even though both members enjoy all $Q_t$ hours.
+\item Set each Afriat multiplier $\lambda_{it}=1$. Check each member's support inequality first using date 1 prices to evaluate date 2, then reversing the dates:
+\[
+ U_{is}-U_{it}\le (c_{is}-c_{it})+\pi_{it}(Q_s-Q_t).
+\]
+Write your two checks as a lower and an upper bound on $U_{i2}-U_{i1}$. Which price gives the upper bound? Why do the inequalities for $s=t$ hold automatically?
+\end{enumerate}
+\medskip
+{\small\sffamily\color{accent} Record your checks}\par
+\renewcommand{\arraystretch}{1.65}
+\begin{tabular}{@{}l@{\qquad}ll@{}}
+ & \textsf{First date} & \textsf{Second date}\\
+Member budgets &
+$(m_{\A1},m_{\B1})=(\rule{1cm}{.3pt},\rule{1cm}{.3pt})$ &
+$(m_{\A2},m_{\B2})=(\rule{1cm}{.3pt},\rule{1cm}{.3pt})$\\
+\end{tabular}\par
+\smallskip
+A's utility change:\quad $\rule{1cm}{.3pt}\ \le\ U_{\A2}-U_{\A1}\ \le\ \rule{1cm}{.3pt}$.\par
+B's utility change:\quad $\rule{1cm}{.3pt}\ \le\ U_{\B2}-U_{\B1}\ \le\ \rule{1cm}{.3pt}$.
+\newpage
+\parttitle{2\quad Prove Pareto efficiency}
+Use the same two utility functions at both dates:
+\begin{align*}
+ u_{\A}(c,Q)&=c+\min\{3Q,\ Q+4\},\\
+ u_{\B}(c,Q)&=c+\min\{2Q,\ Q+2\}.
+\end{align*}
+Each function is the lower envelope of two affine supports. This is the construction in Afriat's theorem applied to each member's personalized prices.
+
+\begin{enumerate}[resume]
+\item Evaluate the utilities at the observed allocations. For each member, identify which line attains the minimum at $Q=1$ and at $Q=3$. Read the corresponding Lindahl price from its slope.
+\item Fix either date $t$. Allow any alternative allocation $(c'_{\A},c'_{\B},Q')\ge 0$ with $c'_{\A}+c'_{\B}+P_t Q'\le M_t$. Write $\Delta u_i=u_i(c'_i,Q')-u_i(c_{it},Q_t)$. Use the line supporting $u_i$ at date $t$ to show
+\[
+ \Delta u_i\le c'_i-c_{it}+\pi_{it}(Q'-Q_t).
+\]
+Add the two inequalities. Use the price sum and the household budget to bound $\Delta u_{\A}+\Delta u_{\B}$. Could one member gain strictly while the other is at least as well off? Explain in one sentence. Allow the household to change its division of private spending.
+\end{enumerate}
+
+\parttitle{3\quad Check your argument in Lean}
+Open \texttt{lean\_lab} in the \href{https://github.com/vaguiarl/Econ803Micro1SFUFall2026/tree/main/course/lean_workshop_2026_11_27}{ECON 803 workshop}. Run the supplied demonstration with
+\begin{center}\ttfamily lake env lean LindahlDemo.lean\end{center}
+Then open \texttt{LindahlExercise.lean}. Use your answer to question 4 to complete the student proof and compile the file. Point to the step where Lean uses the price sum. State why your theorem applies to every feasible alternative in its hypotheses.
+
+\textbf{Prompt for Codex.} \emph{Read my theorem statement and the supplied definitions. Explain each hypothesis in the heating example. Help me formalize my addition of the two inequalities, then compile my proof with the stated hypotheses and conclusion.}
+
+Commit your completed proof and a short economic explanation to your own repository. Push your commit and retain its link.
+
+\smallskip\hrule\smallskip
+{\small\textsf{Reading.} \href{https://www.economics.ox.ac.uk/publication/507123/repec}{Browning and Chiappori (1998)} develop the household efficiency model. \href{https://doi.org/10.1111/j.1468-0262.2006.00757.x}{Cherchye, De Rock, and Vermeulen (2007)} give its revealed preference characterization, allowing public consumption and externalities.}
+\end{document}

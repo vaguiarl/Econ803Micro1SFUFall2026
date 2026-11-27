@@ -21,7 +21,7 @@ def main():
     if not all(p.is_file() for p in frames):
         parser.error(f'Expected reviewed slide-1.png through slide-{slide_count}.png.')
     pdf = canvas.Canvas(str(args.output), pagesize=(960, 540), pageCompression=1)
-    pdf.setTitle('Lean, MathEconLib, and Household Bargaining')
+    pdf.setTitle('Lean and the Collective Household')
     pdf.setAuthor('Victor Aguiar')
     pdf.setSubject('ECON 803 research lecture and Lean lab, November 27, 2026')
     for frame in frames:

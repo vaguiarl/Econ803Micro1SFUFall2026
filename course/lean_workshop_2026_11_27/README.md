@@ -2,25 +2,15 @@
 
 ECON 803, November 27, 2026. Victor Aguiar.
 
-The class develops an explicit household bargaining boundary theorem, using our Afriat implementation in MathEconLib. The mathematical statement has an independently audited proof and a compiled Lean reference. Its historical originality remains under review.
+The main exercise starts with a couple choosing private consumption and hours of heating for their home. Use Afriat’s theorem at each member’s personalized prices, then prove that the observed choices are Pareto efficient. The example supplies a candidate split of the heating price at each date. The papers by Cherchye, De Rock, and Vermeulen also study how to test for admissible splits when they are unobserved.
 
 ## Class materials
 
-- [Lecture slides](ECON803_Lean_Household_Bargaining_Slides.pdf)
-- [Three by three market in Lean](lean_lab/MatchingDemo.lean) for slides 35 to 39. Run `lean MatchingDemo.lean` in the lean_lab folder.
-- [Research lab worksheet](Household_Bargaining_Lab.pdf)
-- [Download the student Lean project](ECON803_Household_Lean_Starter.zip)
-- [Read the project setup and proof targets](lean_lab/README.md)
-
-The complete instructor proof and working research note are separate from these student materials. No student records or private instructor files belong here.
-
-## The theorem we investigate
-
-For any real threshold c >= 1, three observations of a household can have compatible supporting weight dispersion at most R exactly when R > c. The example uses three private goods, strictly positive prices and quantities, and constant equal member expenditure.
-
-The core exercise uses c = 1. Every strictly positive variation tolerance is feasible, yet exact constant supporting weights are impossible. Students first derive two cycle inequalities, then verify a family of Afriat certificates and combine the arguments in Lean. The extension realizes an arbitrary open threshold. We do not claim that three goods are minimal.
-
-The minimum is attained with at most two observations. That observation minimality argument has a conventional proof, separate from the kernel checked construction.
+- [Lecture slides](ECON803_Lean_Household_Bargaining_Slides.pdf). Slides 14 to 20 develop the collective household model.
+- [In class worksheet on Lindahl prices](Lindahl_Household_Lab.pdf), [student exercise](lean_lab/LindahlExercise.lean), and [verified demonstration](lean_lab/LindahlDemo.lean).
+- [Three by three matching demonstration](lean_lab/MatchingDemo.lean) for slides 21 to 25.
+- [Download the student Lean project](ECON803_Household_Lean_Starter.zip) or [read the project setup](lean_lab/README.md).
+- [Optional research worksheet on bargaining weights](Household_Bargaining_Lab.pdf) for the appendix beginning on slide 26. This extension uses private goods and studies whether a bound on bargaining weight variation is attained.
 
 ## Before class
 
@@ -34,16 +24,10 @@ These commands check setup and supplied modules. They deliberately do not certif
 
 ## During class
 
-1. Work through Part I of the worksheet on paper.
-2. Complete BargainingBoundaryStarter.lean one lemma at a time.
-3. Run the completed proof check and save its output:
-
-       ./check.sh --boundary-submission > check_output.txt
-
-4. Explain both directions and the exact quantifiers in proof_explanation.md.
-5. Push the completed project to your own repository and retain its commit URL.
-
-The untouched starter passes setup and fails the completed proof check. Keep the supplied modules, checker, theorem names, and propositions unchanged.
+1. Use the heating worksheet to check both members’ personalized budgets and Afriat inequalities by hand.
+2. Read LindahlDemo.lean and complete the three commented proofs in LindahlExercise.lean.
+3. Check the active proofs with `lake env lean LindahlExercise.lean`. Explain why adding the two support inequalities rules out every feasible Pareto improvement.
+4. Push your proof and explanation to your own repository. The instructions below start from the student ZIP.
 
 ## Starting your own repository from the ZIP
 
@@ -68,6 +52,8 @@ The full general circulation alternative, the value function necessity bridge, a
 Primary references:
 
 - [MathEconLib source](https://github.com/matheconlib/matheconlib)
+- [Browning and Chiappori (1998), Efficient Intra-Household Allocations](https://doi.org/10.2307/2999616)
+- [Cherchye, De Rock, and Vermeulen (2011), Testing and Sharing Rule Recovery](https://doi.org/10.1093/restud/rdq018)
 - [Afriat (1967)](https://doi.org/10.2307/2525382)
 - [Cherchye, De Rock, and Vermeulen (2007)](https://doi.org/10.1111/j.1468-0262.2006.00757.x)
 - [Cherchye, De Rock, and Vermeulen (2010)](https://doi.org/10.1016/j.jet.2009.11.001)
@@ -75,14 +61,14 @@ Primary references:
 
 ## Source files
 
-The worksheet has editable LaTeX source. Lecture content and notes are in slides/content_research.json. Typeset mathematical assets retain their .tex sources. The slides/add_slides.mjs callback authors the editable live presentation through Artifact Sessions.
+Both worksheets have editable LaTeX source. Lecture content and notes are in slides/content_research.json. Typeset mathematical assets retain their .tex sources. The slides/add_slides.mjs callback authors the editable live presentation through Artifact Sessions.
 
 The content pipeline is:
 
     python3 slides/build_content.py
     python3 slides/extend_household_garp.py
     python3 slides/research_focus.py
-    latexmk -pdf -interaction=nonstopmode -halt-on-error Household_Bargaining_Lab.tex
+    latexmk -pdf -interaction=nonstopmode -halt-on-error Lindahl_Household_Lab.tex Household_Bargaining_Lab.tex
 
 The mathematical source pipeline requires a TeX installation and Poppler. Students can use the ready PDF and starter ZIP without regenerating the slides.
 

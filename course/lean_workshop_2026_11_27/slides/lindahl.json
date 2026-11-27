@@ -1,0 +1,77 @@
+[
+  {
+    "title": "Two people choose how much to heat their home",
+    "items": [
+      "A and B each choose private consumption, c(A) and c(B), measured in dollars. Both enjoy the same level of heating, Q.",
+      "With income M and a market price P per unit of heating, the household can afford c(A) + c(B) + PQ ≤ M.",
+      "An allocation is Pareto efficient if no affordable alternative makes one person better off while leaving the other at least as well off."
+    ],
+    "caption": "The collective model takes household efficiency as its starting point.",
+    "notes": "All quantities are nonnegative. Private numeraire consumption is assignable, and each person's utility depends on their own private consumption and the shared Q. The unit of heating could be one more hour of heat. Browning and Chiappori (1998), https://doi.org/10.2307/2999616 ."
+  },
+  {
+    "title": "One market price, two Lindahl prices",
+    "items": [
+      "Suppose another hour of heating costs $5. At the chosen allocation, A values that hour at $3 and B at $2.",
+      "Call their personalized prices π(A) and π(B). They add up to the market price P. Both people consume the same Q hours.",
+      "At the observed allocation, assign member i a budget mᵢ = cᵢ + πᵢQ. Their two personalized budgets add up to household expenditure."
+    ],
+    "caption": "Each member maximizes uᵢ(c, q) subject to c + πᵢq ≤ mᵢ. Both choose the same Q.",
+    "notes": "Under interior differentiable preferences the personalized price equals the marginal willingness to pay in numeraire units. With a kink, use a supporting price. These prices are candidate decompositions, and payments need not actually be billed separately."
+  },
+  {
+    "title": "Can these prices support both choices?",
+    "kind": "table",
+    "values": [
+      ["Date", "Private (A, B)", "Heating Q", "Price P", "π(A)", "π(B)"],
+      ["1", "(4, 3)", "1", "5", "3", "2"],
+      ["2", "(4, 3)", "3", "2", "1", "1"]
+    ],
+    "items": [
+      "Date 1. A’s personalized budget is 7 and B’s is 5. Together they spend 12.",
+      "Date 2. A’s budget is 7 and B’s is 6. Together they spend 13."
+    ],
+    "caption": "The final two columns give a proposed split for students to test.",
+    "notes": "At date 2 the common Q is 3, not 3 per person added together. Market spending on heating is 2 × 3 = 6. Under aggregate data the personalized prices and often the private quantities must be found rather than given. Cherchye, De Rock, and Vermeulen (2007, 2011), https://doi.org/10.1111/j.1468-0262.2006.00757.x and https://doi.org/10.1093/restud/rdq018 ."
+  },
+  {
+    "title": "Run Afriat’s test twice",
+    "items": [
+      "For member i, use the bundle (cᵢ, Q) and the price vector (1, πᵢ). The same Afriat inequality from the consumer problem now applies to each member.",
+      "Try multipliers of one at both dates. Private consumption stays fixed and heating rises by two units.",
+      "At date 1 prices, A’s utility gain can be at most 3 × 2 = 6. At date 2 prices, the reverse comparison says the gain must be at least 1 × 2 = 2.",
+      "A’s proposed gain is 11 − 7 = 4. For B the bounds are 2 and 4, and the proposed gain is 8 − 5 = 3."
+    ],
+    "notes": "Write U_is − U_it ≤ λ_it [(c_is − c_it) + π_it (Q_s − Q_t)]. The two distinct dates yield a forward and a reverse inequality for each member. The diagonal comparisons are identities. The utility levels and multipliers are witnesses. This is the supplied-price classroom specialization of the collective revealed preference argument."
+  },
+  {
+    "title": "From two observations to every affordable alternative",
+    "items": [
+      "The Afriat envelope gives A the utility c + min(3Q, Q + 4). It gives B the utility c + min(2Q, Q + 2).",
+      "At each date the envelope touches the observed utility. Its support bounds the gain by the change in personalized spending.",
+      "Try adding one hour of heat at date 1. Both people enjoy it. Their two support bounds charge 3 + 2 = 5, exactly what the household pays."
+    ],
+    "caption": "The support inequalities apply to any proposed allocation, including choices outside the data.",
+    "notes": "For arbitrary feasible alternatives, write Δu_i ≤ Δc_i + π_it ΔQ in this numerical example. At both dates the observed utility lies on the corresponding affine support. This bound also applies if Q falls. In the general Afriat argument divide each bound by its positive multiplier before adding."
+  },
+  {
+    "title": "Why the household allocation is efficient",
+    "items": [
+      "Start at either observed date. Let Δ denote an alternative allocation minus the observed one. Both members experience the same ΔQ.",
+      "Add the two support inequalities. In this example, Δu(A) + Δu(B) ≤ Δc(A) + Δc(B) + (π(A) + π(B))ΔQ.",
+      "The right side is the change in household spending. It is at most zero for an affordable alternative because the observed allocation exhausts the budget.",
+      "A Pareto improvement would make the left side strictly positive. That contradiction proves efficiency."
+    ],
+    "notes": "The proof covers every feasible nonnegative reallocation of private goods and the shared good. For general λ_it>0 the left side becomes Δu_A/λ_At + Δu_B/λ_Bt. Each positive reciprocal preserves the strict improvement. No comparison of interpersonal utility levels is required."
+  },
+  {
+    "title": "In class, prove the household step in Lean",
+    "items": [
+      "By hand, recover B’s date 1 Lindahl price and verify both members’ utility gains against the two date comparisons.",
+      "Open LindahlExercise.lean. Give Codex the price identity, both support inequalities, and the household budget. Have it explain how to combine them.",
+      "Compile your proof. In one sentence, explain why a feasible Pareto improvement would violate the bound. Push your proof and explanation to your repository."
+    ],
+    "caption": "Lindahl_Household_Lab.pdf   ·   LindahlExercise.lean   ·   LindahlDemo.lean",
+    "notes": "Use the Lindahl household worksheet. Students can read the verified demo to connect the finite certificate to global efficiency. For applications with hidden price and quantity splits, see Cherchye, De Rock, and Vermeulen (2011), https://doi.org/10.1093/restud/rdq018 ."
+  }
+]
