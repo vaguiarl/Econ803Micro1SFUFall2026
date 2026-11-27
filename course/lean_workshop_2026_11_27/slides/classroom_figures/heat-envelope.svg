@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="236" viewBox="0 0 480 236" role="img" aria-labelledby="title desc">
+  <title id="title">Value of shared heat for A and B</title>
+  <desc id="desc">A receives min(3Q, Q+4) and B receives min(2Q, Q+2). Both curves kink at two hours. At that point A receives 6 and B receives 4.</desc>
+  <rect width="480" height="236" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#152F33">
+    <text x="18" y="21" font-size="16" font-weight="bold">Value of heat</text>
+    <g stroke="#D7DEDC" stroke-width="1">
+      <path d="M49 152H346 M49 115H346 M49 78H346 M49 41H346"/>
+      <path d="M197 189V64" stroke="#798D89" stroke-dasharray="4 4"/>
+    </g>
+    <path d="M49 32V189H353" fill="none" stroke="#526762" stroke-width="1.6"/>
+    <g font-size="14" fill="#465C56" text-anchor="end">
+      <text x="40" y="156">2</text><text x="40" y="119">4</text><text x="40" y="82">6</text><text x="40" y="45">8</text>
+    </g>
+    <g font-size="14" fill="#465C56" text-anchor="middle">
+      <text x="49" y="209">0</text><text x="123" y="209">1</text><text x="197" y="209" font-weight="bold">2</text><text x="271" y="209">3</text><text x="345" y="209">4</text>
+    </g>
+    <text x="347" y="228" text-anchor="end" font-size="15">Shared hours Q</text>
+    <path d="M49 189L197 78L345 41" fill="none" stroke="#006B61" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M49 189L197 115L345 78" fill="none" stroke="#B74B35" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="197" cy="78" r="4.5" fill="#006B61" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="197" cy="115" r="4.5" fill="#B74B35" stroke="#fff" stroke-width="1.4"/>
+    <text x="355" y="46" fill="#006B61" font-size="16" font-weight="bold">A</text>
+    <text x="355" y="83" fill="#B74B35" font-size="16" font-weight="bold">B</text>
+    <text x="255" y="146" font-size="14" fill="#465C56">Beyond two hours,</text>
+    <text x="255" y="164" font-size="14" fill="#465C56">each gains 1 per hour.</text>
+  </g>
+</svg>

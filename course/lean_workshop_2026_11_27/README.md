@@ -16,6 +16,8 @@ Two people consume the same hours of heat. The worked example explains how indiv
 
 The four editor screenshots use a short copy of the theorem in `FirstProof.lean`. Follow the cursor through the [initial goal](slides/lean_screens/01-goal.png), the [remaining inequality](slides/lean_screens/02-apply.png), a [type mismatch](slides/lean_screens/03-error.png), and the [completed proof](slides/lean_screens/04-done.png).
 
+For board work, slide 10 prices both purchases on the same [budget diagram](slides/classroom_figures/afriat-budgets.svg). Slide 22 plots [both members’ utility from heat](slides/classroom_figures/heat-envelope.svg). Slide 25 locates the equal price split on the [GARP diagram](slides/classroom_figures/two-date-garp.svg). Slides 28 and 30 let students trace individual offers and compare what happens when an earlier application is erased.
+
 ## Before class
 
 Install Lean through the [official installation guide](https://lean-lang.org/install/). Use VS Code and the Lean extension, or let Codex work in the supplied project. Open the lean_lab folder as the project root. Git, Lean/elan, and Python 3 are needed for the supplied checks.
@@ -65,7 +67,7 @@ Primary references:
 
 ## Source files
 
-The worksheets have editable LaTeX sources. Lecture content and notes are in slides/content_research.json. Typeset mathematical assets retain their .tex sources. The slides/add_slides.mjs callback authors the editable live presentation through Artifact Sessions.
+The worksheets have editable LaTeX sources. Lecture statements and speaker notes are in `slides/content_research.json`. The three `slides/classroom_*.json` files supply the worked examples. The four teaching diagrams are in `slides/classroom_figures/`. Typeset mathematical assets retain their .tex sources. `slides/classroom_layout.mjs` draws each slide in the editable presentation, and `slides/add_slides.mjs` uses the same layout when adding slides.
 
 The content pipeline is:
 
@@ -76,4 +78,4 @@ The content pipeline is:
 
 The mathematical source pipeline requires a TeX installation and Poppler. Students can use the ready PDF and starter ZIP without regenerating the slides.
 
-The PDF archive preserves the reviewed live slide renders at 2560 by 1440 pixels. The presentation retains editable text, tables, charts, speaker notes, and mathematical source assets. To rebuild the archive from a fresh set of reviewed renders, use slides/archive_pdf.py with the render directory and output PDF path; this step requires ReportLab.
+The PDF preserves the reviewed slides at 2560 by 1440 pixels and includes searchable slide text, Lean code blocks, and table entries. The editable presentation also contains speaker notes. To rebuild the PDF, pass the directory of PNG renders and matching layout JSON files, followed by the output PDF path, to `slides/archive_pdf.py`. The script uses ReportLab.

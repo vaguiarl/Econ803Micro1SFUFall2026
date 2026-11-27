@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="236" viewBox="0 0 480 236" role="img" aria-labelledby="title desc">
+  <title id="title">Two date GARP expenditure gaps</title>
+  <desc id="desc">The horizontal axis is the alternative minus chosen expenditure at date one; the vertical axis uses date two prices. The southwest quadrant and its two negative boundary rays violate GARP, except the origin. The equal split produces minus one half on each axis.</desc>
+  <rect width="480" height="236" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#152F33">
+    <rect x="50" y="102" width="164" height="102" fill="#F9E3DD"/>
+    <path d="M49 102H386 M214 204V30" fill="none" stroke="#536660" stroke-width="1.6"/>
+    <path d="M384 98L392 102L384 106 M210 33L214 25L218 33" fill="#536660"/>
+    <path d="M50 102H214V204" fill="none" stroke="#B74B35" stroke-width="3"/>
+    <g font-size="15" font-weight="bold">
+      <text x="227" y="28">Date 2 gap</text>
+      <text x="380" y="123" text-anchor="end">Date 1 gap</text>
+    </g>
+    <path d="M219 97L253 65H264" stroke="#006B61" stroke-width="1.6" fill="none"/>
+    <text x="271" y="69" font-size="16" font-weight="bold" fill="#006B61">Both zero · pass</text>
+    <circle cx="214" cy="102" r="5.5" stroke="#006B61" stroke-width="2.5" fill="#fff"/>
+    <circle cx="152" cy="141" r="4.5" fill="#B74B35"/>
+    <text x="146" y="136" text-anchor="end" font-size="14" fill="#783323">(−½, −½)</text>
+    <text x="68" y="176" font-size="18" font-weight="bold" fill="#903A28">GARP fails</text>
+    <text x="230" y="180" font-size="14">Red boundaries fail too.</text>
+    <text x="50" y="225" font-size="14" fill="#465C56">A negative gap makes the other bundle strictly cheaper.</text>
+  </g>
+</svg>

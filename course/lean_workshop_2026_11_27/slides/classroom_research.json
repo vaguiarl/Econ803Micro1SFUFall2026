@@ -1,0 +1,170 @@
+{
+  "32": {
+    "heading": "What does the bound measure?",
+    "lines": [
+      "R = 1 requires one relative weight across all dates.",
+      "R = 1.05 allows a difference of up to 5% of the smallest ratio.",
+      "How tightly can this household’s observations bound variation?"
+    ]
+  },
+  "33": {
+    "heading": "A transfer the household can afford",
+    "lines": [
+      "At date 1, good 2 costs 1. Move one unit from B to A.",
+      "A spends 9 and B spends 7. Together they still spend 16.",
+      "The household budget admits this alternative."
+    ]
+  },
+  "34": {
+    "heading": "Why the envelope fits an observation",
+    "lines": [
+      "At xᵢᵗ the support from date t equals Uᵢᵗ.",
+      "Every other date’s support at xᵢᵗ is at least Uᵢᵗ.",
+      "Taking the minimum therefore recovers the observed utility level."
+    ]
+  },
+  "35": {
+    "heading": "Put the weights on a common scale",
+    "lines": [
+      "Suppose λᴬ = 2 and λᴮ = 1 at one date.",
+      "The welfare weights are 1/2 and 1.",
+      "Normalizing them to sum to one gives 1/3 and 2/3."
+    ]
+  },
+  "36": {
+    "heading": "Follow one dollar through the proof",
+    "lines": [
+      "Moving a dollar from B to A changes expenditure by +1 and −1.",
+      "The common price vector lets us add the two changes.",
+      "Their sum is zero, so the weighted utility gain is at most zero."
+    ]
+  },
+  "37": {
+    "heading": "Where strictness enters",
+    "lines": [
+      "Suppose A gains one unit of utility and B’s utility is unchanged.",
+      "With weights 1/3 and 2/3, the weighted gain is 1/3.",
+      "The household inequality rules out that feasible improvement."
+    ]
+  },
+  "38": {
+    "heading": "Who chooses what, and when?",
+    "lines": [
+      "Fix the observed household data first.",
+      "Choose a tolerance. Then look for a pair of utility functions.",
+      "That pair must explain all dates at the chosen tolerance."
+    ]
+  },
+  "39": {
+    "heading": "Change A’s utility units",
+    "lines": [
+      "Suppose the ratios at three dates are 2, 3, 4.",
+      "Doubling A’s utility and multipliers gives ratios 1, 1.5, 2.",
+      "Both spreads equal 2. The choice of A’s units cancels."
+    ]
+  },
+  "40": {
+    "heading": "Read the theorem at c = 2",
+    "lines": [
+      "For the constructed data, R = 2.01 admits a certificate.",
+      "So does R = 2.001. The bound R = 2 itself fails.",
+      "The same dataset is used in all three tests."
+    ]
+  },
+  "41": {
+    "heading": "Audit the second observation",
+    "lines": [
+      "At date 2 prices are (1, 2, 1).",
+      "A spends 1 + 2 × 2 + 3 = 8.",
+      "B spends 5/2 + 2 × (3/2) + 5/2 = 8."
+    ]
+  },
+  "42": {
+    "heading": "Read one matrix entry",
+    "lines": [
+      "At date 1 prices, A’s date 2 bundle costs 2 × 1 + 2 + 3 = 7.",
+      "A’s chosen date 1 bundle costs 8, so dᴬ(1,2) = −1.",
+      "Changing the row changes the prices used in the comparison."
+    ]
+  },
+  "43": {
+    "heading": "Check one support at ε = 1/2",
+    "lines": [
+      "For A, Uᴬ₂ − Uᴬ₁ = −1.",
+      "The date 1 bound is λᴬ₁ dᴬ(1,2) = 1 × (−1) = −1.",
+      "For the pair (1,3), A’s utility gain is 1/2 and the bound is 1."
+    ]
+  },
+  "44": {
+    "heading": "Can we set ε equal to zero?",
+    "lines": [
+      "At ε = 0.01, the three ratios are 1.01, 1, 1.",
+      "As ε shrinks, the third multiplier for each member shrinks too.",
+      "At zero those multipliers violate strict positivity."
+    ]
+  },
+  "45": {
+    "heading": "Why add a cycle?",
+    "lines": [
+      "Along 1 → 2 → 3 → 1, each utility level enters twice.",
+      "Its two signs cancel, leaving a restriction on multipliers.",
+      "A and B’s cycles then restrict the same proposed constant ratio."
+    ]
+  },
+  "46": {
+    "heading": "The margin that excludes the endpoint",
+    "lines": [
+      "Divide the displayed chain by the positive λᴬ₁.",
+      "It gives R ≥ c + λᴬ₃ / λᴬ₁.",
+      "Every admissible certificate has λᴬ₃ / λᴬ₁ > 0."
+    ]
+  },
+  "47": {
+    "heading": "Two dates, two ratio intervals",
+    "lines": [
+      "Suppose A’s date ratio lies in (0, 1] and B’s in [2, ∞).",
+      "The closest admissible pair is 1 and 2, a spread of 2.",
+      "Choosing both endpoints attains it."
+    ]
+  },
+  "48": {
+    "heading": "Why circulation cancels utility levels",
+    "lines": [
+      "Think of an inequality from date t to date s as a directed edge.",
+      "Its utility gain is Uᵢˢ − Uᵢᵗ. Balance inflow and outflow.",
+      "Each Uᵢᵗ then has total coefficient zero in the weighted sum."
+    ]
+  },
+  "49": {
+    "heading": "Translate the dates into Lean",
+    "lines": [
+      "The worksheet labels dates 1, 2, 3. Fin 3 uses 0, 1, 2.",
+      "The paper’s gap dᴬ(1,2) is therefore dA 0 1 in the file.",
+      "Use gapA and gapB to connect prices to the stored entries."
+    ]
+  },
+  "50": {
+    "heading": "Make Codex account for a premise",
+    "lines": [
+      "Ask which goal needs ε > 0 and which also uses ε ≤ 1.",
+      "Read the hypotheses of certificateA and certificateB.",
+      "Then ask for the exact line where each bound enters the proof."
+    ]
+  },
+  "51": {
+    "heading": "Record what was checked",
+    "lines": [
+      "From lean_lab, run ./check.sh --boundary-submission.",
+      "Save the output alongside proof_explanation.md.",
+      "Include the commit so a classmate can rerun that version."
+    ]
+  },
+  "52": {
+    "heading": "An economic reading of the example",
+    "lines": [
+      "Both members spend 8 at every date in these data.",
+      "Even so, every constant supporting ratio is infeasible.",
+      "Equal observed spending can coexist with varying welfare weights."
+    ]
+  }
+}

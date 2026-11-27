@@ -1,0 +1,206 @@
+{
+  "18": {
+    "heading": "One hour heats the whole home",
+    "lines": [
+      "Private spending totals 4 + 3 = 7.",
+      "One shared hour costs 5 × 1 = 5.",
+      "The household spends 12. Both members enjoy that hour."
+    ],
+    "diagram": {
+      "headers": [
+        "Private A",
+        "Private B",
+        "Shared heat"
+      ],
+      "rows": [
+        [
+          "$4",
+          "$3",
+          "1 hour at $5"
+        ]
+      ]
+    }
+  },
+  "19": {
+    "heading": "Where the $5 heating bill goes",
+    "lines": [
+      "A faces a $3 price for the shared hour.",
+      "B faces a $2 price for that same hour.",
+      "Add the two bills to recover household spending, 7 + 5 = 12."
+    ],
+    "diagram": {
+      "headers": [
+        "Member",
+        "Private",
+        "Heat",
+        "Budget"
+      ],
+      "rows": [
+        [
+          "A",
+          "4",
+          "3 × 1",
+          "7"
+        ],
+        [
+          "B",
+          "3",
+          "2 × 1",
+          "5"
+        ]
+      ]
+    }
+  },
+  "20": {
+    "heading": "Reprice A’s two choices",
+    "lines": [
+      "At date 1 prices, A’s chosen bundle costs 4 + 3 × 1 = 7.",
+      "Buying three hours instead would cost 4 + 3 × 3 = 13.",
+      "At date 2 prices, one hour costs A just 4 + 1 × 1 = 5 in total."
+    ]
+  },
+  "21": {
+    "heading": "How much utility could the extra heat add?",
+    "lines": [
+      "For A, the two bounds give 2 ≤ Δu(A) ≤ 6.",
+      "For B, the same calculation gives 2 ≤ Δu(B) ≤ 4.",
+      "The proposed gains, 4 for A and 3 for B, lie inside both intervals."
+    ]
+  },
+  "22": {
+    "heading": "Try two hours of heat",
+    "lines": [
+      "Keep private consumption at 4 for A and 3 for B.",
+      "A gets 4 + min(6, 6) = 10. B gets 3 + min(4, 4) = 7.",
+      "Both members’ supporting lines meet at Q = 2."
+    ]
+  },
+  "23": {
+    "heading": "Try to improve on date 1",
+    "lines": [
+      "Move one dollar of private spending from B to A. Keep Q = 1.",
+      "Spending stays at 12. A gains 1 and B loses 1.",
+      "Could any affordable change give A a gain and leave B whole?"
+    ]
+  },
+  "24": {
+    "heading": "What the household accounts reveal",
+    "lines": [
+      "Date 1 spending is 6 + 5 + 5 × 1 = 16.",
+      "Date 2 spending is 3 + 2 + 7 × 2 = 19.",
+      "Unknown prices satisfy 0 < x < 5 and 0 < y < 7."
+    ]
+  },
+  "25": {
+    "heading": "The equal split is a useful first guess",
+    "lines": [
+      "Both members give up 3 private units as heating rises by 1.",
+      "At date 1 prices the forward gap is −3 + 5/2 = −1/2.",
+      "At date 2 prices the reverse gap is 3 − 7/2 = −1/2."
+    ]
+  },
+  "26": {
+    "heading": "What the search must return",
+    "lines": [
+      "In half units, A has 9 possible prices at date 1 and 13 at date 2.",
+      "For each of the 117 pairs, B pays the remainder at each date.",
+      "Save a passing pair and its four gaps. Which inequalities certify it?"
+    ]
+  },
+  "27": {
+    "heading": "Two first choices collide",
+    "lines": [
+      "A and B both rank X first. C ranks Z first.",
+      "At X the priority order is B, then A, then C.",
+      "Who moves to their second choice when X keeps one application?"
+    ]
+  },
+  "28": {
+    "heading": "Trace the proposals in Lean’s scan order",
+    "lines": [
+      "X first holds A and then replaces A with B.",
+      "A can still apply to Y. C takes Z.",
+      "Only A prefers a different job, and that job already holds B."
+    ],
+    "diagram": {
+      "headers": [
+        "Proposal",
+        "X holds",
+        "Y holds",
+        "Z holds"
+      ],
+      "rows": [
+        [
+          "A → X",
+          "A",
+          "∅",
+          "∅"
+        ],
+        [
+          "B → X",
+          "B",
+          "∅",
+          "∅"
+        ],
+        [
+          "A → Y",
+          "B",
+          "A",
+          "∅"
+        ],
+        [
+          "C → Z",
+          "B",
+          "A",
+          "C"
+        ]
+      ]
+    }
+  },
+  "29": {
+    "heading": "When an old application counts again",
+    "lines": [
+      "A applied to X before X disappeared from A’s screen.",
+      "When X returns, the earlier application is still on file.",
+      "B’s new application to Y is the only addition to the ledger."
+    ]
+  },
+  "30": {
+    "heading": "Same final screens, different records",
+    "lines": [
+      "With A’s old record, X can hold A and Y can hold B.",
+      "Erase that record. A now applies to Y, which prefers A to B.",
+      "B is left unmatched even though X has a vacancy."
+    ],
+    "diagram": {
+      "headers": [
+        "A’s record at X",
+        "A gets",
+        "B gets",
+        "C gets"
+      ],
+      "rows": [
+        [
+          "Kept",
+          "X",
+          "Y",
+          "Z"
+        ],
+        [
+          "Erased",
+          "Y",
+          "∅",
+          "Z"
+        ]
+      ]
+    }
+  },
+  "31": {
+    "heading": "Check the pair (B, X)",
+    "lines": [
+      "With the record kept, B holds Y and X holds A.",
+      "B prefers X to Y. X prefers B to A.",
+      "(B, X) blocks on the full graph. B’s final screen excludes X."
+    ]
+  }
+}

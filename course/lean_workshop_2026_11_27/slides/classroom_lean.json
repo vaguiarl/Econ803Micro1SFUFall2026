@@ -1,0 +1,128 @@
+{
+  "2": {
+    "heading": "A purchase in whole cents",
+    "lines": [
+      "Cost 7  ·  Income 10  ·  Limit 12",
+      "Which two comparisons justify 7 ≤ 12?",
+      "Would the same argument work for any three amounts?"
+    ]
+  },
+  "3": {
+    "heading": "Read the symbols",
+    "lines": [
+      "Nat means zero or a positive whole number.",
+      "affordable names the fact cost ≤ income.",
+      "cap names the fact income ≤ limit."
+    ]
+  },
+  "4": {
+    "heading": "At the end of by",
+    "lines": [
+      "Find the ⊢ symbol.",
+      "Read the goal aloud.",
+      "Which amount links the two facts?"
+    ]
+  },
+  "5": {
+    "heading": "After apply",
+    "lines": [
+      "Point to the inequality Lean used.",
+      "Which inequality is still missing?"
+    ]
+  },
+  "6": {
+    "heading": "Try exact affordable",
+    "lines": [
+      "Supplied   cost ≤ income",
+      "Expected   income ≤ limit",
+      "Which name would you try instead?"
+    ]
+  },
+  "7": {
+    "heading": "Try a longer chain",
+    "lines": [
+      "spending ≤ allowance ≤ income ≤ limit",
+      "Can you use budget_trans twice?"
+    ]
+  },
+  "8": {
+    "heading": "Find the result in the library",
+    "lines": [
+      "Open AfriatDemo.lean.",
+      "Find finite_Afriat_theorem.",
+      "Follow the theorem name after exact to its proof."
+    ]
+  },
+  "9": {
+    "heading": "Two dates, two goods",
+    "lines": [
+      "Date 0    p⁰ = (1, 2)    x⁰ = (2, 1)",
+      "Date 1    p¹ = (2, 1)    x¹ = (1, 2)",
+      "Both choices cost 4 at their own prices."
+    ]
+  },
+  "10": {
+    "heading": "Price each bundle twice",
+    "lines": [
+      "At p⁰, x⁰ costs 4 and x¹ costs 5.",
+      "At p¹, x¹ costs 4 and x⁰ costs 5.",
+      "Neither date reveals a preference over the other bundle."
+    ]
+  },
+  "11": {
+    "heading": "Four inequalities by hand",
+    "lines": [
+      "Take U⁰ = U¹ = 0 and λ⁰ = λ¹ = 1.",
+      "Own bundle at either date gives 0 ≤ 0.",
+      "Other bundle at either date gives 0 ≤ 5 − 4."
+    ]
+  },
+  "12": {
+    "heading": "Where the lower line changes",
+    "lines": [
+      "At q = 0.5 the heights are −1.5 and −2. Take −2.",
+      "At q = 1 both heights equal −1.",
+      "At q = 2 the heights are 0 and 1. Take 0."
+    ]
+  },
+  "13": {
+    "heading": "Try z = (1, 1) at date 0",
+    "lines": [
+      "It costs 1 + 2 = 3 against a budget of 4.",
+      "Both supports at z equal 3 − 4 = −1.",
+      "Thus u(z) = −1 < 0 = u(x⁰)."
+    ]
+  },
+  "14": {
+    "heading": "An affordable tie",
+    "lines": [
+      "At date 0, z = (4, 0) also costs 4.",
+      "Its two supports have heights 0 and 4.",
+      "So u(z) = 0 = u(x⁰). Either bundle maximizes utility."
+    ]
+  },
+  "15": {
+    "heading": "Read ↔ both ways",
+    "lines": [
+      ".1 turns a GARP proof into a utility existence proof.",
+      ".2 takes a utility existence proof back to GARP.",
+      "Find .2 in the proof named demo_GARP."
+    ]
+  },
+  "16": {
+    "heading": "Trace one claim in the file",
+    "lines": [
+      "demo_certificate checks the four pairs of dates.",
+      "demo_regular_rationalization builds a utility.",
+      "demo_GARP reuses the theorem to certify the data."
+    ]
+  },
+  "17": {
+    "heading": "An instruction to try",
+    "lines": [
+      "“Prove the four inequalities in demo_certificate.",
+      "Keep the observed prices and quantities fixed.",
+      "Explain why each comparison across dates has slack of 1.”"
+    ]
+  }
+}
