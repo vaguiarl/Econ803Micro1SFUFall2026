@@ -42,7 +42,7 @@ body.read{background:var(--paper)}.read main{display:block;height:auto;overflow:
 .lab-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:11px}
 .lab-prompt-head h3,.lab-evidence h3{margin:0;font-size:19px;line-height:1.2}
 .lab-prompt-head h3{color:#a6e0c8}
-.copy-prompt{font:bold 17px/1.1 Arial,sans-serif;border:1px solid #abc9c2;border-radius:4px;
+.copy-prompt,.copy-model{font:bold 17px/1.1 Arial,sans-serif;border:1px solid #abc9c2;border-radius:4px;
   padding:8px 15px;color:var(--ink);background:#e7f3ec;cursor:pointer}
 .copy-prompt:focus-visible,.lab-prompt pre:focus-visible{outline:3px solid #e8b277;outline-offset:3px}
 .lab-prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;font:23px/1.32 Menlo,Consolas,monospace;margin:0}
@@ -54,6 +54,15 @@ body.read{background:var(--paper)}.read main{display:block;height:auto;overflow:
 .lab-points{max-width:1110px;margin:10px 0 12px;padding-left:45px;}
 .lab-points li{padding:8px 0 8px 8px;font-size:27px;line-height:1.28}
 .lab-points li::marker{color:var(--teal);font-weight:bold}
+.model-facts{margin:0}
+.model-facts>div{display:grid;grid-template-columns:235px 1fr;gap:18px;padding:13px 0;border-top:1px solid var(--rule)}
+.model-facts dt{font:bold 25px/1.2 Georgia,serif;color:var(--teal)}
+.model-facts dd{margin:0;font:24px/1.27 Arial,sans-serif;white-space:pre-line}
+.model-question{margin:14px 0 0;padding:14px 20px;background:#e5f0ea;border-left:4px solid var(--teal);font:24px/1.3 Georgia,serif}
+.model-actions{margin-top:8px}
+.model-copy-dialog{max-width:min(46rem,90vw);max-height:83vh;overflow:auto;color:var(--ink);background:var(--paper);border:1px solid var(--rule)}
+.model-copy-dialog h3{font: bold 1.4rem Georgia,serif;margin:.3em 0}
+.model-copy-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font:1rem/1.4 Arial,sans-serif;max-height:47vh;overflow:auto;padding:.6rem;background:white}
 body.read .lab-page{display:block;}
 .read .lab-running{font-size:1rem}
 .read .lab-page h2{font-size:2rem;margin:.7em 0 .35em}
@@ -64,8 +73,11 @@ body.read .lab-page{display:block;}
 .read .lab-evidence h3{margin:0 0 .4em}
 .read .starter-link{font-size:1.05rem}
 .read .lab-points{padding-left:1.75rem}
+.read .model-facts>div{display:block;padding:.8rem 0}
+.read .model-facts dt{font-size:1.2rem;margin:0 0 .3rem}
+.read .model-facts dd,.read .model-question{font-size:1.12rem;line-height:1.45}
 .read .copy-prompt{font-size:.95rem;flex-shrink:0}
-@media print{.slide.lab-page,.slide.lab-page[hidden]{display:flex}.copy-prompt{display:none}}
+@media print{.slide.lab-page,.slide.lab-page[hidden]{display:flex}.copy-prompt,.model-actions,.model-copy-dialog{display:none}}
 </style></head>
 <body><main aria-label="Lecture slides"><section class="slide" id="slide-1" aria-label="Slide 1. Lean and the collective household" style="background:rgba(21,47,51,1)"><div aria-hidden="true" class="el shape" style="left:753px;top:0px;width:527px;height:720px;background:#F7F3E9"></div>
 <p class="el txt prose" style="left:52px;top:52px;width:677px;height:34px;font-size:21px;font-family:Arial,sans-serif;color:#9CD9C3;text-align:left;font-weight:bold">ECON 803   /   Graduate microeconomics</p>
@@ -550,31 +562,82 @@ gain and leave B whole?</p>
 <p class="el txt prose" style="left:71px;top:592px;width:1133px;height:24px;font-size:17px;font-family:Arial,sans-serif;color:#ACDAC9;text-align:left;font-weight:bold">In the worked example</p>
 <p class="el txt prose" style="left:71px;top:620px;width:1134px;height:42px;font-size:26px;font-family:Arial,sans-serif;color:#FFFFFF;text-align:left">Δu(A) + Δu(B)   ≤   change in household spending   ≤   0</p></section>
 
-<section class="slide lab-page" id="lab-start" aria-label="Lab A. Can Afriat prove household efficiency?">
+<section class="slide lab-page" id="lab-start" aria-label="Lab A. Can individual choices explain a household?">
 <header class="lab-running"><span>Propose and prove a household theorem</span><span>Lab A</span></header>
-<h2>Can Afriat prove household efficiency?</h2>
-<p class="lab-lead">One more hour of heat costs $5. A pays $3 and B pays $2. Both enjoy the same hour. What can their individual choices tell us about the household?</p>
+<h2>Can individual choices explain a household?</h2>
+<p class="lab-lead">One hour of heat costs $5. A pays $3 and B pays $2. They enjoy the same heat, but they can disagree about spending an extra dollar on it.</p>
 
-<ol class="lab-points"><li>At each date observe private spending for A and B, shared heat Q, and the market price P. For this proof you are given positive personal prices that add to P.</li><li>Each member faces prices (1, πᵢ) and chooses (cᵢ, Q). GARP on that member’s observations lets us construct a utility and a bound on utility gains.</li><li>An affordable Pareto improvement would leave both people at least as well off and make one strictly better off. Can the two bounds rule it out at every date?</li></ol>
+<ol class="lab-points"><li>Start with the observed household and a proposed division of the heating price.</li><li>Read the two model pages. Use the transfer example to distinguish what each person can buy from what the household can afford.</li><li>Write your own if–then conjecture before asking Codex for a Lean statement.</li></ol>
 <div class="lab-evidence"><h3>Before you begin</h3><div><p>Open the starter’s lean_lab folder in Codex. Run lake exe cache get and lake build. Start one chat for the lab and paste the prompts in order.</p>
 <a class="starter-link" href="https://raw.githubusercontent.com/vaguiarl/Econ803Micro1SFUFall2026/main/course/lean_workshop_2026_11_27/ECON803_Household_Lean_Starter.zip">Download the Lean starter (ZIP)</a></div></div>
 </section>
 
-<section class="slide lab-page" id="lab-propose" aria-label="Lab B. Ask Codex for a conjecture you can defend">
+<section class="slide lab-page" id="lab-model" aria-label="Lab B. The household and its budget">
 <header class="lab-running"><span>Propose and prove a household theorem</span><span>Lab B</span></header>
+<h2>The household and its budget</h2>
+<p class="lab-lead">A and B can transfer private consumption between them. They share the same heating level. One unit of private consumption costs one dollar.</p>
+
+<dl class="model-facts"><div><dt>What we observe</dt><dd>Dates t form a finite, nonempty set. At each date we observe A’s and B’s private consumption cᵗ(A), cᵗ(B), shared heat Qᵗ, and its market price Pᵗ &gt; 0. All quantities are nonnegative.</dd></div><div><dt>What we supply</dt><dd>At every date, take two positive personal prices πᵗ(A) and πᵗ(B) with πᵗ(A) + πᵗ(B) = Pᵗ. These proposed Lindahl prices can change across dates. The household pays for each unit of heat once.</dd></div><div><dt>Which alternatives are feasible?</dt><dd>Define household income by observed spending, Mᵗ = cᵗ(A) + cᵗ(B) + PᵗQᵗ. An alternative (a, b, q) ≥ 0 is feasible at t if a + b + Pᵗq ≤ Mᵗ. Here a goes to A, b goes to B, and both enjoy q.</dd></div></dl>
+<p class="model-question">At (4, 3, 1) with P = 5, the household spends 12. Can it choose (5, 2, 1) instead? Keep this transfer in mind.</p>
+</section>
+
+<section class="slide lab-page" id="lab-efficiency" aria-label="Lab C. What would explain the observations?">
+<header class="lab-running"><span>Propose and prove a household theorem</span><span>Lab C</span></header>
+<h2>What would explain the observations?</h2>
+<p class="lab-lead">Member i is either A or B. A candidate utility uᵢ(c, q) values that person’s own private consumption and the shared heat. The same uᵢ must apply at every date.</p>
+
+<dl class="model-facts"><div><dt>The personal budget and GARP</dt><dd>Set mᵗ(i) = cᵗ(i) + πᵗ(i)Qᵗ. Member i can afford any (c, q) ≥ 0 with c + πᵗ(i)q ≤ mᵗ(i). Test GARP across dates for each member’s choices (cᵗ(i), Qᵗ) at prices (1, πᵗ(i)).</dd></div><div><dt>Individual rationalization</dt><dd>Seek continuous, concave, strictly increasing utilities. On every observed personal budget, the chosen bundle must attain at least as much utility as every affordable bundle. Ties are allowed.</dd></div><div><dt>Household Pareto efficiency</dt><dd>Compare the observation with every feasible (a, b, q) on the household budget. A Pareto improvement gives both members at least their observed utility and at least one member strictly more. Efficiency rules out such an alternative.</dd></div></dl>
+<p class="model-question">At the split (3, 2), A’s bill for (5, 2, 1) is 8, above A’s budget of 7. Which budget governs efficiency? Write one sentence saying what two GARP tests might imply.</p>
+<div class="model-actions"><button type="button" class="copy-model" aria-controls="whole-model">Copy economic model</button></div>
+<dialog class="model-copy-dialog" aria-labelledby="model-copy-title">
+<h3 id="model-copy-title">Economic model for Codex</h3><p>Press Ctrl+C or ⌘C to copy the selected text.</p>
+<pre id="whole-model" tabindex="0">The household and its budget
+
+A and B can transfer private consumption between them. They share the same heating level. One unit of private consumption costs one dollar.
+
+What we observe
+Dates t form a finite, nonempty set. At each date we observe A’s and B’s private consumption cᵗ(A), cᵗ(B), shared heat Qᵗ, and its market price Pᵗ &gt; 0. All quantities are nonnegative.
+
+What we supply
+At every date, take two positive personal prices πᵗ(A) and πᵗ(B) with πᵗ(A) + πᵗ(B) = Pᵗ. These proposed Lindahl prices can change across dates. The household pays for each unit of heat once.
+
+Which alternatives are feasible?
+Define household income by observed spending, Mᵗ = cᵗ(A) + cᵗ(B) + PᵗQᵗ. An alternative (a, b, q) ≥ 0 is feasible at t if a + b + Pᵗq ≤ Mᵗ. Here a goes to A, b goes to B, and both enjoy q.
+
+At (4, 3, 1) with P = 5, the household spends 12. Can it choose (5, 2, 1) instead? Keep this transfer in mind.
+
+What would explain the observations?
+
+Member i is either A or B. A candidate utility uᵢ(c, q) values that person’s own private consumption and the shared heat. The same uᵢ must apply at every date.
+
+The personal budget and GARP
+Set mᵗ(i) = cᵗ(i) + πᵗ(i)Qᵗ. Member i can afford any (c, q) ≥ 0 with c + πᵗ(i)q ≤ mᵗ(i). Test GARP across dates for each member’s choices (cᵗ(i), Qᵗ) at prices (1, πᵗ(i)).
+
+Individual rationalization
+Seek continuous, concave, strictly increasing utilities. On every observed personal budget, the chosen bundle must attain at least as much utility as every affordable bundle. Ties are allowed.
+
+Household Pareto efficiency
+Compare the observation with every feasible (a, b, q) on the household budget. A Pareto improvement gives both members at least their observed utility and at least one member strictly more. Efficiency rules out such an alternative.
+
+At the split (3, 2), A’s bill for (5, 2, 1) is 8, above A’s budget of 7. Which budget governs efficiency? Write one sentence saying what two GARP tests might imply.</pre>
+<form method="dialog"><button>Close</button></form></dialog>
+</section>
+
+<section class="slide lab-page" id="lab-propose" aria-label="Lab D. Ask Codex for a conjecture you can defend">
+<header class="lab-running"><span>Propose and prove a household theorem</span><span>Lab D</span></header>
 <h2>Ask Codex for a conjecture you can defend</h2>
 <p class="lab-lead">Decide what the data can establish before writing any Lean.</p>
 
 <div class="lab-prompt">
 <div class="lab-prompt-head"><h3>Prompt for Codex</h3>
 <button type="button" class="copy-prompt" aria-controls="lab-propose-text">Copy prompt</button></div>
-<pre id="lab-propose-text" tabindex="0"><code>Read HouseholdProofLab.lean. Propose a theorem for finite, nonempty household data with a supplied Lindahl price split and GARP for each member. Write the assumptions and conclusion in economics language, then give a Lean signature named efficient_of_member_garp in namespace HouseholdProofLab. Put the two utility functions before “for every date.” Contrast your claim with uniqueness: what happens if we double A’s utility? Show the proposal in chat and wait for me to approve it.</code></pre>
+<pre id="lab-propose-text" tabindex="0"><code>Read the economic model in HOUSEHOLD_PROOF_PROMPTS.md. Ask me for my one sentence conjecture and wait. Then compare it with your own. List the data, the GARP hypotheses and what must be proved. Decide which objects stay fixed across dates. Use HouseholdProofLab.lean to propose a Lean signature named efficient_of_member_garp in namespace HouseholdProofLab. Would doubling A’s utility change the choices? Show me the signature and wait for my approval before proving it.</code></pre>
 </div>
 <div class="lab-evidence"><h3>Check your result</h3><p>Read it aloud. One pair of utilities must work at all dates. Each date may have its own welfare weights.</p></div>
 </section>
 
-<section class="slide lab-page" id="lab-inspect" aria-label="Lab C. Find the Afriat result that carries the proof">
-<header class="lab-running"><span>Propose and prove a household theorem</span><span>Lab C</span></header>
+<section class="slide lab-page" id="lab-inspect" aria-label="Lab E. Find the Afriat result that carries the proof">
+<header class="lab-running"><span>Propose and prove a household theorem</span><span>Lab E</span></header>
 <h2>Find the Afriat result that carries the proof</h2>
 <p class="lab-lead">Two theorems both say a utility exists. Only one also hands you the numbers you need.</p>
 
@@ -586,8 +649,8 @@ gain and leave B whole?</p>
 <div class="lab-evidence"><h3>Check your result</h3><p>Find Uᵗ and λᵗ in the output. A bare existence proof for an arbitrary utility does not supply this particular certificate.</p></div>
 </section>
 
-<section class="slide lab-page" id="lab-certificates" aria-label="Lab D. Use the library once for each person">
-<header class="lab-running"><span>Propose and prove a household theorem</span><span>Lab D</span></header>
+<section class="slide lab-page" id="lab-certificates" aria-label="Lab F. Use the library once for each person">
+<header class="lab-running"><span>Propose and prove a household theorem</span><span>Lab F</span></header>
 <h2>Use the library once for each person</h2>
 <p class="lab-lead">A and B face different personal prices. The two calls must use their respective datasets.</p>
 
@@ -599,8 +662,8 @@ gain and leave B whole?</p>
 <div class="lab-evidence"><h3>Check your result</h3><p>The two certificates may differ. Keep the link between each certificate and the envelope utility it constructs.</p></div>
 </section>
 
-<section class="slide lab-page" id="lab-budget" aria-label="Lab E. Turn two personal bounds into one household bound">
-<header class="lab-running"><span>Propose and prove a household theorem</span><span>Lab E</span></header>
+<section class="slide lab-page" id="lab-budget" aria-label="Lab G. Turn two personal bounds into one household bound">
+<header class="lab-running"><span>Propose and prove a household theorem</span><span>Lab G</span></header>
 <h2>Turn two personal bounds into one household bound</h2>
 <p class="lab-lead">An alternative can move money between the two people. Only its total cost must fit the household budget.</p>
 
@@ -612,8 +675,8 @@ gain and leave B whole?</p>
 <div class="lab-evidence"><h3>Check your result</h3><p>Each member sees the same change in heat. The welfare weights are 1/λᴬᵗ and 1/λᴮᵗ.</p></div>
 </section>
 
-<section class="slide lab-page" id="lab-prove" aria-label="Lab F. Close the efficiency theorem in Lean">
-<header class="lab-running"><span>Propose and prove a household theorem</span><span>Lab F</span></header>
+<section class="slide lab-page" id="lab-prove" aria-label="Lab H. Close the efficiency theorem in Lean">
+<header class="lab-running"><span>Propose and prove a household theorem</span><span>Lab H</span></header>
 <h2>Close the efficiency theorem in Lean</h2>
 <p class="lab-lead">The last step is a contradiction. A strict gain for either person would raise the positively weighted sum.</p>
 
@@ -625,8 +688,8 @@ gain and leave B whole?</p>
 <div class="lab-evidence"><h3>Check your result</h3><p>The proof must cover every affordable alternative at every observed date, including transfers of private spending.</p></div>
 </section>
 
-<section class="slide lab-page" id="lab-audit" aria-label="Lab G. Test what your proof actually establishes">
-<header class="lab-running"><span>Propose and prove a household theorem</span><span>Lab G</span></header>
+<section class="slide lab-page" id="lab-audit" aria-label="Lab I. Test what your proof actually establishes">
+<header class="lab-running"><span>Propose and prove a household theorem</span><span>Lab I</span></header>
 <h2>Test what your proof actually establishes</h2>
 <p class="lab-lead">A green check establishes the statement Lean read. Now check that it is the economics you intended.</p>
 
@@ -638,8 +701,8 @@ gain and leave B whole?</p>
 <div class="lab-evidence"><h3>Check your result</h3><p>For the hidden price exercise you must find one split that passes GARP for both members before applying this theorem.</p></div>
 </section>
 
-<section class="slide lab-page" id="lab-extend" aria-label="Lab H. Optional: propose the converse">
-<header class="lab-running"><span>Propose and prove a household theorem</span><span>Lab H</span></header>
+<section class="slide lab-page" id="lab-extend" aria-label="Lab J. Optional: propose the converse">
+<header class="lab-running"><span>Propose and prove a household theorem</span><span>Lab J</span></header>
 <h2>Optional: propose the converse</h2>
 <p class="lab-lead">You have proved one direction. Can the same library help you prove a converse for this model?</p>
 
@@ -1321,7 +1384,7 @@ with varying welfare weights.</p>
 <div aria-hidden="true" class="el shape" style="left:52px;top:581px;width:1176px;height:88px;background:#152F33"></div>
 <p class="el txt prose" style="left:71px;top:592px;width:1133px;height:24px;font-size:17px;font-family:Arial,sans-serif;color:#ACDAC9;text-align:left;font-weight:bold">What spending alone reveals</p>
 <p class="el txt prose" style="left:71px;top:620px;width:1134px;height:42px;font-size:26px;font-family:Arial,sans-serif;color:#FFFFFF;text-align:left">Equal expenditure shares leave room for changes in relative welfare weights.</p></section></main><nav aria-label="Lecture controls">
-<button id="prev" aria-label="Previous slide">←</button><select id="picker" aria-label="Choose a slide"><option value="slide-1">1. Lean and the collective household</option><option value="slide-2">2. What is Lean?</option><option value="slide-3">3. From one purchase to a budget theorem</option><option value="slide-4">4. Read the goal at the cursor</option><option value="slide-5">5. Use the first budget inequality</option><option value="slide-6">6. Read the error when a step fails</option><option value="slide-7">7. Finish the proof with the income cap</option><option value="slide-8">8. What is an API in MathEconLib?</option><option value="slide-9">9. The observed consumer data</option><option value="slide-10">10. GARP</option><option value="slide-11">11. Afriat’s finite certificate</option><option value="slide-12">12. The lower envelope utility</option><option value="slide-13">13. Why the certificate rationalizes choice</option><option value="slide-14">14. The full finite Afriat theorem</option><option value="slide-15">15. Reusing our Afriat theorem</option><option value="slide-16">16. How my Afriat proof entered MathEconLib</option><option value="slide-17">17. Codex and the proof checker</option><option value="slide-18">18. Two people choose how much to heat their home</option><option value="slide-19">19. One market price, two Lindahl prices</option><option value="slide-20">20. Can these prices support both choices?</option><option value="slide-21">21. Run Afriat’s test twice</option><option value="slide-22">22. From two observations to every affordable alternative</option><option value="slide-23">23. Why the household allocation is efficient</option><option value="lab-start">Lab A. Can Afriat prove household efficiency?</option><option value="lab-propose">Lab B. Ask Codex for a conjecture you can defend</option><option value="lab-inspect">Lab C. Find the Afriat result that carries the proof</option><option value="lab-certificates">Lab D. Use the library once for each person</option><option value="lab-budget">Lab E. Turn two personal bounds into one household bound</option><option value="lab-prove">Lab F. Close the efficiency theorem in Lean</option><option value="lab-audit">Lab G. Test what your proof actually establishes</option><option value="lab-extend">Lab H. Optional: propose the converse</option><option value="slide-24">24. What if the Lindahl prices are unknown?</option><option value="slide-25">25. Test a candidate on both personal budgets</option><option value="slide-26">26. Find the prices with Codex and certify them in Lean</option><option value="slide-27">27. Who gets the interview at X?</option><option value="slide-28">28. Deferred acceptance with all nine pairs available</option><option value="slide-29">29. Limited attention changes which pairs can meet</option><option value="slide-30">30. Predict what Lean will find</option><option value="slide-31">31. How Lean checks the last assignment</option><option value="slide-32">32. How much can bargaining weights vary?</option><option value="slide-33">33. The research model uses private goods</option><option value="slide-34">34. An Afriat certificate for each member</option><option value="slide-35">35. The household’s Pareto weights</option><option value="slide-36">36. The key household inequality</option><option value="slide-37">37. Why the allocation is Pareto efficient</option><option value="slide-38">38. The research question</option><option value="slide-39">39. A scale invariant variation measure</option><option value="slide-40">40. The open threshold theorem</option><option value="slide-41">41. The concrete case c = 1</option><option value="slide-42">42. The observable expenditure differences</option><option value="slide-43">43. A certificate for every positive tolerance</option><option value="slide-44">44. The variation approaches one</option><option value="slide-45">45. Why exact constant weights fail</option><option value="slide-46">46. Why every threshold can be open</option><option value="slide-47">47. Why three observations matter</option><option value="slide-48">48. The general cycle theorem</option><option value="slide-49">49. Optional research exercise</option><option value="slide-50">50. A prompt for Codex</option><option value="slide-51">51. Build and publish your proof</option><option value="slide-52">52. What the theorem does and does not establish</option></select>
+<button id="prev" aria-label="Previous slide">←</button><select id="picker" aria-label="Choose a slide"><option value="slide-1">1. Lean and the collective household</option><option value="slide-2">2. What is Lean?</option><option value="slide-3">3. From one purchase to a budget theorem</option><option value="slide-4">4. Read the goal at the cursor</option><option value="slide-5">5. Use the first budget inequality</option><option value="slide-6">6. Read the error when a step fails</option><option value="slide-7">7. Finish the proof with the income cap</option><option value="slide-8">8. What is an API in MathEconLib?</option><option value="slide-9">9. The observed consumer data</option><option value="slide-10">10. GARP</option><option value="slide-11">11. Afriat’s finite certificate</option><option value="slide-12">12. The lower envelope utility</option><option value="slide-13">13. Why the certificate rationalizes choice</option><option value="slide-14">14. The full finite Afriat theorem</option><option value="slide-15">15. Reusing our Afriat theorem</option><option value="slide-16">16. How my Afriat proof entered MathEconLib</option><option value="slide-17">17. Codex and the proof checker</option><option value="slide-18">18. Two people choose how much to heat their home</option><option value="slide-19">19. One market price, two Lindahl prices</option><option value="slide-20">20. Can these prices support both choices?</option><option value="slide-21">21. Run Afriat’s test twice</option><option value="slide-22">22. From two observations to every affordable alternative</option><option value="slide-23">23. Why the household allocation is efficient</option><option value="lab-start">Lab A. Can individual choices explain a household?</option><option value="lab-model">Lab B. The household and its budget</option><option value="lab-efficiency">Lab C. What would explain the observations?</option><option value="lab-propose">Lab D. Ask Codex for a conjecture you can defend</option><option value="lab-inspect">Lab E. Find the Afriat result that carries the proof</option><option value="lab-certificates">Lab F. Use the library once for each person</option><option value="lab-budget">Lab G. Turn two personal bounds into one household bound</option><option value="lab-prove">Lab H. Close the efficiency theorem in Lean</option><option value="lab-audit">Lab I. Test what your proof actually establishes</option><option value="lab-extend">Lab J. Optional: propose the converse</option><option value="slide-24">24. What if the Lindahl prices are unknown?</option><option value="slide-25">25. Test a candidate on both personal budgets</option><option value="slide-26">26. Find the prices with Codex and certify them in Lean</option><option value="slide-27">27. Who gets the interview at X?</option><option value="slide-28">28. Deferred acceptance with all nine pairs available</option><option value="slide-29">29. Limited attention changes which pairs can meet</option><option value="slide-30">30. Predict what Lean will find</option><option value="slide-31">31. How Lean checks the last assignment</option><option value="slide-32">32. How much can bargaining weights vary?</option><option value="slide-33">33. The research model uses private goods</option><option value="slide-34">34. An Afriat certificate for each member</option><option value="slide-35">35. The household’s Pareto weights</option><option value="slide-36">36. The key household inequality</option><option value="slide-37">37. Why the allocation is Pareto efficient</option><option value="slide-38">38. The research question</option><option value="slide-39">39. A scale invariant variation measure</option><option value="slide-40">40. The open threshold theorem</option><option value="slide-41">41. The concrete case c = 1</option><option value="slide-42">42. The observable expenditure differences</option><option value="slide-43">43. A certificate for every positive tolerance</option><option value="slide-44">44. The variation approaches one</option><option value="slide-45">45. Why exact constant weights fail</option><option value="slide-46">46. Why every threshold can be open</option><option value="slide-47">47. Why three observations matter</option><option value="slide-48">48. The general cycle theorem</option><option value="slide-49">49. Optional research exercise</option><option value="slide-50">50. A prompt for Codex</option><option value="slide-51">51. Build and publish your proof</option><option value="slide-52">52. What the theorem does and does not establish</option></select>
 <button id="next" aria-label="Next slide">→</button><span id="count" aria-live="polite"></span>
 <button id="read" title="Switch between all slides in reading order and a single projected slide" aria-pressed="false">Read</button>
 <button id="full">Fullscreen</button></nav><script>
@@ -1383,25 +1446,28 @@ window.addEventListener('afterprint',()=>{reading=priorReading;show(index);});
 show(fromHash());
 
 main.addEventListener('click', async event=>{
-  const button = event.target.closest('.copy-prompt');
+  const button = event.target.closest('.copy-prompt,.copy-model');
   if(!button)return;
   const text = document.getElementById(button.getAttribute('aria-controls'));
+  const dialog=text.closest('dialog');
   let copied=false;
   if(window.isSecureContext && navigator.clipboard){
     try{await navigator.clipboard.writeText(text.textContent);copied=true;}catch{}
   }
   if(!copied){
+    if(dialog)dialog.showModal();
+    text.focus({preventScroll:true});
     const range=document.createRange();
     range.selectNodeContents(text);
     const selection=window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
     try{copied=document.execCommand('copy');}catch{}
-    if(copied){selection.removeAllRanges();}
-    else{text.focus({preventScroll:true});}
+    if(copied){selection.removeAllRanges();if(dialog)dialog.close();}
   }
   button.textContent=copied?'Copied':'Selected · press Ctrl+C or ⌘C';
   clearTimeout(button.resetCopyTimer);
-  button.resetCopyTimer=setTimeout(()=>{button.textContent='Copy prompt';},3500);
+  button.resetCopyTimer=setTimeout(()=>{button.textContent=dialog?'Copy economic model':'Copy prompt';},3500);
 });
+main.addEventListener('keydown',e=>{if(e.target.closest('dialog[open]'))e.stopPropagation();});
 </script></body></html>

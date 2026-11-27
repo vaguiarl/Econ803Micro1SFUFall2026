@@ -78,11 +78,37 @@ def box(c, x, top, width, height, color):
     c.rect(x, H - top - height, width, height, stroke=0, fill=1)
 
 
+def model_body(c, item, top, font):
+    """Lay out the model primitives and close with a question students answer."""
+    qlines, qsize = fitted(item['question'], font, 17, 15, 842, 65)
+    qtop = 478 - (34 + len(qlines)*qsize*1.25)
+    blocks = item['blocks']
+    for size in (18, 17, 16, 15):
+        heights = [max(len(wrap(b['text'], font, size, 665))*size*1.25,
+                       len(wrap(b['heading'], 'Helvetica-Bold', 15, 184))*15*1.25) + 20
+                   for b in blocks]
+        if sum(heights) <= qtop - top - 8:
+            break
+    else:
+        raise ValueError(f"Model text exceeds the page on {item['title']}")
+    for b, height in zip(blocks, heights):
+        box(c, 40, top, 880, 1, RULE)
+        text_block(c, b['heading'], 42, top+8, 184, height-13,
+                   'Helvetica-Bold', 15, 15, TEAL)
+        text_block(c, b['text'], 250, top+8, 665, height-13, font, size, size)
+        top += height
+    box(c, 40, qtop, 880, 478-qtop, BOX)
+    text_block(c, 'Before you state the theorem', 57, qtop+6, 843, 19,
+               'Helvetica-Bold', 13, 13, TEAL)
+    text_block(c, item['question'], 57, qtop+25, 842, 478-qtop-26, font, qsize, qsize)
+
+
 def lab_pages(spec):
     font = search_font()
     output = BytesIO()
     c = Canvas(output, pagesize=(W, H), invariant=1)
-    slides = [('start', spec['intro'])] + [(step['id'], step) for step in spec['steps']]
+    slides = [('start', spec['intro'])] + [(entry['id'], entry)
+              for entry in [*spec.get('model', []), *spec['steps']]]
     if len(slides) > len(ascii_uppercase) or len({name for name, _ in slides}) != len(slides):
         raise ValueError('Expected unique lab slide identifiers and at most 26 lab pages')
     for i, (name, item) in enumerate(slides):
@@ -104,6 +130,8 @@ def lab_pages(spec):
             text_block(c, 'Open the student project', 56, y+9, 845, 21,
                        'Helvetica-Bold', 13, 13, TEAL)
             text_block(c, item['setup'], 56, y+32, 845, 475-y-32, font, 16, 12)
+        elif 'blocks' in item:
+            model_body(c, item, y, font)
         else:
             # Lay out the prompt and its checkpoint from their measured lengths.
             checks, check_size = fitted(item['check'], font, 16, 14, 860, 69)
@@ -123,7 +151,7 @@ def lab_pages(spec):
         box(c, 40, 495, 880, 1, RULE)
         c.setFont('Helvetica', 12)
         c.setFillColor(HexColor(TEAL))
-        link_text = 'Open the lab in your browser' if i == 0 else 'Copy this prompt in your browser'
+        link_text = 'Copy this prompt in your browser' if 'prompt' in item else 'Open this slide in your browser'
         links = [(40, link_text, SITE+'#lab-'+name)]
         if i == 0:
             links.append((250, 'Download the Lean starter', STARTER))

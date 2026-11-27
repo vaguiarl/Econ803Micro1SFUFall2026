@@ -1,21 +1,63 @@
 {
   "title": "Propose and prove a household theorem",
   "intro": {
-    "title": "Can Afriat prove household efficiency?",
-    "lead": "One more hour of heat costs $5. A pays $3 and B pays $2. Both enjoy the same hour. What can their individual choices tell us about the household?",
+    "title": "Can individual choices explain a household?",
+    "lead": "One hour of heat costs $5. A pays $3 and B pays $2. They enjoy the same heat, but they can disagree about spending an extra dollar on it.",
     "points": [
-      "At each date observe private spending for A and B, shared heat Q, and the market price P. For this proof you are given positive personal prices that add to P.",
-      "Each member faces prices (1, πᵢ) and chooses (cᵢ, Q). GARP on that member’s observations lets us construct a utility and a bound on utility gains.",
-      "An affordable Pareto improvement would leave both people at least as well off and make one strictly better off. Can the two bounds rule it out at every date?"
+      "Start with the observed household and a proposed division of the heating price.",
+      "Read the two model pages. Use the transfer example to distinguish what each person can buy from what the household can afford.",
+      "Write your own if–then conjecture before asking Codex for a Lean statement."
     ],
     "setup": "Open the starter’s lean_lab folder in Codex. Run lake exe cache get and lake build. Start one chat for the lab and paste the prompts in order."
   },
+  "model": [
+    {
+      "id": "model",
+      "title": "The household and its budget",
+      "lead": "A and B can transfer private consumption between them. They share the same heating level. One unit of private consumption costs one dollar.",
+      "blocks": [
+        {
+          "heading": "What we observe",
+          "text": "Dates t form a finite, nonempty set. At each date we observe A’s and B’s private consumption cᵗ(A), cᵗ(B), shared heat Qᵗ, and its market price Pᵗ > 0. All quantities are nonnegative."
+        },
+        {
+          "heading": "What we supply",
+          "text": "At every date, take two positive personal prices πᵗ(A) and πᵗ(B) with πᵗ(A) + πᵗ(B) = Pᵗ. These proposed Lindahl prices can change across dates. The household pays for each unit of heat once."
+        },
+        {
+          "heading": "Which alternatives are feasible?",
+          "text": "Define household income by observed spending, Mᵗ = cᵗ(A) + cᵗ(B) + PᵗQᵗ. An alternative (a, b, q) ≥ 0 is feasible at t if a + b + Pᵗq ≤ Mᵗ. Here a goes to A, b goes to B, and both enjoy q."
+        }
+      ],
+      "question": "At (4, 3, 1) with P = 5, the household spends 12. Can it choose (5, 2, 1) instead? Keep this transfer in mind."
+    },
+    {
+      "id": "efficiency",
+      "title": "What would explain the observations?",
+      "lead": "Member i is either A or B. A candidate utility uᵢ(c, q) values that person’s own private consumption and the shared heat. The same uᵢ must apply at every date.",
+      "blocks": [
+        {
+          "heading": "The personal budget and GARP",
+          "text": "Set mᵗ(i) = cᵗ(i) + πᵗ(i)Qᵗ. Member i can afford any (c, q) ≥ 0 with c + πᵗ(i)q ≤ mᵗ(i). Test GARP across dates for each member’s choices (cᵗ(i), Qᵗ) at prices (1, πᵗ(i))."
+        },
+        {
+          "heading": "Individual rationalization",
+          "text": "Seek continuous, concave, strictly increasing utilities. On every observed personal budget, the chosen bundle must attain at least as much utility as every affordable bundle. Ties are allowed."
+        },
+        {
+          "heading": "Household Pareto efficiency",
+          "text": "Compare the observation with every feasible (a, b, q) on the household budget. A Pareto improvement gives both members at least their observed utility and at least one member strictly more. Efficiency rules out such an alternative."
+        }
+      ],
+      "question": "At the split (3, 2), A’s bill for (5, 2, 1) is 8, above A’s budget of 7. Which budget governs efficiency? Write one sentence saying what two GARP tests might imply."
+    }
+  ],
   "steps": [
     {
       "id": "propose",
       "title": "Ask Codex for a conjecture you can defend",
       "lead": "Decide what the data can establish before writing any Lean.",
-      "prompt": "Read HouseholdProofLab.lean. Propose a theorem for finite, nonempty household data with a supplied Lindahl price split and GARP for each member. Write the assumptions and conclusion in economics language, then give a Lean signature named efficient_of_member_garp in namespace HouseholdProofLab. Put the two utility functions before “for every date.” Contrast your claim with uniqueness: what happens if we double A’s utility? Show the proposal in chat and wait for me to approve it.",
+      "prompt": "Read the economic model in HOUSEHOLD_PROOF_PROMPTS.md. Ask me for my one sentence conjecture and wait. Then compare it with your own. List the data, the GARP hypotheses and what must be proved. Decide which objects stay fixed across dates. Use HouseholdProofLab.lean to propose a Lean signature named efficient_of_member_garp in namespace HouseholdProofLab. Would doubling A’s utility change the choices? Show me the signature and wait for my approval before proving it.",
       "check": "Read it aloud. One pair of utilities must work at all dates. Each date may have its own welfare weights."
     },
     {

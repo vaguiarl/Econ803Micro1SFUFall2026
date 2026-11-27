@@ -25,12 +25,23 @@ def main():
         "[Open the lab in the lecture](https://vaguiarl.github.io/Econ803Micro1SFUFall2026/#lab-start)",
         intro["lead"], "\n".join("- " + point for point in intro["points"]), intro["setup"],
         "Use the first six prompts in the same Codex chat. Review the proposed theorem before approving its proof. The last prompt is an optional extension.",
+        "## Economic model",
+    ]
+    for page in source["model"]:
+        sections.extend(["### " + page["title"], page["lead"]])
+        for block in page["blocks"]:
+            sections.extend(["**" + block["heading"] + "**", block["text"]])
+        sections.append("**On paper.** " + page["question"])
+    sections.extend([
+        "### Write your conjecture",
+        "For the GARP test, write $x_i^t=(c^t(i),Q^t)$ and $p_i^t=(1,\\pi^t(i))$. At date $t$, the choice from $s$ was affordable exactly when $p_i^t\\cdot x_i^s\\leq p_i^t\\cdot x_i^t$. GARP rules out a chain of weak affordability comparisons with a strictly cheaper return. Apply this test separately to each member using the supplied split.",
+        "For a feasible alternative $(a,b,q)$, the two comparisons use $u_A(a,q)$ and $u_B(b,q)$. Before opening Lean, write an if–then claim. What properties of the data would you check? Which objects would your claim say exist, and which allocations would those objects have to explain?",
         "## A two minute demonstration",
         "Open `AfriatDemo.lean`. Assume `D` is a finite, nonempty dataset and `h : GARP D`. Ask Codex to explain what this line of Lean returns:",
         "```lean\n(garp_iff_hasRegularUtilityRationalization D).1 h\n```",
         "The result has type `HasRegularUtilityRationalization D`. Try replacing `.1` with `.2` in a scratch example. Lean now expects a rationalization proof as its argument. Your proof `h` establishes GARP. Read the two types aloud and restore the forward direction.",
         "The household proof needs more information. The prompt below asks Codex to find the theorem that also returns the support inequalities and multipliers.",
-    ]
+    ])
     for step in source["steps"]:
         sections.extend(["## " + step["title"], step["lead"],
                          "```text\n" + step["prompt"] + "\n```",

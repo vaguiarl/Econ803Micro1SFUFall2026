@@ -4,7 +4,7 @@ Start with [Your first Lean proof](FIRST_PROOF.md). Open [FirstProof.lean](First
 
 ## Set up the economics examples
 
-For the household proof, open the [copyable Codex prompts](HOUSEHOLD_PROOF_PROMPTS.md) or the [interactive lab](https://vaguiarl.github.io/Econ803Micro1SFUFall2026/#lab-start). Use `HouseholdProofLab.lean` for the supplied definitions. Write your proof in a new `HouseholdSubmission.lean` that imports it. After the project builds, run `lake env lean HouseholdSubmission.lean` as you work and `./check.sh --household-proof-submission` to verify the final theorem.
+For the household proof, begin with the [economic model](HOUSEHOLD_PROOF_PROMPTS.md#economic-model) and write your conjecture. Then open the [copyable Codex prompts](HOUSEHOLD_PROOF_PROMPTS.md) or the [interactive lab](https://vaguiarl.github.io/Econ803Micro1SFUFall2026/#lab-start). Use `HouseholdProofLab.lean` for the supplied definitions. Write your proof in a new `HouseholdSubmission.lean` that imports it. After the project builds, run `lake env lean HouseholdSubmission.lean` as you work and `./check.sh --household-proof-submission` to verify the final theorem.
 
 This lab uses Victor H. Aguiar's Afriat implementation in MathEconLib, pinned to
 `e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5`, with Lean `v4.35.0`.
