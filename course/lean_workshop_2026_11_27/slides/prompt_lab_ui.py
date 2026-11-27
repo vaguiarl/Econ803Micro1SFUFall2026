@@ -7,6 +7,20 @@ STARTER_URL = ('https://raw.githubusercontent.com/vaguiarl/Econ803Micro1SFUFall2
                'main/course/lean_workshop_2026_11_27/ECON803_Household_Lean_Starter.zip')
 
 
+def prompt_box(key, text, label, noun='prompt', placement='', print_text=False):
+    """One disclosure and a separate copy action, usable even while collapsed."""
+    field = escape(key, quote=True)
+    title = escape(label, quote=True)
+    print_body = f'<pre class="paper-prompt">{escape(text)}</pre>' if print_text else ''
+    return f"""
+<div class="prompt-box {placement}">
+<details><summary><span class="when-closed">Show {noun}</span><span class="when-open">Hide {noun}</span></summary>
+<div class="prompt-field"><textarea id="{field}" aria-label="{title}" readonly spellcheck="false" rows="8">{escape(text)}</textarea>
+<p class="manual-copy" hidden>Text selected. Press ⌘C or Ctrl+C, or use your device’s Copy command.</p></div></details>
+<button type="button" class="copy-text" aria-controls="{field}">Copy {noun}</button>
+<span class="copy-status" role="status"></span>{print_body}</div>"""
+
+
 def lab_pages(lab):
     """Return the public anchor, picker label, and markup for each lab page."""
     course_title = escape(lab['title'])
@@ -41,12 +55,8 @@ def lab_pages(lab):
                         for b in model['blocks'])
         copy = ''
         if model is lab['model'][-1]:
-            copy = f"""
-<div class="model-actions"><button type="button" class="copy-model" aria-controls="whole-model">Copy economic model</button></div>
-<dialog class="model-copy-dialog" aria-labelledby="model-copy-title">
-<h3 id="model-copy-title">Economic model for Codex</h3><p>Press Ctrl+C or ⌘C to copy the selected text.</p>
-<pre id="whole-model" tabindex="0">{escape(model_text)}</pre>
-<form method="dialog"><button>Close</button></form></dialog>"""
+            copy = prompt_box('whole-model', model_text, 'Complete household model for Codex',
+                              noun='economic model', placement='model-actions')
         page('lab-' + model['id'], model['title'], model['lead'], f"""
 <dl class="model-facts">{terms}</dl>
 <p class="model-question">{escape(model['question'])}</p>{copy}""")
@@ -54,11 +64,7 @@ def lab_pages(lab):
     for step in lab['steps']:
         key = 'lab-' + step['id']
         page(key, step['title'], step['lead'], f"""
-<div class="lab-prompt">
-<div class="lab-prompt-head"><h3>Prompt for Codex</h3>
-<button type="button" class="copy-prompt" aria-controls="{key}-text">Copy prompt</button></div>
-<pre id="{key}-text" tabindex="0"><code>{escape(step['prompt'])}</code></pre>
-</div>
+{prompt_box(key + '-text', step['prompt'], step['title'], print_text=True)}
 <div class="lab-evidence"><h3>Check your result</h3><p>{escape(step['check'])}</p></div>""")
     return pages
 
@@ -70,15 +76,26 @@ LAB_CSS = """
 .lab-running span:last-child{font-weight:normal;color:#476468;white-space:nowrap;flex-shrink:0}
 .lab-page h2{font:bold 43px/1.1 Georgia,serif;margin:17px 0 10px;letter-spacing:-.02em}
 .lab-lead{font-size:25px;line-height:1.25;margin:0 0 18px;max-width:1130px}
-.lab-prompt{background:#173438;color:#f6fbf8;padding:15px 22px 19px;border-left:5px solid #459b83}
-.lab-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:11px}
-.lab-prompt-head h3,.lab-evidence h3{margin:0;font-size:19px;line-height:1.2}
-.lab-prompt-head h3{color:#a6e0c8}
-.copy-prompt,.copy-model{font:bold 17px/1.1 Arial,sans-serif;border:1px solid #abc9c2;border-radius:4px;
-  padding:8px 15px;color:var(--ink);background:#e7f3ec;cursor:pointer}
-.copy-prompt:focus-visible,.lab-prompt pre:focus-visible{outline:3px solid #e8b277;outline-offset:3px}
-.lab-prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;font:23px/1.32 Menlo,Consolas,monospace;margin:0}
-.lab-prompt pre code{font:inherit}
+.prompt-box{position:relative;background:#173438;color:#f6fbf8;border-left:5px solid #459b83}
+.prompt-box details>summary{display:flex;align-items:center;gap:.55em;cursor:pointer;min-height:58px;
+  padding:8px 175px 8px 18px;color:#e2f6ed;font:bold 20px/1.2 Arial,sans-serif;list-style:none}
+.prompt-box summary::-webkit-details-marker{display:none}
+.prompt-box summary::before{content:"";width:.46em;height:.46em;border:solid #a6e0c8;border-width:0 2px 2px 0;
+  transform:rotate(-45deg);margin-right:.25em;flex-shrink:0}
+.prompt-box details[open]>summary::before{transform:rotate(45deg)}
+.prompt-box .when-open,.prompt-box details[open] .when-closed{display:none}
+.prompt-box details[open] .when-open{display:inline}
+.prompt-box summary:focus-visible,.copy-text:focus-visible,.prompt-field textarea:focus-visible{outline:3px solid #e8b277;outline-offset:-3px}
+.copy-text{position:absolute;top:7px;right:10px;min-height:44px;padding:6px 14px;color:var(--ink);background:#e7f3ec;
+  font:bold 18px/1.1 Arial,sans-serif;border:1px solid #abc9c2;border-radius:4px;cursor:pointer}
+.prompt-field{padding:2px 15px 13px;background:#173438}
+.prompt-field textarea{display:block;width:100%;field-sizing:content;min-height:5em;max-height:285px;overflow:auto;
+  resize:none;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;background:#fcfcf5;color:var(--ink);
+  font:21px/1.38 Menlo,Consolas,monospace;border:1px solid #abc9c2;border-radius:3px}
+.prompt-field .manual-copy{font:16px/1.25 Arial,sans-serif;margin:6px 0 0;color:white}
+.copy-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.paper-prompt{display:none}
+.lab-evidence h3{margin:0;font-size:19px;line-height:1.2}
 .lab-evidence{border-top:1px solid var(--rule);margin-top:19px;padding-top:14px;display:grid;grid-template-columns:185px 1fr;gap:16px}
 .lab-evidence h3{color:var(--teal);margin-top:3px}
 .lab-evidence p{font-size:24px;line-height:1.25;margin:0;white-space:pre-line}
@@ -92,15 +109,23 @@ LAB_CSS = """
 .model-facts dd{margin:0;font:24px/1.27 Arial,sans-serif;white-space:pre-line}
 .model-question{margin:14px 0 0;padding:14px 20px;background:#e5f0ea;border-left:4px solid var(--teal);font:24px/1.3 Georgia,serif}
 .model-actions{margin-top:8px}
-.model-copy-dialog{max-width:min(46rem,90vw);max-height:83vh;overflow:auto;color:var(--ink);background:var(--paper);border:1px solid var(--rule)}
-.model-copy-dialog h3{font: bold 1.4rem Georgia,serif;margin:.3em 0}
-.model-copy-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font:1rem/1.4 Arial,sans-serif;max-height:47vh;overflow:auto;padding:.6rem;background:white}
+.model-actions details>summary{padding-right:240px}
+body:not(.read) :is(.model-actions,.lecture-prompt) .prompt-field{position:absolute;z-index:1;bottom:100%;left:-5px;right:0;
+  padding-top:12px;border-left:5px solid #459b83;box-shadow:0 -5px 14px #152f3324}
+.lecture-prompt{position:absolute;width:508px;left:720px;top:430px}
+.lecture-prompt.boundary-main{left:52px;top:600px;width:622px}
+.lecture-prompt.boundary-followup{top:482px}
 body.read .lab-page{display:block;}
 .read .lab-running{font-size:1rem}
 .read .lab-page h2{font-size:2rem;margin:.7em 0 .35em}
 .read .lab-lead,.read .lab-evidence p,.read .lab-points li{font-size:1.12rem;line-height:1.5}
-.read .lab-prompt{padding:.8rem 1rem}
-.read .lab-prompt pre{font-size:1rem;line-height:1.45}
+.read .prompt-box{width:auto;max-width:100%;position:relative;inset:auto;margin:12px 0}
+.read .prompt-box details>summary{min-height:52px;font-size:1rem;padding:7px 125px 7px 10px}
+.read .prompt-box .copy-text{top:4px;right:5px;padding:5px 8px;font-size:.95rem}
+.read .model-actions details>summary{padding-right:173px}
+.read .prompt-field textarea{font:1rem/1.45 ui-monospace,monospace;max-height:50dvh}
+@media(max-width:360px){.read .model-actions details>summary{font-size:.92rem;padding-right:145px}
+  .read .model-actions .copy-text{font-size:.83rem}}
 .read .lab-evidence{display:block}
 .read .lab-evidence h3{margin:0 0 .4em}
 .read .starter-link{font-size:1.05rem}
@@ -108,35 +133,39 @@ body.read .lab-page{display:block;}
 .read .model-facts>div{display:block;padding:.8rem 0}
 .read .model-facts dt{font-size:1.2rem;margin:0 0 .3rem}
 .read .model-facts dd,.read .model-question{font-size:1.12rem;line-height:1.45}
-.read .copy-prompt{font-size:.95rem;flex-shrink:0}
-@media print{.slide.lab-page,.slide.lab-page[hidden]{display:flex}.copy-prompt,.model-actions,.model-copy-dialog{display:none}}
+@media print{
+  .slide.lab-page,.slide.lab-page[hidden]{display:flex}
+  .prompt-box details,.copy-text,.copy-status,.model-actions,.lecture-prompt{display:none}
+  .paper-prompt{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:23px/1.32 Menlo,monospace;padding:18px;margin:0}
+}
 """
 
 
 LAB_JS = """
 main.addEventListener('click', async event=>{
-  const button = event.target.closest('.copy-prompt,.copy-model');
+  const button = event.target.closest('.copy-text');
   if(!button)return;
-  const text = document.getElementById(button.getAttribute('aria-controls'));
-  const dialog=text.closest('dialog');
+  const box=button.closest('.prompt-box'), details=box.querySelector('details');
+  const field=document.getElementById(button.getAttribute('aria-controls'));
+  const manual=box.querySelector('.manual-copy'), status=box.querySelector('.copy-status');
+  if(!button.dataset.label)button.dataset.label=button.textContent;
+  clearTimeout(button.resetCopyTimer);
+  manual.hidden=true;
   let copied=false;
   if(window.isSecureContext && navigator.clipboard){
-    try{await navigator.clipboard.writeText(text.textContent);copied=true;}catch{}
+    try{await navigator.clipboard.writeText(field.value);copied=true;}catch{}
   }
   if(!copied){
-    if(dialog)dialog.showModal();
-    text.focus({preventScroll:true});
-    const range=document.createRange();
-    range.selectNodeContents(text);
-    const selection=window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
+    const wasOpen=details.open;
+    details.open=true;
+    field.focus({preventScroll:true});
+    field.select();
     try{copied=document.execCommand('copy');}catch{}
-    if(copied){selection.removeAllRanges();if(dialog)dialog.close();}
+    if(copied){details.open=wasOpen;button.focus({preventScroll:true});}
+    else{manual.hidden=false;}
   }
-  button.textContent=copied?'Copied':'Selected · press Ctrl+C or ⌘C';
-  clearTimeout(button.resetCopyTimer);
-  button.resetCopyTimer=setTimeout(()=>{button.textContent=dialog?'Copy economic model':'Copy prompt';},3500);
+  button.textContent=copied?'Copied':button.dataset.label;
+  status.textContent=copied?'Copied to clipboard.':manual.textContent;
+  button.resetCopyTimer=setTimeout(()=>{button.textContent=button.dataset.label;status.textContent='';},2500);
 });
-main.addEventListener('keydown',e=>{if(e.target.closest('dialog[open]'))e.stopPropagation();});
 """

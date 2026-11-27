@@ -145,6 +145,7 @@
   },
   "50": {
     "heading": "Make Codex account for a premise",
+    "prompt": "In BargainingBoundaryStarter.lean, compare the hypotheses of certificateA and certificateB. Which goal needs ε > 0, and which also needs ε ≤ 1? Show the line of each proof where the corresponding bound enters.",
     "lines": [
       "Ask which goal needs ε > 0 and which also uses ε ≤ 1.",
       "Read the hypotheses of certificateA and certificateB.",

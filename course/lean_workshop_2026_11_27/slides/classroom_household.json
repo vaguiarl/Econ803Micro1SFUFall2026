@@ -101,6 +101,7 @@
   },
   "26": {
     "heading": "What the search must return",
+    "prompt": "Use the data in check_split.py. Enumerate strictly positive Lindahl prices for A in steps of 1/2 at both dates. B pays the remainder of each market price. Test both members for GARP with the same split. Save the script, a passing pair and the four signed expenditure gaps. Enter the pair in LindahlSearchExercise.lean and run ./check.sh --lindahl-garp-submission. What does this witness tell us about uniqueness?",
     "lines": [
       "In half units, A has 9 possible prices at date 1 and 13 at date 2.",
       "For each of the 117 pairs, B pays the remainder at each date.",

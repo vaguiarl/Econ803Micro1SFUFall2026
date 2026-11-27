@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 from PIL import Image
-from prompt_lab_ui import LAB_CSS, LAB_JS, lab_pages
+from prompt_lab_ui import LAB_CSS, LAB_JS, lab_pages, prompt_box
 
 HERE = Path(__file__).resolve().parent
 FIGURES = {10: 'afriat-budgets', 22: 'heat-envelope', 25: 'two-date-garp', 40: 'open-endpoint'}
@@ -99,6 +99,22 @@ def textbox(el, title, number):
     return f'<{tag} class="el txt {role}" style="{escape(";".join(css), quote=True)}">{content}</{tag}>'
 
 
+def classroom_prompts(spec, number):
+    if number == 17:
+        example = json.loads((HERE / 'classroom_lean.json').read_text())['17']
+        text = 'Open AfriatDemo.lean. ' + ' '.join(example['lines']).strip('“”')
+        return prompt_box('demo-certificate-text', text, example['heading'], placement='lecture-prompt')
+    if number == 26:
+        search = json.loads((HERE / 'classroom_household.json').read_text())['26']
+        return prompt_box('lindahl-search-text', search['prompt'], spec['title'], placement='lecture-prompt')
+    if number == 50:
+        follow = json.loads((HERE / 'classroom_research.json').read_text())['50']
+        return (prompt_box('boundary-text', spec['text'], spec['title'], placement='lecture-prompt boundary-main')
+                + prompt_box('boundary-premise-text', follow['prompt'], follow['heading'],
+                             noun='question', placement='lecture-prompt boundary-followup'))
+    return ''
+
+
 def slide(render_dir, spec, number):
     raw = (render_dir / f'slide-{number}.layout.json').read_text()
     data = json.loads(raw)
@@ -137,6 +153,9 @@ def slide(render_dir, spec, number):
             parts.append(chart_image(render_dir / f'slide-{number}.png', rect, size))
         else:
             raise ValueError(f'Slide {number}: unhandled element {kind}')
+    prompts = classroom_prompts(spec, number)
+    if prompts:
+        parts.append(prompts)
     bg = data['slide']['backgroundColor']
     label = escape(f'Slide {number}. {title}', quote=True)
     markup = f'<section class="slide" id="slide-{number}" aria-label="{label}" style="background:{bg}">' + '\n'.join(parts) + '</section>'

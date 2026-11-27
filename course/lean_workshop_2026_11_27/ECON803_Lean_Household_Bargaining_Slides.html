@@ -38,15 +38,26 @@ body.read{background:var(--paper)}.read main{display:block;height:auto;overflow:
 .lab-running span:last-child{font-weight:normal;color:#476468;white-space:nowrap;flex-shrink:0}
 .lab-page h2{font:bold 43px/1.1 Georgia,serif;margin:17px 0 10px;letter-spacing:-.02em}
 .lab-lead{font-size:25px;line-height:1.25;margin:0 0 18px;max-width:1130px}
-.lab-prompt{background:#173438;color:#f6fbf8;padding:15px 22px 19px;border-left:5px solid #459b83}
-.lab-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:11px}
-.lab-prompt-head h3,.lab-evidence h3{margin:0;font-size:19px;line-height:1.2}
-.lab-prompt-head h3{color:#a6e0c8}
-.copy-prompt,.copy-model{font:bold 17px/1.1 Arial,sans-serif;border:1px solid #abc9c2;border-radius:4px;
-  padding:8px 15px;color:var(--ink);background:#e7f3ec;cursor:pointer}
-.copy-prompt:focus-visible,.lab-prompt pre:focus-visible{outline:3px solid #e8b277;outline-offset:3px}
-.lab-prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;font:23px/1.32 Menlo,Consolas,monospace;margin:0}
-.lab-prompt pre code{font:inherit}
+.prompt-box{position:relative;background:#173438;color:#f6fbf8;border-left:5px solid #459b83}
+.prompt-box details>summary{display:flex;align-items:center;gap:.55em;cursor:pointer;min-height:58px;
+  padding:8px 175px 8px 18px;color:#e2f6ed;font:bold 20px/1.2 Arial,sans-serif;list-style:none}
+.prompt-box summary::-webkit-details-marker{display:none}
+.prompt-box summary::before{content:"";width:.46em;height:.46em;border:solid #a6e0c8;border-width:0 2px 2px 0;
+  transform:rotate(-45deg);margin-right:.25em;flex-shrink:0}
+.prompt-box details[open]>summary::before{transform:rotate(45deg)}
+.prompt-box .when-open,.prompt-box details[open] .when-closed{display:none}
+.prompt-box details[open] .when-open{display:inline}
+.prompt-box summary:focus-visible,.copy-text:focus-visible,.prompt-field textarea:focus-visible{outline:3px solid #e8b277;outline-offset:-3px}
+.copy-text{position:absolute;top:7px;right:10px;min-height:44px;padding:6px 14px;color:var(--ink);background:#e7f3ec;
+  font:bold 18px/1.1 Arial,sans-serif;border:1px solid #abc9c2;border-radius:4px;cursor:pointer}
+.prompt-field{padding:2px 15px 13px;background:#173438}
+.prompt-field textarea{display:block;width:100%;field-sizing:content;min-height:5em;max-height:285px;overflow:auto;
+  resize:none;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;background:#fcfcf5;color:var(--ink);
+  font:21px/1.38 Menlo,Consolas,monospace;border:1px solid #abc9c2;border-radius:3px}
+.prompt-field .manual-copy{font:16px/1.25 Arial,sans-serif;margin:6px 0 0;color:white}
+.copy-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.paper-prompt{display:none}
+.lab-evidence h3{margin:0;font-size:19px;line-height:1.2}
 .lab-evidence{border-top:1px solid var(--rule);margin-top:19px;padding-top:14px;display:grid;grid-template-columns:185px 1fr;gap:16px}
 .lab-evidence h3{color:var(--teal);margin-top:3px}
 .lab-evidence p{font-size:24px;line-height:1.25;margin:0;white-space:pre-line}
@@ -60,15 +71,23 @@ body.read{background:var(--paper)}.read main{display:block;height:auto;overflow:
 .model-facts dd{margin:0;font:24px/1.27 Arial,sans-serif;white-space:pre-line}
 .model-question{margin:14px 0 0;padding:14px 20px;background:#e5f0ea;border-left:4px solid var(--teal);font:24px/1.3 Georgia,serif}
 .model-actions{margin-top:8px}
-.model-copy-dialog{max-width:min(46rem,90vw);max-height:83vh;overflow:auto;color:var(--ink);background:var(--paper);border:1px solid var(--rule)}
-.model-copy-dialog h3{font: bold 1.4rem Georgia,serif;margin:.3em 0}
-.model-copy-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font:1rem/1.4 Arial,sans-serif;max-height:47vh;overflow:auto;padding:.6rem;background:white}
+.model-actions details>summary{padding-right:240px}
+body:not(.read) :is(.model-actions,.lecture-prompt) .prompt-field{position:absolute;z-index:1;bottom:100%;left:-5px;right:0;
+  padding-top:12px;border-left:5px solid #459b83;box-shadow:0 -5px 14px #152f3324}
+.lecture-prompt{position:absolute;width:508px;left:720px;top:430px}
+.lecture-prompt.boundary-main{left:52px;top:600px;width:622px}
+.lecture-prompt.boundary-followup{top:482px}
 body.read .lab-page{display:block;}
 .read .lab-running{font-size:1rem}
 .read .lab-page h2{font-size:2rem;margin:.7em 0 .35em}
 .read .lab-lead,.read .lab-evidence p,.read .lab-points li{font-size:1.12rem;line-height:1.5}
-.read .lab-prompt{padding:.8rem 1rem}
-.read .lab-prompt pre{font-size:1rem;line-height:1.45}
+.read .prompt-box{width:auto;max-width:100%;position:relative;inset:auto;margin:12px 0}
+.read .prompt-box details>summary{min-height:52px;font-size:1rem;padding:7px 125px 7px 10px}
+.read .prompt-box .copy-text{top:4px;right:5px;padding:5px 8px;font-size:.95rem}
+.read .model-actions details>summary{padding-right:173px}
+.read .prompt-field textarea{font:1rem/1.45 ui-monospace,monospace;max-height:50dvh}
+@media(max-width:360px){.read .model-actions details>summary{font-size:.92rem;padding-right:145px}
+  .read .model-actions .copy-text{font-size:.83rem}}
 .read .lab-evidence{display:block}
 .read .lab-evidence h3{margin:0 0 .4em}
 .read .starter-link{font-size:1.05rem}
@@ -76,8 +95,11 @@ body.read .lab-page{display:block;}
 .read .model-facts>div{display:block;padding:.8rem 0}
 .read .model-facts dt{font-size:1.2rem;margin:0 0 .3rem}
 .read .model-facts dd,.read .model-question{font-size:1.12rem;line-height:1.45}
-.read .copy-prompt{font-size:.95rem;flex-shrink:0}
-@media print{.slide.lab-page,.slide.lab-page[hidden]{display:flex}.copy-prompt,.model-actions,.model-copy-dialog{display:none}}
+@media print{
+  .slide.lab-page,.slide.lab-page[hidden]{display:flex}
+  .prompt-box details,.copy-text,.copy-status,.model-actions,.lecture-prompt{display:none}
+  .paper-prompt{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:23px/1.32 Menlo,monospace;padding:18px;margin:0}
+}
 </style></head>
 <body><main aria-label="Lecture slides"><section class="slide" id="slide-1" aria-label="Slide 1. Lean and the collective household" style="background:rgba(21,47,51,1)"><div aria-hidden="true" class="el shape" style="left:753px;top:0px;width:527px;height:720px;background:#F7F3E9"></div>
 <p class="el txt prose" style="left:52px;top:52px;width:677px;height:34px;font-size:21px;font-family:Arial,sans-serif;color:#9CD9C3;text-align:left;font-weight:bold">ECON 803   /   Graduate microeconomics</p>
@@ -422,7 +444,14 @@ fixed.</p>
 <p class="el txt prose" style="left:720px;top:349.9px;width:508px;height:66px;font-size:25px;font-family:Arial,sans-serif;color:#152F33;text-align:left">Explain why each comparison across
 dates has slack of 1.”</p>
 <div aria-hidden="true" class="el shape" style="left:52px;top:647px;width:1176px;height:1px;background:#BBCAC5"></div>
-<p class="el txt prose" style="left:52px;top:658px;width:1176px;height:54px;font-size:19px;font-family:Arial,sans-serif;color:#476468;text-align:left">Useful tools: exact, simp, linarith, nlinarith</p></section>
+<p class="el txt prose" style="left:52px;top:658px;width:1176px;height:54px;font-size:19px;font-family:Arial,sans-serif;color:#476468;text-align:left">Useful tools: exact, simp, linarith, nlinarith</p>
+
+<div class="prompt-box lecture-prompt">
+<details><summary><span class="when-closed">Show prompt</span><span class="when-open">Hide prompt</span></summary>
+<div class="prompt-field"><textarea id="demo-certificate-text" aria-label="An instruction to try" readonly spellcheck="false" rows="8">Open AfriatDemo.lean. Prove the four inequalities in demo_certificate. Keep the observed prices and quantities fixed. Explain why each comparison across dates has slack of 1.</textarea>
+<p class="manual-copy" hidden>Text selected. Press ⌘C or Ctrl+C, or use your device’s Copy command.</p></div></details>
+<button type="button" class="copy-text" aria-controls="demo-certificate-text">Copy prompt</button>
+<span class="copy-status" role="status"></span></div></section>
 <section class="slide" id="slide-18" aria-label="Slide 18. Two people choose how much to heat their home" style="background:rgba(247,243,233,1)"><p class="el txt running" style="left:52px;top:27px;width:700px;height:24px;font-size:17px;font-family:Arial,sans-serif;color:#006B61;text-align:left;font-weight:bold">The collective household</p>
 <p class="el txt running" style="left:1060px;top:27px;width:167px;height:24px;font-size:17px;font-family:Arial,sans-serif;color:#476468;text-align:right">Slide 18</p>
 <div aria-hidden="true" class="el shape" style="left:52px;top:57px;width:1176px;height:1.5px;background:#BBCAC5"></div>
@@ -588,10 +617,9 @@ gain and leave B whole?</p>
 
 <dl class="model-facts"><div><dt>The personal budget and GARP</dt><dd>Set mᵗ(i) = cᵗ(i) + πᵗ(i)Qᵗ. Member i can afford any (c, q) ≥ 0 with c + πᵗ(i)q ≤ mᵗ(i). Test GARP across dates for each member’s choices (cᵗ(i), Qᵗ) at prices (1, πᵗ(i)).</dd></div><div><dt>Individual rationalization</dt><dd>Seek continuous, concave, strictly increasing utilities. On every observed personal budget, the chosen bundle must attain at least as much utility as every affordable bundle. Ties are allowed.</dd></div><div><dt>Household Pareto efficiency</dt><dd>Compare the observation with every feasible (a, b, q) on the household budget. A Pareto improvement gives both members at least their observed utility and at least one member strictly more. Efficiency rules out such an alternative.</dd></div></dl>
 <p class="model-question">At the split (3, 2), A’s bill for (5, 2, 1) is 8, above A’s budget of 7. Which budget governs efficiency? Write one sentence saying what two GARP tests might imply.</p>
-<div class="model-actions"><button type="button" class="copy-model" aria-controls="whole-model">Copy economic model</button></div>
-<dialog class="model-copy-dialog" aria-labelledby="model-copy-title">
-<h3 id="model-copy-title">Economic model for Codex</h3><p>Press Ctrl+C or ⌘C to copy the selected text.</p>
-<pre id="whole-model" tabindex="0">The household and its budget
+<div class="prompt-box model-actions">
+<details><summary><span class="when-closed">Show economic model</span><span class="when-open">Hide economic model</span></summary>
+<div class="prompt-field"><textarea id="whole-model" aria-label="Complete household model for Codex" readonly spellcheck="false" rows="8">The household and its budget
 
 A and B can transfer private consumption between them. They share the same heating level. One unit of private consumption costs one dollar.
 
@@ -619,8 +647,10 @@ Seek continuous, concave, strictly increasing utilities. On every observed perso
 Household Pareto efficiency
 Compare the observation with every feasible (a, b, q) on the household budget. A Pareto improvement gives both members at least their observed utility and at least one member strictly more. Efficiency rules out such an alternative.
 
-At the split (3, 2), A’s bill for (5, 2, 1) is 8, above A’s budget of 7. Which budget governs efficiency? Write one sentence saying what two GARP tests might imply.</pre>
-<form method="dialog"><button>Close</button></form></dialog>
+At the split (3, 2), A’s bill for (5, 2, 1) is 8, above A’s budget of 7. Which budget governs efficiency? Write one sentence saying what two GARP tests might imply.</textarea>
+<p class="manual-copy" hidden>Text selected. Press ⌘C or Ctrl+C, or use your device’s Copy command.</p></div></details>
+<button type="button" class="copy-text" aria-controls="whole-model">Copy economic model</button>
+<span class="copy-status" role="status"></span></div>
 </section>
 
 <section class="slide lab-page" id="lab-propose" aria-label="Lab D. Ask Codex for a conjecture you can defend">
@@ -628,11 +658,13 @@ At the split (3, 2), A’s bill for (5, 2, 1) is 8, above A’s budget of 7. Whi
 <h2>Ask Codex for a conjecture you can defend</h2>
 <p class="lab-lead">Decide what the data can establish before writing any Lean.</p>
 
-<div class="lab-prompt">
-<div class="lab-prompt-head"><h3>Prompt for Codex</h3>
-<button type="button" class="copy-prompt" aria-controls="lab-propose-text">Copy prompt</button></div>
-<pre id="lab-propose-text" tabindex="0"><code>Read the economic model in HOUSEHOLD_PROOF_PROMPTS.md. Ask me for my one sentence conjecture and wait. Then compare it with your own. List the data, the GARP hypotheses and what must be proved. Decide which objects stay fixed across dates. Use HouseholdProofLab.lean to propose a Lean signature named efficient_of_member_garp in namespace HouseholdProofLab. Would doubling A’s utility change the choices? Show me the signature and wait for my approval before proving it.</code></pre>
-</div>
+
+<div class="prompt-box ">
+<details><summary><span class="when-closed">Show prompt</span><span class="when-open">Hide prompt</span></summary>
+<div class="prompt-field"><textarea id="lab-propose-text" aria-label="Ask Codex for a conjecture you can defend" readonly spellcheck="false" rows="8">Read the economic model in HOUSEHOLD_PROOF_PROMPTS.md. Ask me for my one sentence conjecture and wait. Then compare it with your own. List the data, the GARP hypotheses and what must be proved. Decide which objects stay fixed across dates. Use HouseholdProofLab.lean to propose a Lean signature named efficient_of_member_garp in namespace HouseholdProofLab. Would doubling A’s utility change the choices? Show me the signature and wait for my approval before proving it.</textarea>
+<p class="manual-copy" hidden>Text selected. Press ⌘C or Ctrl+C, or use your device’s Copy command.</p></div></details>
+<button type="button" class="copy-text" aria-controls="lab-propose-text">Copy prompt</button>
+<span class="copy-status" role="status"></span><pre class="paper-prompt">Read the economic model in HOUSEHOLD_PROOF_PROMPTS.md. Ask me for my one sentence conjecture and wait. Then compare it with your own. List the data, the GARP hypotheses and what must be proved. Decide which objects stay fixed across dates. Use HouseholdProofLab.lean to propose a Lean signature named efficient_of_member_garp in namespace HouseholdProofLab. Would doubling A’s utility change the choices? Show me the signature and wait for my approval before proving it.</pre></div>
 <div class="lab-evidence"><h3>Check your result</h3><p>Read it aloud. One pair of utilities must work at all dates. Each date may have its own welfare weights.</p></div>
 </section>
 
@@ -641,11 +673,13 @@ At the split (3, 2), A’s bill for (5, 2, 1) is 8, above A’s budget of 7. Whi
 <h2>Find the Afriat result that carries the proof</h2>
 <p class="lab-lead">Two theorems both say a utility exists. Only one also hands you the numbers you need.</p>
 
-<div class="lab-prompt">
-<div class="lab-prompt-head"><h3>Prompt for Codex</h3>
-<button type="button" class="copy-prompt" aria-controls="lab-inspect-text">Copy prompt</button></div>
-<pre id="lab-inspect-text" tabindex="0"><code>Work in lean_lab. Create HouseholdSubmission.lean with import HouseholdProofLab. Open MathEconLib.RevealedPreference. Use #check on garp_iff_hasRegularUtilityRationalization and garp_iff_exists_afriatCertificate_and_regularUtility. Also inspect LindahlDemo.weighted_max and LindahlDemo.efficient_of_weighted_max. Run lake env lean HouseholdSubmission.lean. From the actual signatures, tell me which forward implication supplies the positive multipliers and the support inequalities.</code></pre>
-</div>
+
+<div class="prompt-box ">
+<details><summary><span class="when-closed">Show prompt</span><span class="when-open">Hide prompt</span></summary>
+<div class="prompt-field"><textarea id="lab-inspect-text" aria-label="Find the Afriat result that carries the proof" readonly spellcheck="false" rows="8">Work in lean_lab. Create HouseholdSubmission.lean with import HouseholdProofLab. Open MathEconLib.RevealedPreference. Use #check on garp_iff_hasRegularUtilityRationalization and garp_iff_exists_afriatCertificate_and_regularUtility. Also inspect LindahlDemo.weighted_max and LindahlDemo.efficient_of_weighted_max. Run lake env lean HouseholdSubmission.lean. From the actual signatures, tell me which forward implication supplies the positive multipliers and the support inequalities.</textarea>
+<p class="manual-copy" hidden>Text selected. Press ⌘C or Ctrl+C, or use your device’s Copy command.</p></div></details>
+<button type="button" class="copy-text" aria-controls="lab-inspect-text">Copy prompt</button>
+<span class="copy-status" role="status"></span><pre class="paper-prompt">Work in lean_lab. Create HouseholdSubmission.lean with import HouseholdProofLab. Open MathEconLib.RevealedPreference. Use #check on garp_iff_hasRegularUtilityRationalization and garp_iff_exists_afriatCertificate_and_regularUtility. Also inspect LindahlDemo.weighted_max and LindahlDemo.efficient_of_weighted_max. Run lake env lean HouseholdSubmission.lean. From the actual signatures, tell me which forward implication supplies the positive multipliers and the support inequalities.</pre></div>
 <div class="lab-evidence"><h3>Check your result</h3><p>Find Uᵗ and λᵗ in the output. A bare existence proof for an arbitrary utility does not supply this particular certificate.</p></div>
 </section>
 
@@ -654,11 +688,13 @@ At the split (3, 2), A’s bill for (5, 2, 1) is 8, above A’s budget of 7. Whi
 <h2>Use the library once for each person</h2>
 <p class="lab-lead">A and B face different personal prices. The two calls must use their respective datasets.</p>
 
-<div class="lab-prompt">
-<div class="lab-prompt-head"><h3>Prompt for Codex</h3>
-<button type="button" class="copy-prompt" aria-controls="lab-certificates-text">Copy prompt</button></div>
-<pre id="lab-certificates-text" tabindex="0"><code>In HouseholdSubmission.lean, prove a helper for an arbitrary member dataset D. From GARP D, return Afriat levels, positive multipliers, the inequalities, and regularity and rationalization of the very same envelope. Use the forward direction of the library equivalence. Check the helper on H.memberA and H.memberB with their own GARP hypotheses. Compile. Show me the two calls and explain which data change between them.</code></pre>
-</div>
+
+<div class="prompt-box ">
+<details><summary><span class="when-closed">Show prompt</span><span class="when-open">Hide prompt</span></summary>
+<div class="prompt-field"><textarea id="lab-certificates-text" aria-label="Use the library once for each person" readonly spellcheck="false" rows="8">In HouseholdSubmission.lean, prove a helper for an arbitrary member dataset D. From GARP D, return Afriat levels, positive multipliers, the inequalities, and regularity and rationalization of the very same envelope. Use the forward direction of the library equivalence. Check the helper on H.memberA and H.memberB with their own GARP hypotheses. Compile. Show me the two calls and explain which data change between them.</textarea>
+<p class="manual-copy" hidden>Text selected. Press ⌘C or Ctrl+C, or use your device’s Copy command.</p></div></details>
+<button type="button" class="copy-text" aria-controls="lab-certificates-text">Copy prompt</button>
+<span class="copy-status" role="status"></span><pre class="paper-prompt">In HouseholdSubmission.lean, prove a helper for an arbitrary member dataset D. From GARP D, return Afriat levels, positive multipliers, the inequalities, and regularity and rationalization of the very same envelope. Use the forward direction of the library equivalence. Check the helper on H.memberA and H.memberB with their own GARP hypotheses. Compile. Show me the two calls and explain which data change between them.</pre></div>
 <div class="lab-evidence"><h3>Check your result</h3><p>The two certificates may differ. Keep the link between each certificate and the envelope utility it constructs.</p></div>
 </section>
 
@@ -667,11 +703,13 @@ At the split (3, 2), A’s bill for (5, 2, 1) is 8, above A’s budget of 7. Whi
 <h2>Turn two personal bounds into one household bound</h2>
 <p class="lab-lead">An alternative can move money between the two people. Only its total cost must fit the household budget.</p>
 
-<div class="lab-prompt">
-<div class="lab-prompt-head"><h3>Prompt for Codex</h3>
-<button type="button" class="copy-prompt" aria-controls="lab-budget-text">Copy prompt</button></div>
-<pre id="lab-budget-text" tabindex="0"><code>In HouseholdSubmission.lean, write a lemma for an arbitrary date t and an alternative y affordable at the household’s market price. Use LindahlDemo.weighted_max with the two Afriat certificates. Explain why the two support bounds are divided by the positive multipliers at t and why the shared heat bills add to P times y.q. Compile the lemma. Check whether your proof accidentally assumes y is affordable for each person separately.</code></pre>
-</div>
+
+<div class="prompt-box ">
+<details><summary><span class="when-closed">Show prompt</span><span class="when-open">Hide prompt</span></summary>
+<div class="prompt-field"><textarea id="lab-budget-text" aria-label="Turn two personal bounds into one household bound" readonly spellcheck="false" rows="8">In HouseholdSubmission.lean, write a lemma for an arbitrary date t and an alternative y affordable at the household’s market price. Use LindahlDemo.weighted_max with the two Afriat certificates. Explain why the two support bounds are divided by the positive multipliers at t and why the shared heat bills add to P times y.q. Compile the lemma. Check whether your proof accidentally assumes y is affordable for each person separately.</textarea>
+<p class="manual-copy" hidden>Text selected. Press ⌘C or Ctrl+C, or use your device’s Copy command.</p></div></details>
+<button type="button" class="copy-text" aria-controls="lab-budget-text">Copy prompt</button>
+<span class="copy-status" role="status"></span><pre class="paper-prompt">In HouseholdSubmission.lean, write a lemma for an arbitrary date t and an alternative y affordable at the household’s market price. Use LindahlDemo.weighted_max with the two Afriat certificates. Explain why the two support bounds are divided by the positive multipliers at t and why the shared heat bills add to P times y.q. Compile the lemma. Check whether your proof accidentally assumes y is affordable for each person separately.</pre></div>
 <div class="lab-evidence"><h3>Check your result</h3><p>Each member sees the same change in heat. The welfare weights are 1/λᴬᵗ and 1/λᴮᵗ.</p></div>
 </section>
 
@@ -680,11 +718,13 @@ At the split (3, 2), A’s bill for (5, 2, 1) is 8, above A’s budget of 7. Whi
 <h2>Close the efficiency theorem in Lean</h2>
 <p class="lab-lead">The last step is a contradiction. A strict gain for either person would raise the positively weighted sum.</p>
 
-<div class="lab-prompt">
-<div class="lab-prompt-head"><h3>Prompt for Codex</h3>
-<button type="button" class="copy-prompt" aria-controls="lab-prove-text">Copy prompt</button></div>
-<pre id="lab-prove-text" tabindex="0"><code>Now prove HouseholdProofLab.efficient_of_member_garp in HouseholdSubmission.lean for arbitrary H. Use your two certificates to choose the envelope utilities once. Supply their regularity and individual rationalization. At each date combine your household bound with LindahlDemo.efficient_of_weighted_max. Compile after each completed lemma. If Lean rejects a line, show the first error, the goal and the proposed repair. Keep the approved theorem statement fixed. Use no sorry, admit or new axioms.</code></pre>
-</div>
+
+<div class="prompt-box ">
+<details><summary><span class="when-closed">Show prompt</span><span class="when-open">Hide prompt</span></summary>
+<div class="prompt-field"><textarea id="lab-prove-text" aria-label="Close the efficiency theorem in Lean" readonly spellcheck="false" rows="8">Now prove HouseholdProofLab.efficient_of_member_garp in HouseholdSubmission.lean for arbitrary H. Use your two certificates to choose the envelope utilities once. Supply their regularity and individual rationalization. At each date combine your household bound with LindahlDemo.efficient_of_weighted_max. Compile after each completed lemma. If Lean rejects a line, show the first error, the goal and the proposed repair. Keep the approved theorem statement fixed. Use no sorry, admit or new axioms.</textarea>
+<p class="manual-copy" hidden>Text selected. Press ⌘C or Ctrl+C, or use your device’s Copy command.</p></div></details>
+<button type="button" class="copy-text" aria-controls="lab-prove-text">Copy prompt</button>
+<span class="copy-status" role="status"></span><pre class="paper-prompt">Now prove HouseholdProofLab.efficient_of_member_garp in HouseholdSubmission.lean for arbitrary H. Use your two certificates to choose the envelope utilities once. Supply their regularity and individual rationalization. At each date combine your household bound with LindahlDemo.efficient_of_weighted_max. Compile after each completed lemma. If Lean rejects a line, show the first error, the goal and the proposed repair. Keep the approved theorem statement fixed. Use no sorry, admit or new axioms.</pre></div>
 <div class="lab-evidence"><h3>Check your result</h3><p>The proof must cover every affordable alternative at every observed date, including transfers of private spending.</p></div>
 </section>
 
@@ -693,11 +733,13 @@ At the split (3, 2), A’s bill for (5, 2, 1) is 8, above A’s budget of 7. Whi
 <h2>Test what your proof actually establishes</h2>
 <p class="lab-lead">A green check establishes the statement Lean read. Now check that it is the economics you intended.</p>
 
-<div class="lab-prompt">
-<div class="lab-prompt-head"><h3>Prompt for Codex</h3>
-<button type="button" class="copy-prompt" aria-controls="lab-audit-text">Copy prompt</button></div>
-<pre id="lab-audit-text" tabindex="0"><code>Run ./check.sh --household-proof-submission and show me the output for the exact theorem type and its axiom dependencies. Explain one assumption your proof used. Try pricing one shared hour at 4 for A and 2 for B when the market price is 5. Which accounting identity fails? Does that calculation alone refute every efficiency claim? Finally, explain what still has to be found when only market prices are observed.</code></pre>
-</div>
+
+<div class="prompt-box ">
+<details><summary><span class="when-closed">Show prompt</span><span class="when-open">Hide prompt</span></summary>
+<div class="prompt-field"><textarea id="lab-audit-text" aria-label="Test what your proof actually establishes" readonly spellcheck="false" rows="8">Run ./check.sh --household-proof-submission and show me the output for the exact theorem type and its axiom dependencies. Explain one assumption your proof used. Try pricing one shared hour at 4 for A and 2 for B when the market price is 5. Which accounting identity fails? Does that calculation alone refute every efficiency claim? Finally, explain what still has to be found when only market prices are observed.</textarea>
+<p class="manual-copy" hidden>Text selected. Press ⌘C or Ctrl+C, or use your device’s Copy command.</p></div></details>
+<button type="button" class="copy-text" aria-controls="lab-audit-text">Copy prompt</button>
+<span class="copy-status" role="status"></span><pre class="paper-prompt">Run ./check.sh --household-proof-submission and show me the output for the exact theorem type and its axiom dependencies. Explain one assumption your proof used. Try pricing one shared hour at 4 for A and 2 for B when the market price is 5. Which accounting identity fails? Does that calculation alone refute every efficiency claim? Finally, explain what still has to be found when only market prices are observed.</pre></div>
 <div class="lab-evidence"><h3>Check your result</h3><p>For the hidden price exercise you must find one split that passes GARP for both members before applying this theorem.</p></div>
 </section>
 
@@ -706,11 +748,13 @@ At the split (3, 2), A’s bill for (5, 2, 1) is 8, above A’s budget of 7. Whi
 <h2>Optional: propose the converse</h2>
 <p class="lab-lead">You have proved one direction. Can the same library help you prove a converse for this model?</p>
 
-<div class="lab-prompt">
-<div class="lab-prompt-head"><h3>Prompt for Codex</h3>
-<button type="button" class="copy-prompt" aria-controls="lab-extend-text">Copy prompt</button></div>
-<pre id="lab-extend-text" tabindex="0"><code>In a new HouseholdExtension.lean importing HouseholdProofLab, propose two candidate converses. Compare assuming only household Pareto efficiency with assuming EfficientRationalization H at the supplied prices. Inspect which individual optimality hypotheses the reverse Afriat implication needs. Choose a defensible theorem, state it for both members, and pause for my approval. Then prove it, run lake env lean HouseholdExtension.lean, and report exactly which parts of the household hypothesis you used.</code></pre>
-</div>
+
+<div class="prompt-box ">
+<details><summary><span class="when-closed">Show prompt</span><span class="when-open">Hide prompt</span></summary>
+<div class="prompt-field"><textarea id="lab-extend-text" aria-label="Optional: propose the converse" readonly spellcheck="false" rows="8">In a new HouseholdExtension.lean importing HouseholdProofLab, propose two candidate converses. Compare assuming only household Pareto efficiency with assuming EfficientRationalization H at the supplied prices. Inspect which individual optimality hypotheses the reverse Afriat implication needs. Choose a defensible theorem, state it for both members, and pause for my approval. Then prove it, run lake env lean HouseholdExtension.lean, and report exactly which parts of the household hypothesis you used.</textarea>
+<p class="manual-copy" hidden>Text selected. Press ⌘C or Ctrl+C, or use your device’s Copy command.</p></div></details>
+<button type="button" class="copy-text" aria-controls="lab-extend-text">Copy prompt</button>
+<span class="copy-status" role="status"></span><pre class="paper-prompt">In a new HouseholdExtension.lean importing HouseholdProofLab, propose two candidate converses. Compare assuming only household Pareto efficiency with assuming EfficientRationalization H at the supplied prices. Inspect which individual optimality hypotheses the reverse Afriat implication needs. Choose a defensible theorem, state it for both members, and pause for my approval. Then prove it, run lake env lean HouseholdExtension.lean, and report exactly which parts of the household hypothesis you used.</pre></div>
 <div class="lab-evidence"><h3>Check your result</h3><p>Explain why personal budget optimality matters when the proposed conclusion is GARP at these particular prices.</p></div>
 </section>
 <section class="slide" id="slide-24" aria-label="Slide 24. What if the Lindahl prices are unknown?" style="background:rgba(247,243,233,1)"><p class="el txt running" style="left:52px;top:27px;width:700px;height:24px;font-size:17px;font-family:Arial,sans-serif;color:#006B61;text-align:left;font-weight:bold">The collective household</p>
@@ -784,7 +828,14 @@ Which inequalities certify it?</p>
 <p class="el txt prose" style="left:71px;top:542px;width:1133px;height:24px;font-size:17px;font-family:Arial,sans-serif;color:#ACDAC9;text-align:left;font-weight:bold">Search over A’s prices</p>
 <p class="el txt prose" style="left:71px;top:570px;width:1134px;height:42px;font-size:26px;font-family:Arial,sans-serif;color:#FFFFFF;text-align:left">A pays (x, y).     B pays (5 − x, 7 − y).     Test both people with the same split.</p>
 <div aria-hidden="true" class="el shape" style="left:52px;top:647px;width:1176px;height:1px;background:#BBCAC5"></div>
-<p class="el txt prose" style="left:52px;top:658px;width:1176px;height:54px;font-size:19px;font-family:Arial,sans-serif;color:#476468;text-align:left">./check.sh --lindahl-garp-submission</p></section>
+<p class="el txt prose" style="left:52px;top:658px;width:1176px;height:54px;font-size:19px;font-family:Arial,sans-serif;color:#476468;text-align:left">./check.sh --lindahl-garp-submission</p>
+
+<div class="prompt-box lecture-prompt">
+<details><summary><span class="when-closed">Show prompt</span><span class="when-open">Hide prompt</span></summary>
+<div class="prompt-field"><textarea id="lindahl-search-text" aria-label="Find the prices with Codex and certify them in Lean" readonly spellcheck="false" rows="8">Use the data in check_split.py. Enumerate strictly positive Lindahl prices for A in steps of 1/2 at both dates. B pays the remainder of each market price. Test both members for GARP with the same split. Save the script, a passing pair and the four signed expenditure gaps. Enter the pair in LindahlSearchExercise.lean and run ./check.sh --lindahl-garp-submission. What does this witness tell us about uniqueness?</textarea>
+<p class="manual-copy" hidden>Text selected. Press ⌘C or Ctrl+C, or use your device’s Copy command.</p></div></details>
+<button type="button" class="copy-text" aria-controls="lindahl-search-text">Copy prompt</button>
+<span class="copy-status" role="status"></span></div></section>
 <section class="slide" id="slide-27" aria-label="Slide 27. Who gets the interview at X?" style="background:rgba(247,243,233,1)"><p class="el txt running" style="left:52px;top:27px;width:700px;height:24px;font-size:17px;font-family:Arial,sans-serif;color:#006B61;text-align:left;font-weight:bold">Matching</p>
 <p class="el txt running" style="left:1060px;top:27px;width:167px;height:24px;font-size:17px;font-family:Arial,sans-serif;color:#476468;text-align:right">Slide 27</p>
 <div aria-hidden="true" class="el shape" style="left:52px;top:57px;width:1176px;height:1.5px;background:#BBCAC5"></div>
@@ -1329,7 +1380,24 @@ also uses ε ≤ 1.</p>
 <p class="el txt prose" style="left:720px;top:315.8px;width:508px;height:66px;font-size:25px;font-family:Arial,sans-serif;color:#152F33;text-align:left">Read the hypotheses of certificateA and
 certificateB.</p>
 <p class="el txt prose" style="left:720px;top:386.8px;width:508px;height:66px;font-size:25px;font-family:Arial,sans-serif;color:#152F33;text-align:left">Then ask for the exact line where each
-bound enters the proof.</p></section>
+bound enters the proof.</p>
+
+<div class="prompt-box lecture-prompt boundary-main">
+<details><summary><span class="when-closed">Show prompt</span><span class="when-open">Hide prompt</span></summary>
+<div class="prompt-field"><textarea id="boundary-text" aria-label="A prompt for Codex" readonly spellcheck="false" rows="8">Read the README and BargainingBoundaryStarter.lean. Explain the quantifiers in the boundary theorem before editing.
+
+Prove the ε certificate inequalities and the cycle contradiction as separate lemmas. Preserve positivity and all stated conclusions. Compile each step.
+
+Then combine them to prove exact feasibility for R &gt; 1. Use no sorry, admit, or new axioms. Explain why passing every positive tolerance does not supply a certificate at R = 1.</textarea>
+<p class="manual-copy" hidden>Text selected. Press ⌘C or Ctrl+C, or use your device’s Copy command.</p></div></details>
+<button type="button" class="copy-text" aria-controls="boundary-text">Copy prompt</button>
+<span class="copy-status" role="status"></span></div>
+<div class="prompt-box lecture-prompt boundary-followup">
+<details><summary><span class="when-closed">Show question</span><span class="when-open">Hide question</span></summary>
+<div class="prompt-field"><textarea id="boundary-premise-text" aria-label="Make Codex account for a premise" readonly spellcheck="false" rows="8">In BargainingBoundaryStarter.lean, compare the hypotheses of certificateA and certificateB. Which goal needs ε &gt; 0, and which also needs ε ≤ 1? Show the line of each proof where the corresponding bound enters.</textarea>
+<p class="manual-copy" hidden>Text selected. Press ⌘C or Ctrl+C, or use your device’s Copy command.</p></div></details>
+<button type="button" class="copy-text" aria-controls="boundary-premise-text">Copy question</button>
+<span class="copy-status" role="status"></span></div></section>
 <section class="slide" id="slide-51" aria-label="Slide 51. Build and publish your proof" style="background:rgba(247,243,233,1)"><p class="el txt running" style="left:52px;top:27px;width:700px;height:24px;font-size:17px;font-family:Arial,sans-serif;color:#006B61;text-align:left;font-weight:bold">Research appendix</p>
 <p class="el txt running" style="left:1060px;top:27px;width:167px;height:24px;font-size:17px;font-family:Arial,sans-serif;color:#476468;text-align:right">Slide 51</p>
 <div aria-hidden="true" class="el shape" style="left:52px;top:57px;width:1176px;height:1.5px;background:#BBCAC5"></div>
@@ -1446,28 +1514,29 @@ window.addEventListener('afterprint',()=>{reading=priorReading;show(index);});
 show(fromHash());
 
 main.addEventListener('click', async event=>{
-  const button = event.target.closest('.copy-prompt,.copy-model');
+  const button = event.target.closest('.copy-text');
   if(!button)return;
-  const text = document.getElementById(button.getAttribute('aria-controls'));
-  const dialog=text.closest('dialog');
+  const box=button.closest('.prompt-box'), details=box.querySelector('details');
+  const field=document.getElementById(button.getAttribute('aria-controls'));
+  const manual=box.querySelector('.manual-copy'), status=box.querySelector('.copy-status');
+  if(!button.dataset.label)button.dataset.label=button.textContent;
+  clearTimeout(button.resetCopyTimer);
+  manual.hidden=true;
   let copied=false;
   if(window.isSecureContext && navigator.clipboard){
-    try{await navigator.clipboard.writeText(text.textContent);copied=true;}catch{}
+    try{await navigator.clipboard.writeText(field.value);copied=true;}catch{}
   }
   if(!copied){
-    if(dialog)dialog.showModal();
-    text.focus({preventScroll:true});
-    const range=document.createRange();
-    range.selectNodeContents(text);
-    const selection=window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
+    const wasOpen=details.open;
+    details.open=true;
+    field.focus({preventScroll:true});
+    field.select();
     try{copied=document.execCommand('copy');}catch{}
-    if(copied){selection.removeAllRanges();if(dialog)dialog.close();}
+    if(copied){details.open=wasOpen;button.focus({preventScroll:true});}
+    else{manual.hidden=false;}
   }
-  button.textContent=copied?'Copied':'Selected · press Ctrl+C or ⌘C';
-  clearTimeout(button.resetCopyTimer);
-  button.resetCopyTimer=setTimeout(()=>{button.textContent=dialog?'Copy economic model':'Copy prompt';},3500);
+  button.textContent=copied?'Copied':button.dataset.label;
+  status.textContent=copied?'Copied to clipboard.':manual.textContent;
+  button.resetCopyTimer=setTimeout(()=>{button.textContent=button.dataset.label;status.textContent='';},2500);
 });
-main.addEventListener('keydown',e=>{if(e.target.closest('dialog[open]'))e.stopPropagation();});
 </script></body></html>
