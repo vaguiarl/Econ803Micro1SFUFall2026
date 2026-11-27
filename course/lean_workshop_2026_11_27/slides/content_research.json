@@ -1,13 +1,50 @@
 [
   {
-    "title": "What Lean checks",
+    "title": "What is Lean?",
     "items": [
-      "You state the objects, assumptions, and conclusion.",
-      "A proof supplies a term with the theorem’s type.",
-      "Lean’s kernel checks that term against its rules.",
-      "We still check that the statement matches the economic model."
+      "Lean is a programming language and a proof assistant. You can write a mathematical claim and check a proof of it.",
+      "Start by naming the objects and the assumptions your argument uses.",
+      "A tactic is an instruction that helps build the proof. Lean’s kernel checks the finished proof against your statement.",
+      "You choose what the statement means in economics. Today we start with a budget and finish with a household’s choices."
     ],
-    "notes": "Source: https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/ . Separate formal validity from economic interpretation. A successful proof does not establish that data satisfy the assumptions."
+    "notes": "Allow eight to ten minutes for slides 2 to 7, including a minute for students to try the error. Ask what must be specified before a computer can check an economic theorem. For the household later, the individual budgets and the allocation rule carry economic content. Official introduction: https://lean-lang.org/about/ . Tactics and the goal display: https://lean-lang.org/theorem_proving_in_lean4/Tactics/ ."
+  },
+  {
+    "title": "From one purchase to a budget theorem",
+    "code": "#eval decide ((7 : Nat) ≤ 10)\n\ntheorem budget_trans {cost income limit : Nat}\n    (affordable : cost ≤ income) (cap : income ≤ limit) :\n    cost ≤ limit := by",
+    "items": [
+      "The first line returns true for a purchase of 7 cents and a budget of 10.",
+      "The theorem uses any whole cent amounts. If cost ≤ income and income ≤ limit, what follows about cost?"
+    ],
+    "notes": "Open FirstProof.lean. Nat means natural numbers, including zero. Read a colon as “has type” in the declarations. affordable and cap name facts we may use. The conclusion is the inequality just before := by. Lean expects the proof to follow by. Ask the class to say the argument out loud before displaying the first screenshot. In the file, #check Nat.le_trans shows the type of the transitivity rule."
+  },
+  {
+    "title": "Read the goal at the cursor",
+    "kind": "screen",
+    "image": "01-goal.png",
+    "caption": "Above ⊢ are the facts you can use. To its right is the claim you still have to prove.",
+    "notes": "Open the Lean Infoview next to FirstProof.lean. Place the cursor immediately after by. Point first to the two named hypotheses and then to the turnstile ⊢. Ask students to read the goal as a sentence about the purchase. It changes as the cursor moves through the proof."
+  },
+  {
+    "title": "Use the first budget inequality",
+    "kind": "screen",
+    "image": "02-apply.png",
+    "caption": "Transitivity uses cost ≤ income as its first link. Lean asks for the missing link, income ≤ limit.",
+    "notes": "Pause after apply Nat.le_trans affordable. Ask everyone to predict the new goal before looking right. Lean matched the conclusion of transitivity to cost ≤ limit and filled its first premise with affordable. The remaining premise is visible beside the cursor."
+  },
+  {
+    "title": "Read the error when a step fails",
+    "kind": "screen",
+    "image": "03-error.png",
+    "caption": "Compare the two inequalities. Which hypothesis has exactly the type Lean expects?",
+    "notes": "Temporarily change the last line to exact affordable. This tries to give Lean cost ≤ income a second time. Lean expects income ≤ limit. Ask a student to name the missing hypothesis and explain the error in economics terms. Switch back after the class answers."
+  },
+  {
+    "title": "Finish the proof with the income cap",
+    "kind": "screen",
+    "image": "04-done.png",
+    "caption": "The hypothesis cap supplies income ≤ limit. The budget bound now holds for every triple satisfying the assumptions.",
+    "notes": "Replace exact affordable with exact cap. Look at the completed tactic state and run lean FirstProof.lean. Ask how one could prove a four amount chain from cost through allowance and income to a limit. The same workflow applies later: search for candidate personalized prices, state precisely what they must satisfy, and let Lean check the argument."
   },
   {
     "title": "MathEconLib",
@@ -19,15 +56,6 @@
     ],
     "caption": "mathecon.dev     github.com/matheconlib/matheconlib",
     "notes": "Sources: https://github.com/matheconlib/matheconlib/blob/main/README.md ; https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/Afriat.lean. Afriat files credit Victor H. Aguiar and document the port from his WGARP Lean development. Later API work includes coauthored contributions. Do not imply that all MathEconLib work is ours."
-  },
-  {
-    "title": "Reading a Lean theorem",
-    "code": "example (a b c : ℝ)\n    (hab : a ≤ b) (hbc : b ≤ c) :\n    a ≤ c := by\n  exact le_trans hab hbc",
-    "items": [
-      "a, b, c are real numbers. hab and hbc name the assumptions.",
-      "The goal follows by applying a theorem already in the library."
-    ],
-    "notes": "A small theorem to show syntax before economics. In a file that imports Mathlib, this example compiles. The final colon introduces the proposition to prove. by begins a tactic proof. exact supplies the whole proof term."
   },
   {
     "title": "The observed consumer data",

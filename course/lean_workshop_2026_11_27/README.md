@@ -6,12 +6,15 @@ Two people consume the same hours of heat. The worked example explains how indiv
 
 ## Class materials
 
-- [Lecture slides](ECON803_Lean_Household_Bargaining_Slides.pdf). Slides 14 to 19 cover personalized budgets. Slides 20 to 22 introduce the unknown price exercise.
+- [Lecture slides](ECON803_Lean_Household_Bargaining_Slides.pdf). Slides 2 to 7 introduce Lean with a budget proof. Slides 18 to 23 cover personalized budgets. Slides 24 to 26 introduce the unknown price exercise.
+- [Try your first Lean proof](lean_lab/FIRST_PROOF.md) with the [runnable example](lean_lab/FirstProof.lean). Slides 4 to 7 show the same proof in the editor, including one deliberate mistake.
 - [Main GARP worksheet](GARP_Lindahl_Lab.pdf), [candidate checker](lean_lab/check_split.py), and [student Lean file](lean_lab/LindahlSearchExercise.lean).
 - [Worked example with supplied prices](Lindahl_Household_Lab.pdf), [student exercise](lean_lab/LindahlExercise.lean), and [verified demonstration](lean_lab/LindahlDemo.lean).
-- [Three by three matching demonstration](lean_lab/MatchingDemo.lean) for slides 23 to 27.
+- [Three by three matching demonstration](lean_lab/MatchingDemo.lean) for slides 27 to 31.
 - [Download the student Lean project](ECON803_Household_Lean_Starter.zip) or [read the project setup](lean_lab/README.md).
-- [Optional research worksheet on bargaining weights](Household_Bargaining_Lab.pdf) for the appendix beginning on slide 28. This extension uses private goods and studies whether a bound on bargaining weight variation is attained.
+- [Optional research worksheet on bargaining weights](Household_Bargaining_Lab.pdf) for the appendix beginning on slide 32. This extension uses private goods and studies whether a bound on bargaining weight variation is attained.
+
+The four editor screenshots use a short copy of the theorem in `FirstProof.lean`. Follow the cursor through the [initial goal](slides/lean_screens/01-goal.png), the [remaining inequality](slides/lean_screens/02-apply.png), a [type mismatch](slides/lean_screens/03-error.png), and the [completed proof](slides/lean_screens/04-done.png).
 
 ## Before class
 

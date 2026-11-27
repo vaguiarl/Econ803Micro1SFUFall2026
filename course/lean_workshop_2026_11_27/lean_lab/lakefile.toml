@@ -1,6 +1,9 @@
 name = "collective-afriat-workshop"
 version = "0.1.0"
-defaultTargets = ["CollectiveStarter", "AfriatDemo", "ScalarizationOptional", "BargainingBoundaryStarter", "MatchingDemo", "LindahlExercise", "LindahlSearchExercise"]
+defaultTargets = ["FirstProof", "CollectiveStarter", "AfriatDemo", "ScalarizationOptional", "BargainingBoundaryStarter", "MatchingDemo", "LindahlExercise", "LindahlSearchExercise"]
+
+[[lean_lib]]
+name = "FirstProof"
 
 [[require]]
 name = "matheconlib"

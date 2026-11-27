@@ -1,5 +1,9 @@
 # Collective Afriat Lean lab
 
+Start with [Your first Lean proof](FIRST_PROOF.md). Open [FirstProof.lean](FirstProof.lean) in VS Code and follow how a budget inequality becomes a proof. From this folder, run `lean FirstProof.lean` to check it. This example uses the standard library included with Lean.
+
+## Set up the economics examples
+
 This lab uses Victor H. Aguiar's Afriat implementation in MathEconLib, pinned to
 `e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5`, with Lean `v4.35.0`.
 The committed manifest pins transitive dependencies. The course's older `formal/`

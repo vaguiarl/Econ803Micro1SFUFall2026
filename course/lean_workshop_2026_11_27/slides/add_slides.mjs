@@ -19,7 +19,9 @@ export async function addSlides({presentation,input}){
     const number=presentation.slides.items.length;
     text(s,String(number),1166,674,52,25,'12pt',MUTED);
     s.speakerNotes.text=d.notes??'';
-    if(d.kind==='chart'){
+    if(d.kind==='screen'){
+      s.images.add({path:path.join(DIR,'lean_screens',d.image),alt:d.caption,position:{left:72,top:148,width:1136,height:450},fit:'contain'});
+    }else if(d.kind==='chart'){
       formula(s,d.formula,148,75,1090,85);
       const q=[0.5,1,1.5,2,2.5,3];
       s.charts.add('scatter',{position:{left:80,top:270,width:790,height:350},series:[

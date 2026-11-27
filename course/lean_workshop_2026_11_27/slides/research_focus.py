@@ -47,7 +47,8 @@ research = d[12:14] + d[16:20] + new
 research[0]['title'] = 'Optional research: variation in bargaining weights'
 research[1]['title'] = 'The research model uses private goods'
 next(slide for slide in research if slide['title']=='The in class research lab')['title']='Optional research exercise'
-final = d[:12] + json.loads((R/'lindahl.json').read_text()) + json.loads((R/'matching.json').read_text()) + research
+opening = json.loads((R/'first_proof.json').read_text())
+final = opening + [d[1]] + d[3:12] + json.loads((R/'lindahl.json').read_text()) + json.loads((R/'matching.json').read_text()) + research
 for s in final:
  if 'code' in s:s['code']=s['code'].replace('\\n','\n')
 (R/'content_research.json').write_text(json.dumps(final,ensure_ascii=False,indent=2)+'\n')
