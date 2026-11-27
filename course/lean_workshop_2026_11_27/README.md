@@ -2,15 +2,16 @@
 
 ECON 803, November 27, 2026. Victor Aguiar.
 
-The main exercise starts with a couple choosing private consumption and hours of heating for their home. Use Afriat’s theorem at each member’s personalized prices, then prove that the observed choices are Pareto efficient. The example supplies a candidate split of the heating price at each date. The papers by Cherchye, De Rock, and Vermeulen also study how to test for admissible splits when they are unobserved.
+Two people consume the same hours of heat. The worked example explains how individual Afriat inequalities support household efficiency when personalized prices are supplied. In the main lab, only market prices and quantities are given. Use Codex to find a price split and use Lean to prove that both personalized datasets satisfy GARP. The exercise assumes positive personal prices and observed private consumption for each member.
 
 ## Class materials
 
-- [Lecture slides](ECON803_Lean_Household_Bargaining_Slides.pdf). Slides 14 to 20 develop the collective household model.
-- [In class worksheet on Lindahl prices](Lindahl_Household_Lab.pdf), [student exercise](lean_lab/LindahlExercise.lean), and [verified demonstration](lean_lab/LindahlDemo.lean).
-- [Three by three matching demonstration](lean_lab/MatchingDemo.lean) for slides 21 to 25.
+- [Lecture slides](ECON803_Lean_Household_Bargaining_Slides.pdf). Slides 14 to 19 cover personalized budgets. Slides 20 to 22 introduce the unknown price exercise.
+- [Main GARP worksheet](GARP_Lindahl_Lab.pdf), [candidate checker](lean_lab/check_split.py), and [student Lean file](lean_lab/LindahlSearchExercise.lean).
+- [Worked example with supplied prices](Lindahl_Household_Lab.pdf), [student exercise](lean_lab/LindahlExercise.lean), and [verified demonstration](lean_lab/LindahlDemo.lean).
+- [Three by three matching demonstration](lean_lab/MatchingDemo.lean) for slides 23 to 27.
 - [Download the student Lean project](ECON803_Household_Lean_Starter.zip) or [read the project setup](lean_lab/README.md).
-- [Optional research worksheet on bargaining weights](Household_Bargaining_Lab.pdf) for the appendix beginning on slide 26. This extension uses private goods and studies whether a bound on bargaining weight variation is attained.
+- [Optional research worksheet on bargaining weights](Household_Bargaining_Lab.pdf) for the appendix beginning on slide 28. This extension uses private goods and studies whether a bound on bargaining weight variation is attained.
 
 ## Before class
 
@@ -24,10 +25,10 @@ These commands check setup and supplied modules. They deliberately do not certif
 
 ## During class
 
-1. Use the heating worksheet to check both members’ personalized budgets and Afriat inequalities by hand.
-2. Read LindahlDemo.lean and complete the three commented proofs in LindahlExercise.lean.
-3. Check the active proofs with `lake env lean LindahlExercise.lean`. Explain why adding the two support inequalities rules out every feasible Pareto improvement.
-4. Push your proof and explanation to your own repository. The instructions below start from the student ZIP.
+1. Compute each member’s two expenditure gaps by hand for an equal split. Compare with `python3 check_split.py 5/2 7/2` in lean_lab.
+2. Ask Codex to write a search over rational candidates. Use the same split for both people, with B receiving the residual at each date. Save the search script and all four gaps for a candidate that passes.
+3. Enter those prices and complete the theorem in LindahlSearchExercise.lean. Run `./check.sh --lindahl-garp-submission` and save the output.
+4. Push the script, proof and economic explanation to your own repository.
 
 ## Starting your own repository from the ZIP
 
@@ -61,14 +62,14 @@ Primary references:
 
 ## Source files
 
-Both worksheets have editable LaTeX source. Lecture content and notes are in slides/content_research.json. Typeset mathematical assets retain their .tex sources. The slides/add_slides.mjs callback authors the editable live presentation through Artifact Sessions.
+The worksheets have editable LaTeX sources. Lecture content and notes are in slides/content_research.json. Typeset mathematical assets retain their .tex sources. The slides/add_slides.mjs callback authors the editable live presentation through Artifact Sessions.
 
 The content pipeline is:
 
     python3 slides/build_content.py
     python3 slides/extend_household_garp.py
     python3 slides/research_focus.py
-    latexmk -pdf -interaction=nonstopmode -halt-on-error Lindahl_Household_Lab.tex Household_Bargaining_Lab.tex
+    latexmk -pdf -interaction=nonstopmode -halt-on-error GARP_Lindahl_Lab.tex Lindahl_Household_Lab.tex Household_Bargaining_Lab.tex
 
 The mathematical source pipeline requires a TeX installation and Poppler. Students can use the ready PDF and starter ZIP without regenerating the slides.
 

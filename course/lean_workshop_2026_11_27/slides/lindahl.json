@@ -23,9 +23,30 @@
     "title": "Can these prices support both choices?",
     "kind": "table",
     "values": [
-      ["Date", "Private (A, B)", "Heating Q", "Price P", "π(A)", "π(B)"],
-      ["1", "(4, 3)", "1", "5", "3", "2"],
-      ["2", "(4, 3)", "3", "2", "1", "1"]
+      [
+        "Date",
+        "Private (A, B)",
+        "Heating Q",
+        "Price P",
+        "π(A)",
+        "π(B)"
+      ],
+      [
+        "1",
+        "(4, 3)",
+        "1",
+        "5",
+        "3",
+        "2"
+      ],
+      [
+        "2",
+        "(4, 3)",
+        "3",
+        "2",
+        "1",
+        "1"
+      ]
     ],
     "items": [
       "Date 1. A’s personalized budget is 7 and B’s is 5. Together they spend 12.",
@@ -65,13 +86,55 @@
     "notes": "The proof covers every feasible nonnegative reallocation of private goods and the shared good. For general λ_it>0 the left side becomes Δu_A/λ_At + Δu_B/λ_Bt. Each positive reciprocal preserves the strict improvement. No comparison of interpersonal utility levels is required."
   },
   {
-    "title": "In class, prove the household step in Lean",
-    "items": [
-      "By hand, recover B’s date 1 Lindahl price and verify both members’ utility gains against the two date comparisons.",
-      "Open LindahlExercise.lean. Give Codex the price identity, both support inequalities, and the household budget. Have it explain how to combine them.",
-      "Compile your proof. In one sentence, explain why a feasible Pareto improvement would violate the bound. Push your proof and explanation to your repository."
+    "title": "What if the Lindahl prices are unknown?",
+    "kind": "table",
+    "values": [
+      [
+        "Observed",
+        "Date 1",
+        "Date 2"
+      ],
+      [
+        "Private consumption (A, B)",
+        "(6, 5)",
+        "(3, 2)"
+      ],
+      [
+        "Shared heating Q",
+        "1",
+        "2"
+      ],
+      [
+        "Market price per hour P",
+        "5",
+        "7"
+      ]
     ],
-    "caption": "Lindahl_Household_Lab.pdf   ·   LindahlExercise.lean   ·   LindahlDemo.lean",
-    "notes": "Use the Lindahl household worksheet. Students can read the verified demo to connect the finite certificate to global efficiency. For applications with hidden price and quantity splits, see Cherchye, De Rock, and Vermeulen (2011), https://doi.org/10.1093/restud/rdq018 ."
+    "items": [
+      "A pays x and y per hour. B pays 5 − x and 7 − y. All four prices must be positive.",
+      "Can one choice of x and y make both members’ choices satisfy GARP?"
+    ],
+    "caption": "The analyst observes both private quantities. Only the personal prices are missing.",
+    "notes": "This is a second dataset. Total household expenditure is 16 then 19. We search over prices while allowing each member their own stable preferences. Cherchye, De Rock and Vermeulen, Review of Economic Studies (2011), https://doi.org/10.1093/restud/rdq018 ."
+  },
+  {
+    "title": "Test a candidate on both personal budgets",
+    "items": [
+      "For each member i, calculate the cost of the other date’s bundle minus the cost of the chosen bundle. Use date t’s personal price for both bundles.",
+      "A gap ≤ 0 means the other bundle was affordable. A gap < 0 means it was strictly cheaper.",
+      "With two dates, GARP fails if both gaps are ≤ 0 and at least one is < 0. Two zero gaps allow indifference.",
+      "Try dividing each market price equally. Calculate both gaps for A, then for B. What do those four numbers tell you?"
+    ],
+    "notes": "For more dates use transitive closure of weak revealed preference and exclude a strictly cheaper return. With two dates every violation reduces to the two off diagonal comparisons. A rejected split alone never rejects the collective model."
+  },
+  {
+    "title": "Find the prices with Codex and certify them in Lean",
+    "items": [
+      "Ask Codex to enumerate positive splits in half units. At every candidate, compute B’s residual prices and check GARP for both people.",
+      "Save the search script and the four signed expenditure gaps. Enter the two rational prices in LindahlSearchExercise.lean.",
+      "Run the submission check. Lean proves that this split satisfies both members’ GARP conditions. Could another split also explain the observations?"
+    ],
+    "caption": "./check.sh --lindahl-garp-submission",
+    "notes": "Start with GARP_Lindahl_Lab.pdf. The candidate checker takes two exact rational inputs. Students implement the search, record the rejected equal split, and prove existence through their own concrete prices. A finite grid can prove existence by supplying a witness. Exhausting a grid cannot establish infeasibility over the real numbers."
   }
 ]

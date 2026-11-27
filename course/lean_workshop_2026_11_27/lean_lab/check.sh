@@ -2,8 +2,8 @@
 set -euo pipefail
 lab_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 mode="${1:---setup}"
-if [[ "$mode" != "--setup" && "$mode" != "--submission" && "$mode" != "--boundary-submission" ]]; then
-  echo "Usage: ./check.sh [--setup|--submission|--boundary-submission]" >&2
+if [[ "$mode" != "--setup" && "$mode" != "--submission" && "$mode" != "--lindahl-garp-submission" && "$mode" != "--boundary-submission" ]]; then
+  echo "Usage: ./check.sh [--setup|--submission|--boundary-submission|--lindahl-garp-submission]" >&2
   exit 2
 fi
 env_dir="${WORKSHOP_LAKE_ENV:-$lab_dir}"
@@ -37,6 +37,20 @@ run_lean() {
 run_lean -o "$build_dir/HouseholdSupplied.olean" "$lab_dir/HouseholdSupplied.lean"
 run_lean -o "$build_dir/LindahlDemo.olean" "$lab_dir/LindahlDemo.lean"
 run_lean "$lab_dir/LindahlExercise.lean"
+run_lean -o "$build_dir/LindahlGarp.olean" "$lab_dir/LindahlGarp.lean"
+run_lean -o "$build_dir/LindahlSearchExercise.olean" "$lab_dir/LindahlSearchExercise.lean"
+if [[ "$mode" == "--lindahl-garp-submission" ]]; then
+  cat > "$build_dir/LindahlGarpSubmission.lean" <<'LEAN'
+import LindahlSearchExercise
+open LindahlSearchExercise
+example : LindahlGarp.BothGARP priceA1 priceA2 := found_split
+example : ∃ x y : ℝ, LindahlGarp.BothGARP x y := ⟨priceA1, priceA2, found_split⟩
+#print axioms LindahlSearchExercise.found_split
+LEAN
+  run_lean "$build_dir/LindahlGarpSubmission.lean"
+  echo "Verified the student's concrete prices and both member GARP conditions."
+  exit 0
+fi
 run_lean -o "$build_dir/CollectiveStarter.olean" "$lab_dir/CollectiveStarter.lean"
 run_lean -o "$build_dir/BoundarySupplied.olean" "$lab_dir/BoundarySupplied.lean"
 run_lean -o "$build_dir/BargainingBoundaryStarter.olean" "$lab_dir/BargainingBoundaryStarter.lean"
@@ -87,5 +101,5 @@ LEAN
   run_lean "$build_dir/BoundarySubmissionCheck.lean"
   echo "Boundary submission theorem types, excluded endpoint, and printed dependencies checked."
 else
-  echo "Setup passed. For the Lindahl exercise, compile all three uncommented proofs. The optional private goods and boundary labs use --submission and --boundary-submission."
+  echo "Setup passed. Use --lindahl-garp-submission to verify the price split found in the search. The optional private goods and boundary labs use --submission and --boundary-submission."
 fi

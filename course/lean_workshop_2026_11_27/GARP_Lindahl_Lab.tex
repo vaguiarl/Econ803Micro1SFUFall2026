@@ -1,0 +1,94 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,microtype,amsmath,amssymb,booktabs,enumitem,xcolor,fancyhdr}
+\usepackage[margin=.9in,top=.78in,bottom=.82in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage[colorlinks=true,allcolors=teal!70!black,pdfauthor={Victor Aguiar},pdftitle={Find the household's Lindahl prices}]{hyperref}
+\definecolor{ink}{HTML}{193C4C}
+\definecolor{accent}{HTML}{006A69}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} ECON 803\quad Microeconomic Theory I}
+\fancyhead[R]{\small\sffamily\color{ink} Victor Aguiar}
+\fancyfoot[L]{\small\sffamily\color{accent} Collective household lab}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist[enumerate]{leftmargin=1.55em,itemsep=5pt,topsep=4pt}
+\newcommand{\parttitle}[1]{\par\smallskip{\large\sffamily\bfseries\color{accent}#1}\par}
+\newcommand{\A}{\mathrm A}\newcommand{\B}{\mathrm B}
+\begin{document}
+{\huge\sffamily\bfseries\color{ink} Find the household's Lindahl prices}\par
+A and B share an apartment. We observe each person's private spending and the household's hours of heat. Each person may value heat differently. Can one split of the price at each date explain both members' choices through stable individual preferences?
+
+\parttitle{1\quad The observed purchases}
+Private consumption $c_{it}$ has price one. Both members enjoy the same $Q_t$ hours of heat, purchased once at the market price $P_t$ per hour.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Date $t$ & A's private $c_{\A t}$ & B's private $c_{\B t}$ & Heat $Q_t$ & Price $P_t$\\
+\midrule
+1&6&5&1&5\\
+2&3&2&2&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+A candidate assigns A a personalized price $a_t$, where $0<a_t<P_t$. Then $\pi_{\A t}=a_t$ and $\pi_{\B t}=P_t-a_t$. The personalized budget at the observation is $m_{it}=c_{it}+\pi_{it}Q_t$. Only the market price and the three quantities in the table are observed at each date.
+
+\parttitle{2\quad Test a candidate split by hand}
+At date $t$ prices, the extra cost to member $i$ of switching to date $s$ is
+\[
+  d_i(t,s)=(c_{is}-c_{it})+\pi_{it}(Q_s-Q_t).
+\]
+When $d_i(t,s)\le0$, the other bundle was affordable and we draw the arrow $t\to s$. Mark the arrow strict when $d_i(t,s)<0$. The generalized axiom of revealed preference (GARP) rules out a directed cycle of affordable comparisons containing at least one strict arrow. With two dates, check the round trip $1\to2\to1$ for each member. Two zero gaps alone allow a tie.
+
+\begin{enumerate}
+\item Express $d_i(1,2)$ and $d_i(2,1)$ in terms of $\pi_{i1}$ and $\pi_{i2}$.
+\item Try dividing the heating price equally at each date. Fill in both rows and explain which arrow or arrows are strict. Does equal division rationalize this household?
+\end{enumerate}
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Member & $d_i(1,2)$ & $d_i(2,1)$ & GARP passes?\\
+\midrule
+A & \rule{1.15cm}{.3pt}&\rule{1.15cm}{.3pt}&\rule{1.6cm}{.3pt}\\
+B & \rule{1.15cm}{.3pt}&\rule{1.15cm}{.3pt}&\rule{1.6cm}{.3pt}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip Your signed cost expressions:\quad $d_i(1,2) =$ \rule{3cm}{.3pt},\quad $d_i(2,1) =$ \rule{3cm}{.3pt}.
+
+\newpage
+{\huge\sffamily\bfseries\color{ink} Search, then prove}\par
+\parttitle{3\quad Give Codex a search problem}
+Ask Codex to write a small search over the two unknowns $(a_1,a_2)$. Start with strictly positive half dollar increments below each market price. At each candidate, calculate B's prices by subtraction and check both members. Use exact rational arithmetic. Before searching, run \texttt{python3 check\_split.py 5/2 7/2} in \texttt{lean\_lab} to compare the equal split with your hand calculation.
+
+\textbf{A prompt you can adapt.} \emph{Read the two dated observations on page 1. Write a function that takes A's two candidate prices, forms B's complementary prices, and returns the four signed expenditure gaps. Use weak and strict affordability exactly as defined on page 1. Reproduce my equal division calculation, then find a candidate passing both GARP tests. Print the prices, gaps, and arrows so I can audit the result.}
+
+\begin{enumerate}[start=3]
+\item Record a passing split below. Check positivity and the two price sums by hand. Name the comparison that prevents a violation for each person.
+\end{enumerate}
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Member & Price at 1 & Price at 2 & $d_i(1,2)$ & $d_i(2,1)$\\
+\midrule
+A & \rule{1.35cm}{.3pt}&\rule{1.35cm}{.3pt}&\rule{1.35cm}{.3pt}&\rule{1.35cm}{.3pt}\\
+B & \rule{1.35cm}{.3pt}&\rule{1.35cm}{.3pt}&\rule{1.35cm}{.3pt}&\rule{1.35cm}{.3pt}\\
+\bottomrule
+\end{tabular}
+\end{center}
+A passing grid point proves existence because it is also a valid real price split. An unsuccessful grid search leaves open the possibility of an admissible real split between grid points.
+
+\parttitle{4\quad Turn the search result into a Lean proof}
+In the \href{https://github.com/vaguiarl/Econ803Micro1SFUFall2026/tree/main/course/lean_workshop_2026_11_27}{workshop}, open \texttt{lean\_lab} and read \texttt{LindahlGarp.lean}. Enter your witness and proof in \texttt{LindahlSearchExercise.lean}. Your proof must establish that there exists a split with positive personal prices adding to the market price at each date, and that \emph{both} personalized datasets satisfy GARP. In the general definition, a revealed preference comparison can follow a path of weak arrows of any finite length.
+\begin{center}\verb|./check.sh --lindahl-garp-submission|\end{center}
+
+Submit your search, your Lean proof, and the output of the check. In two sentences, explain why the same split must work for both people and what your proof tells us about their unobserved prices. Push your work to your own repository and include the commit link.
+
+\textbf{Extension.} Find a second passing split. Then pool private consumption and use market prices to test GARP on $(c_{\A t}+c_{\B t},Q_t)$. Compare that conclusion with the two individual tests.
+
+\smallskip\hrule\smallskip
+{\small\textsf{Reading.} \href{https://doi.org/10.1093/restud/rdq018}{Cherchye, De Rock, and Vermeulen (2011)}, \emph{The Revealed Preference Approach to Collective Consumption Behaviour: Testing and Sharing Rule Recovery}.}
+\end{document}

@@ -31,7 +31,16 @@ an incompatible toolchain. It checks the supplied modules and both student
 starters; `lake build` checks the standalone package targets. No instructor
 solution is included here.
 
-## Main household exercise
+## Main exercise: find personalized prices
+
+The household buys heat at market prices 5 and 7. Each member consumes the same observed heating quantity and their own observed private quantity. Find positive personal prices that sum to the market price at each date and make both member datasets satisfy GARP. Use the [student worksheet](https://github.com/vaguiarl/Econ803Micro1SFUFall2026/blob/main/course/lean_workshop_2026_11_27/GARP_Lindahl_Lab.pdf).
+
+1. Audit equal division with `python3 check_split.py 5/2 7/2`. Negative gaps mean the alternative bundle is strictly cheaper.
+2. Ask Codex to enumerate rational candidates and retain a passing pair and all four gaps. The supplied Python helper tests one pair. Its two date rule treats a double tie as consistent with GARP.
+3. In [LindahlSearchExercise.lean](LindahlSearchExercise.lean), uncomment the two price definitions and the theorem. Enter your prices and finish the proof. [LindahlGarp.lean](LindahlGarp.lean) proves that the arithmetic conditions imply MathEconLib’s GARP for both members.
+4. From this folder run `./check.sh --lindahl-garp-submission`. This command checks the types of your concrete certificate and the existential claim. The untouched starter fails this check. Push your search, proof, check output, and economic explanation to your own repository.
+
+## Worked example with supplied Lindahl prices
 
 Both people use the same hours of heating. Give each person a private consumption budget and a personalized price per hour. Once the two prices add to the market price, their individual Afriat support inequalities can be added to prove household efficiency.
 
