@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,mathpazo}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=4pt,topsep=6pt}
+\newcommand{\A}{\mathrm A}\newcommand{\B}{\mathrm B}
+\title{ECON 803 Research Lab\\Household Bargaining Stability in Lean}
+\author{Victor Aguiar}
+\date{November 27, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Aim.} Prove that household data can pass every strictly positive bargaining variation tolerance while failing the exact constant supporting weight test. Use the mathematical argument to guide Codex, then let Lean check the formal proof.
+
+\section*{The economic objects}
+At dates $t=1,2,3$, two members consume private bundles $x_{\A t},x_{\B t}$ at common positive prices $p_t$. Each member has a stable own consumption utility. Household alternatives satisfy
+\[
+ y_\A,y_\B\ge0,\qquad
+ p_t\cdot(y_\A+y_\B)\le p_t\cdot(x_{\A t}+x_{\B t}).
+\]
+Consumption splits are observed. This exercise does not infer unknown splits, model public goods, or identify unique bargaining weights.
+
+An Afriat certificate gives utility levels $U_{it}$ and multipliers $\lambda_{it}>0$ such that
+\[
+ U_{is}-U_{it}\le\lambda_{it}p_t\cdot(x_{is}-x_{it}),\qquad i=\A,\B.
+\]
+MathEconLib constructs a continuous, concave, strictly increasing utility from each certificate. The household maximizes $u_\A/\lambda_{\A t}+u_\B/\lambda_{\B t}$ on its shared budget.
+
+Define $\theta_t=\lambda_{\B t}/\lambda_{\A t}$ and its spread
+\[
+ \Delta=\frac{\max_t\theta_t}{\min_t\theta_t}.
+\]
+Independent positive utility rescaling leaves this spread unchanged. After rescaling one member, $\Delta\le R$ is equivalent to
+\[
+ \lambda_{\A t}\le\lambda_{\B t}\le R\lambda_{\A t}\quad\text{at every date}.
+\]
+Write $F_D(R)$ for existence of such a positive certificate.
+
+\section*{The three observations}
+\begin{center}
+\begin{tabular}{c@{\qquad}ccc}
+\toprule
+Date & Prices & A's bundle & B's bundle\\
+\midrule
+1 & $(2,1,1)$ & $(2,3,1)$ & $(2,1,3)$\\
+2 & $(1,2,1)$ & $(1,2,3)$ & $(5/2,3/2,5/2)$\\
+3 & $(1,1,2)$ & $(5/2,5/2,3/2)$ & $(5/2,5/2,3/2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All coordinates are positive. Each member spends 8 at every date, so household expenditure is always 16. Let $d_i(t,s)=p_t\cdot(x_{is}-x_{it})$.
+\newpage
+\section*{Part I. The mathematical proof}
+\begin{enumerate}
+\item Compute both $3\times3$ expenditure difference matrices. Rows use date $t$ prices and columns use date $s$ bundles.
+\item For $0<\varepsilon\le1$, verify the Afriat inequalities for
+\[
+\begin{aligned}
+\lambda_\A&=(1,1+\varepsilon,\varepsilon),&
+U_\A&=(0,-1,\varepsilon),\\
+\lambda_\B&=(1+\varepsilon,1+\varepsilon,\varepsilon),&
+U_\B&=(0,1+\varepsilon,1).
+\end{aligned}
+\]
+Check diagonal equalities separately from the off diagonal inequalities.
+\item Compute the three ratios $\theta_t$. For any $R>1$, explain how to select $\varepsilon$ so that $\Delta\le R$.
+\item Add A's inequalities along the cycle $1,2,3,1$. Add B's inequalities along $1,2,1$. Use these restrictions to rule out \emph{every} constant positive ratio $\lambda_{\B t}=k\lambda_{\A t}$.
+\item Combine both directions to prove
+\[
+ \boxed{F_D(R)\ \Longleftrightarrow\ R>1,\qquad R\ge1.}
+\]
+Explain why an infimum equal to one need not be a feasible minimum.
+\end{enumerate}
+The utility functions can differ across tolerances $\varepsilon$. Within each rationalization, however, the pair of utilities is stable across dates. Do not silently reverse these quantifiers.
+
+\section*{Part II. Codex and Lean}
+\begin{enumerate}
+\item Install Lean through the official instructions at \url{https://lean-lang.org/install/}. The recommended editor route uses VS Code and the Lean extension. Lean and MathEconLib are free. Open the \texttt{lean\_lab} folder itself.
+\item Use the committed Lean 4.35.0 toolchain and MathEconLib revision. Initialize once, then check the supplied files:
+\begin{verbatim}
+lake exe cache get
+lake build
+./check.sh
+\end{verbatim}
+\item Open \texttt{BargainingBoundaryStarter.lean}. Read the supplied definitions and the commented target statements. A compiling starter only checks setup.
+\item Complete the requested declarations, preserving their types. Ask Codex for one lemma at a time, run Lean, and use the first compiler error to guide the next repair.
+\item Run the completed boundary check:
+\begin{verbatim}
+./check.sh --boundary-submission > check_output.txt
+\end{verbatim}
+It must find the completed theorems and print their axiom dependencies. The untouched starter should fail this check.
+\end{enumerate}
+\newpage
+\section*{A useful Codex prompt}
+\begin{quote}
+Read the README and BargainingBoundaryStarter.lean. Explain the economic objects and the quantifiers in the theorem before editing. Prove the positive certificate family and the constant ratio contradiction as separate lemmas. Preserve the assumptions and conclusion. Reuse the supplied MathEconLib facts. Compile after each step. Do not use proof holes or new axioms. Explain the mathematical meaning of the final proof.
+\end{quote}
+
+\section*{Part III. An arbitrary threshold}
+For $c\ge1$, consider the expenditure differences
+\[
+D_\A(c)=\begin{pmatrix}0&-c&1\\1&0&1\\-1&1&0\end{pmatrix},
+\qquad
+D_\B=\begin{pmatrix}0&1&1\\-1&0&1\\1&1&0\end{pmatrix}.
+\]
+\begin{enumerate}
+\item Find a certificate whose ratio spread is $c+\varepsilon$.
+\item Prove that the same interacting cycles force $R>c$.
+\item Construct strictly positive prices and consumption realizing these matrices. Preserve equal, constant member expenditure.
+\item Prove exact feasibility at every $R>c$ and infeasibility at $R=c$.
+\end{enumerate}
+Further question: why can two observations not produce a missing finite threshold? Consider each member's admissible ratio $\lambda_{i0}/\lambda_{i1}$ as an interval. We have not proved that three goods are minimal.
+
+\section*{What to publish}
+Keep the completed Lean file, an explanation of both directions saved as \texttt{proof\_explanation.md}, and the successful check output. State exactly which result Lean verifies. Commit these to your own GitHub repository or authorized fork and push the commit. Keep build caches and credentials out of Git.
+
+\begin{verbatim}
+git status
+git add *.lean README.md proof_explanation.md check_output.txt
+git commit -m "Prove the household bargaining boundary theorem"
+git push
+\end{verbatim}
+The README explains how to start your own repository if the starter came from the ZIP download.
+
+\section*{Research context}
+Collective Afriat and CARP are established results. Restricted bargaining weight tests also predate this exercise. The explicit boundary construction has an independently checked proof and a compiled Lean reference. Its originality relative to the full literature remains under review. A verified theorem, an original theorem, and an empirical conclusion are separate claims.
+
+\small
+\noindent Sources: \href{https://github.com/matheconlib/matheconlib}{MathEconLib};
+\href{https://doi.org/10.1111/j.1468-0262.2006.00757.x}{Cherchye, De Rock, and Vermeulen (2007)};
+\href{https://doi.org/10.1016/j.jet.2009.11.001}{Cherchye, De Rock, and Vermeulen (2010)};
+\href{https://doi.org/10.1007/s11150-011-9125-6}{Bruyneel, Cherchye, and De Rock (2012)}.
+\end{document}

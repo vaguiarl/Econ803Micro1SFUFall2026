@@ -1,0 +1,404 @@
+[
+  {
+    "title": "What Lean checks",
+    "items": [
+      "You state the objects, assumptions, and conclusion.",
+      "A proof supplies a term with the theorem’s type.",
+      "Lean’s kernel checks that term against its rules.",
+      "We still check that the statement matches the economic model."
+    ],
+    "notes": "Source: https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/ . Separate formal validity from economic interpretation. A successful proof does not establish that data satisfy the assumptions."
+  },
+  {
+    "title": "MathEconLib",
+    "items": [
+      "A shared library of formal economic definitions and theorems.",
+      "It builds on Lean 4 and the mathematical library Mathlib.",
+      "Current areas include games, auctions, choice, matching, and revealed preference.",
+      "Our finite Afriat development is available in its revealed preference modules."
+    ],
+    "caption": "mathecon.dev     github.com/matheconlib/matheconlib",
+    "notes": "Sources: https://github.com/matheconlib/matheconlib/blob/main/README.md ; https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/Afriat.lean. Afriat files credit Victor H. Aguiar and document the port from his WGARP Lean development. Later API work includes coauthored contributions. Do not imply that all MathEconLib work is ours."
+  },
+  {
+    "title": "Reading a Lean theorem",
+    "code": "example (a b c : ℝ)\n    (hab : a ≤ b) (hbc : b ≤ c) :\n    a ≤ c := by\n  exact le_trans hab hbc",
+    "items": [
+      "a, b, c are real numbers. hab and hbc name the assumptions.",
+      "The goal follows by applying a theorem already in the library."
+    ],
+    "notes": "A small theorem to show syntax before economics. In a file that imports Mathlib, this example compiles. The final colon introduces the proposition to prove. by begins a tactic proof. exact supplies the whole proof term."
+  },
+  {
+    "title": "The observed consumer data",
+    "items": [
+      "Dates t belong to a finite, nonempty set.",
+      "At each date we observe a positive price vector pᵗ and a nonnegative bundle xᵗ.",
+      "Income equals observed expenditure pᵗ · xᵗ.",
+      "The library Dataset also records at least two goods and a nonzero observed bundle."
+    ],
+    "formula": "budget",
+    "formulaTop": 490,
+    "formulaHeight": 85,
+    "notes": "Source: https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/Basic.lean . These are the pinned Dataset assumptions. Utility maximization is weak: another affordable bundle can tie. Candidate z is nonnegative."
+  },
+  {
+    "title": "GARP",
+    "items": [
+      "Write t R s when the bundle chosen at s was affordable at t.",
+      "A chain of these comparisons gives t R* s.",
+      "GARP rules out a strictly cheaper return along that chain."
+    ],
+    "formula": "garp",
+    "formulaTop": 440,
+    "formulaHeight": 105,
+    "caption": "Direct comparison: pᵗ · xᵗ ≥ pᵗ · xˢ",
+    "notes": "Source: https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/GARP.lean. Index convention: t is revealed preferred to s if p^t x^s <= p^t x^t. Therefore, if t R* s, the return comparison at s must satisfy p^s x^s <= p^s x^t. Explain the direction carefully."
+  },
+  {
+    "title": "Afriat’s finite certificate",
+    "formula": "afriat",
+    "formulaTop": 200,
+    "formulaHeight": 110,
+    "items": [
+      "Uᵗ is a utility level assigned to observation t.",
+      "λᵗ is a strictly positive multiplier.",
+      "There is one inequality for every ordered pair of observations.",
+      "The utility levels and multipliers are witnesses to feasibility."
+    ],
+    "itemsTop": 355,
+    "notes": "Source: https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/GARP.lean. The display uses t for the support plane and s for the evaluated observation. The original theorem is Afriat (1967), DOI https://doi.org/10.2307/2525382 . Multipliers need not be uniquely identified."
+  },
+  {
+    "title": "The lower envelope utility",
+    "kind": "chart",
+    "formula": "envelope",
+    "notes": "Source: https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/AfriatGeometry.lean. Chart is an exact one-dimensional section of the class example: z=(q,1), planes q-2 and 2q-3. The utility is their lower envelope. At q=1 the support plane changes. Concavity does not require differentiability."
+  },
+  {
+    "title": "Why the certificate rationalizes choice",
+    "formula": "rationalization",
+    "formulaTop": 210,
+    "formulaHeight": 200,
+    "items": [
+      "The minimum lies below the support plane for date t.",
+      "Affordability makes that plane no higher than Uᵗ.",
+      "Afriat’s inequalities ensure u(xᵗ) = Uᵗ."
+    ],
+    "itemsTop": 440,
+    "notes": "Source: https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/AfriatGeometry.lean, globalAfriatUtility_le_support, globalAfriatUtility_eq_observed, globalAfriatUtility_rationalizes. The three inequalities are the proof architecture students will reuse in the household model."
+  },
+  {
+    "title": "The full finite Afriat theorem",
+    "items": [
+      "GARP holds exactly when the Afriat certificate exists.",
+      "The certificate constructs a continuous, concave, strictly increasing rationalizing utility.",
+      "Observed choices are weak maximizers.",
+      "The theorem allows ties and does not identify a unique utility."
+    ],
+    "caption": "Finite data and the declared Dataset assumptions matter",
+    "notes": "Sources: https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/GARP.lean; https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/Afriat.lean. Rationalization implies GARP using strict monotonicity and a budget perturbation. The graph-to-certificate direction is the difficult library result, not something students must recreate today."
+  },
+  {
+    "title": "Reusing our Afriat theorem",
+    "code": "import MathEconLib.RevealedPreference.Afriat\nopen MathEconLib.RevealedPreference\n\nexample {L : ℕ} {T : Type*}\n    [Finite T] [Nonempty T] (D : Dataset L T) :\n    GARP D ↔ HasRegularUtilityRationalization D := by\n  exact garp_iff_hasRegularUtilityRationalization D",
+    "caption": "The import supplies a checked theorem and its dependencies",
+    "notes": "Source: https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/Afriat.lean. This is theorem consumption, not a new independent proof of the hard direction. The workshop compiles a corresponding demo and checks its axiom dependencies. The pinned library commit is e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5, Lean 4.35.0."
+  },
+  {
+    "title": "A source walkthrough",
+    "items": [
+      "Basic.lean defines bundles, budgets, and datasets.",
+      "GARP.lean constructs and characterizes the finite certificate.",
+      "AfriatGeometry.lean proves envelope and support facts.",
+      "Afriat.lean packages the utility rationalization theorem."
+    ],
+    "caption": "Read the theorem’s hypotheses before calling it",
+    "notes": "Sources: https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/Basic.lean ; https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/GARP.lean ; https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/AfriatGeometry.lean ; https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/Afriat.lean. Open the actual files during the demonstration. Focus on mathematical interfaces rather than scrolling through every tactic."
+  },
+  {
+    "title": "Codex and the proof checker",
+    "items": [
+      "Give Codex the economic statement and the existing definitions.",
+      "Ask for a small lemma with every hypothesis explicit.",
+      "Compile that file and show Codex the exact first error.",
+      "Inspect the resulting statement as carefully as the proof."
+    ],
+    "caption": "Useful tools: exact, simp, linarith, nlinarith",
+    "notes": "Sources: MathEconLib Beginner’s Manual, Part 5: https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/docs/BeginnersManual.md . Do not replace a hard conclusion with an assumed hypothesis or allow sorry/admit/custom axioms. Compilation checks the written theorem; it does not approve a changed economic claim."
+  },
+  {
+    "title": "What is already known",
+    "items": [
+      "Collective Afriat and CARP characterize richer household models.",
+      "Restricted bargaining weight tests already exist.",
+      "Our research target concerns their boundary and exact attainment.",
+      "The new candidate theorem has a checked proof. Its literature novelty remains under review."
+    ],
+    "caption": "Cherchye, De Rock, Vermeulen (2007, 2010)     Bruyneel, Cherchye, De Rock (2012)",
+    "notes": "Sources: https://doi.org/10.1111/j.1468-0262.2006.00757.x ; https://doi.org/10.1016/j.jet.2009.11.001 ; https://www.iza.org/publications/dp/3794/an-afriat-theorem-for-the-collective-model-of-household-consumption . Do not conflate the2010 JET paper with the separate2009 JPE Opening the Black Box paper. CARP incorporates transitive member relations, not ordinary aggregate GARP. Restricted weights prior: https://doi.org/10.1007/s11150-011-9125-6 . This lecture does not claim a literature-first result on the basis of a bounded search."
+  },
+  {
+    "title": "A household with two members",
+    "items": [
+      "A and B consume private goods.",
+      "We observe each member’s consumption split at every date.",
+      "Both members face the same market prices.",
+      "The household can redistribute expenditure across its members."
+    ],
+    "formula": "household_budget",
+    "formulaTop": 490,
+    "formulaHeight": 85,
+    "notes": "This is the explicitly chosen class extension. Feasible candidates y_A and y_B are nonnegative. We do not impose a separate fixed income on each member. The exercise proves a sufficient condition for collective rationalization with observed private consumption, not a general theorem for latent splits or public goods."
+  },
+  {
+    "title": "An Afriat certificate for each member",
+    "formula": "household_cert",
+    "formulaTop": 190,
+    "formulaHeight": 100,
+    "secondFormula": "household_envelope",
+    "secondFormulaTop": 340,
+    "secondFormulaHeight": 105,
+    "caption": "For each i and t, λᵢᵗ > 0 and vᵢ(xᵢᵗ) = Uᵢᵗ",
+    "notes": "Each person has their own utility levels and positive multipliers. Market prices are common. The utility envelopes reuse MathEconLib.RevealedPreference.AfriatGeometry at the pinned commit. The observed split is essential input."
+  },
+  {
+    "title": "The household’s Pareto weights",
+    "formula": "weights",
+    "formulaTop": 210,
+    "formulaHeight": 140,
+    "items": [
+      "The weight on member i at date t is 1 / λᵢᵗ.",
+      "All weights are positive, and they may vary across dates.",
+      "Multiplying both weights by the same positive number leaves the maximizers unchanged."
+    ],
+    "itemsTop": 415,
+    "notes": "The displayed weighted sum is a collective utility representation for each observation. Normalize the reciprocal multipliers to sum to one if desired. These certificate weights are witnesses, not identified bargaining power parameters."
+  },
+  {
+    "title": "The key household inequality",
+    "formula": "scaled_gain",
+    "formulaTop": 200,
+    "formulaHeight": 120,
+    "secondFormula": "summed_gain",
+    "secondFormulaTop": 400,
+    "secondFormulaHeight": 100,
+    "caption": "Divide each support inequality by its positive multiplier, then add",
+    "notes": "The second line applies the single household budget. All utility changes and expenditure changes use the same date t. This is the central student proof obligation. Positivity is what permits division and preserves the inequality."
+  },
+  {
+    "title": "Why the allocation is Pareto efficient",
+    "formula": "pareto",
+    "formulaTop": 200,
+    "formulaHeight": 180,
+    "items": [
+      "A feasible Pareto improvement would strictly increase the weighted sum.",
+      "The previous inequality says no feasible candidate can increase that sum.",
+      "So a feasible Pareto improvement cannot exist."
+    ],
+    "itemsTop": 430,
+    "notes": "Use the weak Pareto improvement definition: neither member worse off, one strictly better off. Positive weights give a strict increase. This proves Pareto efficiency in the declared nonnegative budget set, not uniqueness of allocation or bargaining weights."
+  },
+  {
+    "title": "The research question",
+    "items": [
+      "A variation test passes whenever the data admit suitable member utilities and Pareto weights.",
+      "What happens at the sharp variation threshold?",
+      "Can every positive tolerance pass even though exact constant supporting weights fail?"
+    ],
+    "notes": "Research problem: nonattainment of the smallest compatible support-weight dispersion. Distinguish an infimum from a minimum and distinguish tolerance-specific rationalizing utilities from one fixed pair across all tolerances."
+  },
+  {
+    "title": "A scale invariant variation measure",
+    "formula": "dispersion",
+    "formulaTop": 185,
+    "formulaHeight": 140,
+    "secondFormula": "ratio_band",
+    "secondFormulaTop": 370,
+    "secondFormulaHeight": 100,
+    "caption": "Independent utility rescaling leaves the ratio spread unchanged",
+    "notes": "Finite nonempty dates are required for max/min. Define F_D(R) as existence of positive member Afriat certificates with dispersion at most R. Rescale one member certificate to make the smallest ratio1. The normalized band is then equivalent. This normalization is kernel checked in OpenEndpoint.lean. Supporting weights need not be uniquely identified bargaining weights."
+  },
+  {
+    "title": "The open threshold theorem",
+    "formula": "open_threshold",
+    "formulaTop": 190,
+    "formulaHeight": 120,
+    "items": [
+      "Three dates and three private goods suffice.",
+      "Prices and every observed consumption coordinate are strictly positive.",
+      "Both members spend the same amount at every date.",
+      "The sharp infimum is c, and no certificate attains it."
+    ],
+    "itemsTop": 350,
+    "notes": "The exact certificate theorem and the constructed regular utility sufficient rationalization compile in Lean4.35.0. Data are synthetic. The general economic supporting-value-function bridge is separately proved conventionally. Literature novelty remains unverified. The two-observation minimality statement is conventional, not currently kernel checked."
+  },
+  {
+    "title": "The concrete case c = 1",
+    "kind": "table",
+    "values": [
+      [
+        "Date",
+        "Prices",
+        "A’s bundle",
+        "B’s bundle",
+        "A spending",
+        "B spending"
+      ],
+      [
+        "1",
+        "(2,1,1)",
+        "(2,3,1)",
+        "(2,1,3)",
+        "8",
+        "8"
+      ],
+      [
+        "2",
+        "(1,2,1)",
+        "(1,2,3)",
+        "(5/2,3/2,5/2)",
+        "8",
+        "8"
+      ],
+      [
+        "3",
+        "(1,1,2)",
+        "(5/2,5/2,3/2)",
+        "(5/2,5/2,3/2)",
+        "8",
+        "8"
+      ]
+    ],
+    "items": [
+      "Household spending is 16 at all three observations.",
+      "The example has no zero prices, zero consumption, or changing income shares."
+    ],
+    "notes": "This is the Boundary.lean and BoundarySupplied.lean classroom example. OpenEndpoint.lean uses an additional common translation when c=1; it has the same expenditure differences and proof logic. Translations common across all dates preserve those differences."
+  },
+  {
+    "title": "The observable expenditure differences",
+    "formula": "boundary_gaps",
+    "formulaTop": 180,
+    "formulaHeight": 245,
+    "items": [
+      "Row t uses prices at date t. Column s evaluates the bundle at date s.",
+      "An entry is pᵗ · (xᵢˢ − xᵢᵗ).",
+      "These matrices contain all the data needed for the certificate proof."
+    ],
+    "itemsTop": 445,
+    "notes": "Both gap identities and the economic realization compile in Boundary.lean and OpenEndpoint.lean. The diagonal is zero. A negative entry is an affordable alternative relative to that member’s observed expenditure."
+  },
+  {
+    "title": "A certificate for every positive tolerance",
+    "formula": "boundary_certificates",
+    "formulaTop": 180,
+    "formulaHeight": 220,
+    "items": [
+      "Take 0 < ε ≤ 1.",
+      "Verify the finite Afriat inequalities exactly.",
+      "The library turns these witnesses into regular household utilities."
+    ],
+    "itemsTop": 450,
+    "notes": "Important quantifiers: for every epsilon, there exists a pair of stable-across-dates utilities. The pair may vary with epsilon. Both member certificate families, positivity and regular-envelope rationalizations are kernel checked."
+  },
+  {
+    "title": "The variation approaches one",
+    "formula": "boundary_ratios",
+    "formulaTop": 200,
+    "formulaHeight": 160,
+    "items": [
+      "The two endpoint ratios are attained among the three dates.",
+      "For any R > 1, choose ε small enough that 1 + ε ≤ R.",
+      "So every strictly positive tolerance is feasible."
+    ],
+    "itemsTop": 425,
+    "notes": "The ratio spread is invariant to positive affine member utility transformations. Reciprocating swaps the Pareto-weight convention and preserves multiplicative dispersion. This sequence does not give a constant-weight certificate at its limit."
+  },
+  {
+    "title": "Why exact constant weights fail",
+    "formula": "boundary_cycles",
+    "formulaTop": 175,
+    "formulaHeight": 210,
+    "items": [
+      "Add A’s three-date cycle and B’s two-date cycle.",
+      "If λᴮᵗ = k λᴬᵗ for all t and k > 0, B’s inequality reverses A’s strict ordering.",
+      "This is a contradiction."
+    ],
+    "itemsTop": 430,
+    "notes": "Kernel checked for every positive proportionality constant, not just equal multipliers. A’s three-date cycle uses1,2,3,1. B’s two-date cycle uses1,2,1. The positivity of A’s third multiplier supplies strictness."
+  },
+  {
+    "title": "Why every threshold can be open",
+    "formula": "threshold_cycle",
+    "formulaTop": 190,
+    "formulaHeight": 150,
+    "items": [
+      "Change one expenditure difference to −c.",
+      "The same pair of cycles forces R > c.",
+      "A parameterized family of certificates attains every larger bound."
+    ],
+    "itemsTop": 420,
+    "notes": "The complete positive-price, positive-consumption realization and iff result are in OpenEndpoint.lean for every real c>=1. The proof includes normalization with an arbitrary positive ratio scale. This is not a claim of empirically estimated bargaining variation."
+  },
+  {
+    "title": "Why three observations matter",
+    "items": [
+      "With two dates, each member’s admissible multiplier ratio is an interval.",
+      "If two such intervals overlap, a constant relative weight certificate exists.",
+      "If they are disjoint, the closest positive endpoints attain the sharp dispersion.",
+      "Three dates can instead create a missing boundary through interacting cycles."
+    ],
+    "caption": "Observation minimality has a conventional proof in the research note",
+    "notes": "The two-date ratio set is (0,infinity), [ell,infinity) with ell>0, or (0,u] with u>0, when the member admits a positive certificate. This proves every feasible minimum is attained with at most two dates. It does not prove that three goods are minimal."
+  },
+  {
+    "title": "The general cycle theorem",
+    "items": [
+      "At a fixed R, the Afriat and ratio restrictions form a linear feasibility problem.",
+      "Farkas’ alternative produces member-specific nonnegative circulations when the test fails.",
+      "Summing their weighted inequalities gives an explicit contradiction.",
+      "This suggests a household cycle criterion with a verifiable rejection certificate."
+    ],
+    "caption": "The general duality proof is conventional. The explicit boundary theorem is Lean checked.",
+    "notes": "See the private research note for the exact circulation balance and coupling identities. Do not claim full Farkas completeness was kernel checked. Restricted-weight LP testing itself is prior art. The cycle reformulation needs its own novelty audit."
+  },
+  {
+    "title": "The in class research lab",
+    "items": [
+      "On paper, identify the two cycles that rule out constant supporting weights.",
+      "In Codex and Lean, verify the ε certificate family.",
+      "Prove that the feasible variation bounds are exactly R > 1.",
+      "Extend the construction to an arbitrary threshold c ≥ 1."
+    ],
+    "caption": "Core: the three-date boundary theorem     Extension: arbitrary open endpoints",
+    "notes": "Use BargainingBoundaryStarter.lean, not the older classical household starter. The supplied economic realization lets the class focus on certificate and cycle proofs. Full instructor proofs remain private. Students can work in pairs and push a completed proof to their own repository."
+  },
+  {
+    "title": "A prompt for Codex",
+    "kind": "prompt",
+    "text": "Read the README and BargainingBoundaryStarter.lean. Explain the quantifiers in the boundary theorem before editing.\n\nProve the ε certificate inequalities and the cycle contradiction as separate lemmas. Preserve positivity and all stated conclusions. Compile each step.\n\nThen combine them to prove exact feasibility for R > 1. Use no sorry, admit, or new axioms. Explain why passing every positive tolerance does not supply a certificate at R = 1.",
+    "notes": "Use the supplied facts without adding the desired theorem as an assumption. Record the compiler errors resolved and explain the mathematical content of the final proof. A stronger extension uses the arbitrary-c data in the instructor research note."
+  },
+  {
+    "title": "Build and publish your proof",
+    "items": [
+      "Use the pinned Lean 4.35.0 and MathEconLib revision.",
+      "Run the startup check, then the completed boundary submission check.",
+      "Inspect the exact theorem statements and printed axiom dependencies.",
+      "Commit your proof and explanation to your own repository, then push."
+    ],
+    "caption": "A compiling unsolved starter establishes setup, not completion",
+    "notes": "The README gives exact commands including --boundary-submission. Keep .lake and credentials out of Git. Students use their own repository or authorized fork, not the instructor’s main branch."
+  },
+  {
+    "title": "What the theorem does and does not establish",
+    "items": [
+      "The explicit supporting-certificate boundary claim has a checked proof.",
+      "Positive-price regular utility envelopes provide the sufficient economic model.",
+      "The converse economic support argument is documented separately.",
+      "Literature novelty, statistical inference, and empirical relevance remain separate questions."
+    ],
+    "notes": "This slide states verification boundaries needed for a PhD audience. It does not downgrade the mathematical result. We have not established a literature-first claim, run a data application, or kernel checked the whole general dual theorem."
+  }
+]

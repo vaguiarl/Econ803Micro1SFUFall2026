@@ -1,0 +1,26 @@
+name = "collective-afriat-workshop"
+version = "0.1.0"
+defaultTargets = ["CollectiveStarter", "AfriatDemo", "ScalarizationOptional", "BargainingBoundaryStarter"]
+
+[[require]]
+name = "matheconlib"
+git = "https://github.com/matheconlib/matheconlib.git"
+rev = "e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5"
+
+[[lean_lib]]
+name = "CollectiveStarter"
+
+[[lean_lib]]
+name = "AfriatDemo"
+
+[[lean_lib]]
+name = "HouseholdSupplied"
+
+[[lean_lib]]
+name = "ScalarizationOptional"
+
+[[lean_lib]]
+name = "BoundarySupplied"
+
+[[lean_lib]]
+name = "BargainingBoundaryStarter"
