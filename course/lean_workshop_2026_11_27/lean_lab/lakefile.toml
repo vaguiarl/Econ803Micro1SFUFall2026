@@ -1,6 +1,6 @@
 name = "collective-afriat-workshop"
 version = "0.1.0"
-defaultTargets = ["CollectiveStarter", "AfriatDemo", "ScalarizationOptional", "BargainingBoundaryStarter"]
+defaultTargets = ["CollectiveStarter", "AfriatDemo", "ScalarizationOptional", "BargainingBoundaryStarter", "MatchingDemo"]
 
 [[require]]
 name = "matheconlib"
@@ -24,3 +24,6 @@ name = "BoundarySupplied"
 
 [[lean_lib]]
 name = "BargainingBoundaryStarter"
+
+[[lean_lib]]
+name = "MatchingDemo"

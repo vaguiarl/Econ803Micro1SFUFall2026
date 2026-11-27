@@ -31,6 +31,22 @@ an incompatible toolchain. It checks the supplied modules and both student
 starters; `lake build` checks the standalone package targets. No instructor
 solution is included here.
 
+## A three by three matching demonstration
+
+Open [MatchingDemo.lean](MatchingDemo.lean) in this folder or run:
+
+    lean MatchingDemo.lean
+
+This file uses only Lean's standard library. The three printed lists give the partners of A, B, and C in that order. Jobs X, Y, and Z print as 0, 1, and 2. An inner `none` means an applicant goes unmatched. Predict each list before running the file.
+
+| Run | A | B | C |
+| --- | --- | --- | --- |
+| Ordinary deferred acceptance, all pairs available | Y | X | Z |
+| Final screens, with A’s old application to X on file | X | Y | Z |
+| Same screens, after erasing that application | Y | Unmatched | Z |
+
+In the second run, the interview assignment is stable on the final screens. B and X would both switch if X were available to B. The theorem `primitive_block` checks that pair directly. The example takes the sequence of screens as given and illustrates how LA-DA updates tentative assignments in [my paper with Dian Hong, *The Attention Cost of Stable Matching*](https://arxiv.org/abs/2609.09693).
+
 ## Bargaining-boundary lab: new theorem exercise
 
 Start with `BargainingBoundaryStarter.lean`. `BoundarySupplied.lean` provides

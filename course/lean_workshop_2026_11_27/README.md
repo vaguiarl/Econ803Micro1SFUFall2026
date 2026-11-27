@@ -7,6 +7,7 @@ The class develops an explicit household bargaining boundary theorem, using our 
 ## Class materials
 
 - [Lecture slides](ECON803_Lean_Household_Bargaining_Slides.pdf)
+- [Three by three market in Lean](lean_lab/MatchingDemo.lean) for slides 35 to 39. Run `lean MatchingDemo.lean` in the lean_lab folder.
 - [Research lab worksheet](Household_Bargaining_Lab.pdf)
 - [Download the student Lean project](ECON803_Household_Lean_Starter.zip)
 - [Read the project setup and proof targets](lean_lab/README.md)
@@ -59,6 +60,8 @@ The included .gitignore excludes .lake and Lean build artifacts. After completin
 ## What is known and what is being investigated
 
 Collective Afriat and CARP are established theory. Restricted bargaining weight tests also predate this lecture. The research candidate here concerns exact boundary attainment and cycle certificates. The classroom dataset is synthetic. Compatible supporting weights do not identify unique bargaining power, and the finite proof does not establish an empirical household finding.
+
+In the matching demonstration, students trace ordinary deferred acceptance and a limited attention update with changing eligibility. In my paper with Dian Hong, we study how an application rejected today can matter when a pair becomes eligible again. [The Attention Cost of Stable Matching](https://arxiv.org/abs/2609.09693).
 
 The full general circulation alternative, the value function necessity bridge, and the two observation minimality argument have conventional mathematical proofs. Do not describe those entire arguments as Lean checked merely because the explicit construction compiles.
 

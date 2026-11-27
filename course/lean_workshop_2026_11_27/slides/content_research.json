@@ -400,5 +400,99 @@
       "Literature novelty, statistical inference, and empirical relevance remain separate questions."
     ],
     "notes": "This slide states verification boundaries needed for a PhD audience. It does not downgrade the mathematical result. We have not established a literature-first claim, run a data application, or kernel checked the whole general dual theorem."
+  },
+  {
+    "title": "Who gets the interview at X?",
+    "kind": "table",
+    "values": [
+      [
+        "Applicant",
+        "Preferred jobs",
+        "Job priorities"
+      ],
+      [
+        "A",
+        "X  ›  Y  ›  Z",
+        "X ranks B  ›  A  ›  C"
+      ],
+      [
+        "B",
+        "X  ›  Y  ›  Z",
+        "Y ranks A  ›  B  ›  C"
+      ],
+      [
+        "C",
+        "Z  ›  X  ›  Y",
+        "Z ranks C  ›  A  ›  B"
+      ]
+    ],
+    "items": [
+      "Each applicant can take one interview. Each job has one slot.",
+      "Everyone prefers any listed partner to going unmatched."
+    ],
+    "caption": "Applicant proposing deferred acceptance (DA)   ·   Gale and Shapley (1962)",
+    "notes": "Read the first applicant row as A prefers X to Y to Z. Ask students to name the two applicants who apply to X. Gale and Shapley, College Admissions and the Stability of Marriage, https://doi.org/10.2307/2312726 ."
+  },
+  {
+    "title": "Deferred acceptance with all nine pairs available",
+    "items": [
+      "A and B apply to X. C applies to Z.",
+      "X prefers B, holds B, and rejects A. Z holds C.",
+      "A now applies to Y. The final interviews are A with Y, B with X, and C with Z.",
+      "Could A and X block? A would switch. X prefers its current applicant, B."
+    ],
+    "caption": "A pair blocks when both sides strictly prefer each other to their assignments.",
+    "notes": "All listed partners are acceptable. Held offers are tentative until applications stop. Here A is the only applicant who prefers another job, so ruling out A with X suffices for stability on the full market."
+  },
+  {
+    "title": "Limited attention changes which pairs can meet",
+    "kind": "table",
+    "values": [
+      [
+        "Whose screen?",
+        "Before the change",
+        "After the change"
+      ],
+      [
+        "A",
+        "Y",
+        "X and Y"
+      ],
+      [
+        "B",
+        "X",
+        "Y"
+      ],
+      [
+        "C",
+        "Z",
+        "Z"
+      ]
+    ],
+    "items": [
+      "A’s earlier application to X is still on file. B files a new application to Y.",
+      "A gets X, B gets Y, and C keeps Z. No one changes their ranking."
+    ],
+    "caption": "In my paper with Dian Hong, we call this rule limited attention deferred acceptance (LA-DA).",
+    "notes": "The initial applications are A to X and Y, B to X, and C to Z. At each displayed stage, hold the applicant proposing DA assignment among currently considered pairs with valid applications. A's record becomes usable again when X returns to A's screen. The class takes these screen changes as given. The general paper also models how recommendations generate consideration. Victor H. Aguiar and Dian Hong, The Attention Cost of Stable Matching, https://arxiv.org/abs/2609.09693 ."
+  },
+  {
+    "title": "Predict what Lean will find",
+    "items": [
+      "Erase A’s old application to X and keep the final screens. Who gets Y? Who goes unmatched?",
+      "Y gets A. B goes unmatched. Keeping A’s application lets all three interview.",
+      "With the record kept, B and X would both switch if they could. X is off B’s final screen, so this pair cannot block there."
+    ],
+    "caption": "Run lean MatchingDemo.lean from the workshop’s lean_lab folder.",
+    "notes": "Pause before revealing the second line. Ask which graph defines a blocking pair in each claim. The code checks this finite market, its stated screen changes, and its blocking pairs. Read The Attention Cost of Stable Matching with Dian Hong at https://arxiv.org/abs/2609.09693 ."
+  },
+  {
+    "title": "How Lean checks the last assignment",
+    "code": "import MatchingDemo\nopen MatchingDemo\n\nexample : daStable active₂ screen₂ = true := by decide\n\nexample : daBlock active₂ full B X = true := by decide",
+    "items": [
+      "Lean runs DA on the final eligible applications. It checks that each person holds at most one interview and tests each possible blocking pair on the specified graph."
+    ],
+    "caption": "My paper with Dian Hong   ·   The Attention Cost of Stable Matching   ·   arXiv:2609.09693",
+    "notes": "Both example declarations compile after importing MatchingDemo. The first test runs DA on active₂ and checks stability on screen₂. The second uses the identical assignment and admits all nine pairs for the blocking test. The proof uses finite decidability and kernel reduction. In the source the predicates also reject timeouts. https://arxiv.org/abs/2609.09693"
   }
 ]

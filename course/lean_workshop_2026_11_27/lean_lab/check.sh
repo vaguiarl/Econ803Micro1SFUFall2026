@@ -39,6 +39,7 @@ run_lean -o "$build_dir/CollectiveStarter.olean" "$lab_dir/CollectiveStarter.lea
 run_lean -o "$build_dir/BoundarySupplied.olean" "$lab_dir/BoundarySupplied.lean"
 run_lean -o "$build_dir/BargainingBoundaryStarter.olean" "$lab_dir/BargainingBoundaryStarter.lean"
 run_lean "$lab_dir/AfriatDemo.lean"
+run_lean "$lab_dir/MatchingDemo.lean"
 if [[ "$mode" == "--submission" ]]; then
   run_lean "$lab_dir/SubmissionCheck.lean"
   echo "Submission theorem types and printed dependencies checked."
