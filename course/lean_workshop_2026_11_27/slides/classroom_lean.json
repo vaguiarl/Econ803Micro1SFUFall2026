@@ -46,11 +46,11 @@
     ]
   },
   "8": {
-    "heading": "Find the result in the library",
+    "heading": "A rule you already used",
     "lines": [
-      "Open AfriatDemo.lean.",
-      "Find finite_Afriat_theorem.",
-      "Follow the theorem name after exact to its proof."
+      "Give Nat.le_trans a proof of cost ≤ income and a proof of income ≤ limit.",
+      "Lean returns a proof of cost ≤ limit.",
+      "Afriat works the same way. A proof of GARP lets you infer that a rationalizing utility exists."
     ]
   },
   "9": {
@@ -110,11 +110,11 @@
     ]
   },
   "16": {
-    "heading": "Trace one claim in the file",
+    "heading": "What changed in review?",
     "lines": [
-      "demo_certificate checks the four pairs of dates.",
-      "demo_regular_rationalization builds a utility.",
-      "demo_GARP reuses the theorem to certify the data."
+      "Start with Afriat levels and multipliers. Import the geometry module to build the utility directly.",
+      "In the example, u(x) = min{x₁ + 2x₂, 2x₁ + x₂}.",
+      "In merged PR #305, strictly increasing utility became an alias for Mathlib’s StrictMono."
     ]
   },
   "17": {

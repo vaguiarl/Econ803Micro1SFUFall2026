@@ -47,15 +47,14 @@
     "notes": "Replace exact affordable with exact cap. Look at the completed tactic state and run lean FirstProof.lean. Ask how one could prove a four amount chain from cost through allowance and income to a limit. The same workflow applies later: search for candidate personalized prices, state precisely what they must satisfy, and let Lean check the argument."
   },
   {
-    "title": "MathEconLib",
+    "title": "What is an API in MathEconLib?",
     "items": [
-      "A shared library of formal economic definitions and theorems.",
-      "It builds on Lean 4 and the mathematical library Mathlib.",
-      "Current areas include games, auctions, choice, matching, and revealed preference.",
-      "Our finite Afriat development is available in its revealed preference modules."
+      "API stands for application programming interface. It tells you what you can use, what you must supply, and what you get back.",
+      "In a Lean library, a theorem’s name and statement are part of its API. You can use the result in your own proof.",
+      "MathEconLib builds on Mathlib and publishes economic definitions and theorems, including finite Afriat."
     ],
-    "caption": "mathecon.dev     github.com/matheconlib/matheconlib",
-    "notes": "Sources: https://github.com/matheconlib/matheconlib/blob/main/README.md ; https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/Afriat.lean. Afriat files credit Victor H. Aguiar and document the port from his WGARP Lean development. Later API work includes coauthored contributions. Do not imply that all MathEconLib work is ours."
+    "caption": "In FirstProof.lean, #check Nat.le_trans displays the rule. On slide 15 we use the public Afriat theorem.",
+    "notes": "Begin with the transitivity rule the class has just used. Nat.le_trans takes two proofs of linked inequalities and returns a proof of the resulting bound. The statement fixes which inputs are accepted. In the Afriat example D contains prices, choices and proofs of their sign restrictions. For finite nonempty observations, the forward direction also takes a proof of GARP D and gives a proof of existence of a regular rationalizing utility. Distinguish existence from identifying a single utility. In AfriatDemo.lean the finite_Afriat_theorem wrapper uses the public theorem directly. Source: https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/Afriat.lean"
   },
   {
     "title": "The observed consumer data",
@@ -134,15 +133,14 @@
     "notes": "Source: https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/Afriat.lean. This is theorem consumption, not a new independent proof of the hard direction. The workshop compiles a corresponding demo and checks its axiom dependencies. The pinned library commit is e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5, Lean 4.35.0."
   },
   {
-    "title": "A source walkthrough",
+    "title": "How my Afriat proof entered MathEconLib",
     "items": [
-      "Basic.lean defines bundles, budgets, and datasets.",
-      "GARP.lean constructs and characterizes the finite certificate.",
-      "AfriatGeometry.lean proves envelope and support facts.",
-      "Afriat.lean packages the utility rationalization theorem."
+      "I opened design issue #201 with proofs from my WGARP project and proposed contributing finite Afriat first.",
+      "A pull request (PR) asks maintainers to review and merge a change. My PR #296 brought the finite theorem into the library.",
+      "After review I put the utility construction in its own module and added an example that uses it. The reviewers approved the revision and #296 merged."
     ],
-    "caption": "Read the theorem’s hypotheses before calling it",
-    "notes": "Sources: https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/Basic.lean ; https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/GARP.lean ; https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/AfriatGeometry.lean ; https://github.com/matheconlib/matheconlib/blob/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5/MathEconLib/RevealedPreference/Afriat.lean. Open the actual files during the demonstration. Focus on mathematical interfaces rather than scrolling through every tactic."
+    "caption": "The WGARP extension was still open in PR #304 on November 26, 2026.",
+    "notes": "Scott Duke Kominers asked for the affine geometry to stand on its own. Bo Cowgill asked for a working example that begins with supplied Afriat levels and multipliers and uses the public import. I moved the envelope, its interpolation and regularity into AfriatGeometry.lean, and showed that a minimum of two affine functions rationalizes the observed choices. Basic.lean holds the data, GARP.lean builds the certificate, and Afriat.lean packages the final theorem. Scott merged #296. Following a further review request, #305 reused Mathlib order definitions, retained the main theorem statements, and standardized on the public name GARP. Bo merged #305. Design: https://github.com/matheconlib/matheconlib/issues/201 . Specific request: https://github.com/matheconlib/matheconlib/pull/296#issuecomment-6727588856 . My revision: https://github.com/matheconlib/matheconlib/pull/296#issuecomment-6728247366 . Followup: https://github.com/matheconlib/matheconlib/pull/305 . WGARP: https://github.com/matheconlib/matheconlib/pull/304 ."
   },
   {
     "title": "Codex and the proof checker",

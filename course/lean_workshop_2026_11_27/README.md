@@ -16,6 +16,10 @@ Two people consume the same hours of heat. The worked example explains how indiv
 
 The four editor screenshots use a short copy of the theorem in `FirstProof.lean`. Follow the cursor through the [initial goal](slides/lean_screens/01-goal.png), the [remaining inequality](slides/lean_screens/02-apply.png), a [type mismatch](slides/lean_screens/03-error.png), and the [completed proof](slides/lean_screens/04-done.png).
 
+Slide 8 introduces a library’s application programming interface, or API. In Lean, a theorem’s public name and statement tell you how to use it. On slide 15, supplying the Afriat theorem with a finite, nonempty dataset and a proof of GARP lets you conclude that a regular utility rationalizes the observations.
+
+Slide 16 follows my contribution from the WGARP project into MathEconLib. I proposed the design, submitted the finite theorem, and revised it so someone with Afriat levels and multipliers could construct the utility directly. A second merged pull request reused Mathlib’s definitions of order and monotonicity. [Design issue #201](https://github.com/matheconlib/matheconlib/issues/201) · [Review request on #296](https://github.com/matheconlib/matheconlib/pull/296#issuecomment-6727588856) · [My revision](https://github.com/matheconlib/matheconlib/pull/296#issuecomment-6728247366) · [API changes in #305](https://github.com/matheconlib/matheconlib/pull/305).
+
 For board work, slide 10 prices both purchases on the same [budget diagram](slides/classroom_figures/afriat-budgets.svg). Slide 22 plots [both members’ utility from heat](slides/classroom_figures/heat-envelope.svg). Slide 25 locates the equal price split on the [GARP diagram](slides/classroom_figures/two-date-garp.svg). Slides 28 and 30 let students trace individual offers and compare what happens when an earlier application is erased.
 
 ## Before class
