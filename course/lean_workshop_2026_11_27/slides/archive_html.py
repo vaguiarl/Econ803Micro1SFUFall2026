@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 
 from PIL import Image
+from prompt_lab_ui import LAB_CSS, LAB_JS, lab_pages
 
 HERE = Path(__file__).resolve().parent
 FIGURES = {10: 'afriat-budgets', 22: 'heat-envelope', 25: 'two-date-garp', 40: 'open-endpoint'}
@@ -84,6 +85,8 @@ def textbox(el, title, number):
         tag, role = 'pre', 'code'
     elif number > 1 and rect['top'] < 60:
         role = 'running'
+        if re.fullmatch(r'\d+ / \d+', text):
+            text = f'Slide {number}'
     elif style.get('bold') and style.get('typeface') == 'Georgia':
         tag, role = 'h3', 'subheading'
     if style.get('bold'):
@@ -181,8 +184,7 @@ const read = document.querySelector('#read'), full = document.querySelector('#fu
 const main = document.querySelector('main');
 let index = 0, reading = matchMedia('(max-width: 650px) and (orientation: portrait)').matches;
 function fromHash(){
-  const match = /^#slide-([0-9]+)$/.exec(location.hash);
-  return Math.max(0, Math.min(slides.length-1, match ? Number(match[1])-1 : 0));
+  return Math.max(0, slides.findIndex(s=>s.id===location.hash.slice(1)));
 }
 function fit(){
   document.documentElement.style.setProperty('--scale', Math.min(main.clientWidth/1280, main.clientHeight/720));
@@ -197,7 +199,7 @@ function show(i, update=false){
   document.body.classList.toggle('read',reading);
   controls();
   read.textContent=reading?'Slides':'Read'; read.setAttribute('aria-pressed',String(reading));
-  if(update && location.hash!==('#slide-'+(index+1))) history.pushState(null,'','#slide-'+(index+1));
+  if(update && location.hash!=='#'+slides[index].id) history.pushState(null,'','#'+slides[index].id);
   if(reading) slides[index].scrollIntoView({block:'start'});
   else {window.scrollTo(0,0);fit();}
 }
@@ -225,7 +227,7 @@ window.addEventListener('hashchange',()=>show(fromHash()));
 window.addEventListener('scroll',()=>{
   if(!reading)return;
   const i=slides.findIndex(s=>s.getBoundingClientRect().bottom>innerHeight*.27);
-  if(i>=0 && i!==index){index=i;controls();history.replaceState(null,'','#slide-'+(i+1));}
+  if(i>=0 && i!==index){index=i;controls();history.replaceState(null,'','#'+slides[i].id);}
 },{passive:true});
 let priorReading=false;
 window.addEventListener('beforeprint',()=>{priorReading=reading;reading=false;document.body.classList.remove('read');});
@@ -240,17 +242,23 @@ def main():
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
     specs = [{}] + json.loads((HERE / 'content_research.json').read_text())
-    pages = [slide(args.render_directory, spec, n) for n, spec in enumerate(specs, 1)]
-    options = ''.join(f'<option value="{n}">{n}. {escape(title)}</option>' for n, (title, _) in enumerate(pages, 1))
-    slides = '\n'.join(markup for _, markup in pages)
+    lab = json.loads((HERE / 'household_proof_prompts.json').read_text())
+    pages = []
+    for n, spec in enumerate(specs, 1):
+        title, markup = slide(args.render_directory, spec, n)
+        pages.append((f'slide-{n}', f'{n}. {title}', markup))
+        if n == 23:
+            pages.extend(lab_pages(lab))
+    options = ''.join(f'<option value="{key}">{escape(label)}</option>' for key, label, _ in pages)
+    slides = '\n'.join(markup for _, _, markup in pages)
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lean and the collective household · ECON 803</title><style>{CSS}</style></head>
+<title>Lean and the collective household · ECON 803</title><style>{CSS}{LAB_CSS}</style></head>
 <body><main aria-label="Lecture slides">{slides}</main><nav aria-label="Lecture controls">
 <button id="prev" aria-label="Previous slide">←</button><select id="picker" aria-label="Choose a slide">{options}</select>
 <button id="next" aria-label="Next slide">→</button><span id="count" aria-live="polite"></span>
 <button id="read" title="Switch between all slides in reading order and a single projected slide" aria-pressed="false">Read</button>
-<button id="full">Fullscreen</button></nav><script>{JS}</script></body></html>"""
+<button id="full">Fullscreen</button></nav><script>{JS}{LAB_JS}</script></body></html>"""
     args.output.write_text(html, encoding='utf-8')
 
 

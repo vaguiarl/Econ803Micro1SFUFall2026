@@ -1,7 +1,7 @@
 """Build the course PDF archive from reviewed high resolution slide renders.
 
 Usage: python3 archive_pdf.py RENDER_DIRECTORY OUTPUT.pdf
-The editable presentation remains the authoring source. Requires reportlab.
+The editable presentation supplies the base slides. Requires reportlab and pypdf.
 """
 from pathlib import Path
 import argparse
@@ -121,6 +121,8 @@ def main():
         add_search_layer(pdf, frame.with_suffix('.layout.json'), font)
         pdf.showPage()
     pdf.save()
+    from update_prompt_pdf import update
+    update(args.output, args.output, Path(__file__).with_name('household_proof_prompts.json'))
 
 
 if __name__ == '__main__':

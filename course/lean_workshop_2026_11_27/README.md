@@ -35,6 +35,8 @@ These commands check setup and supplied modules. They deliberately do not certif
 
 ## During class
 
+After slide 23, open the [guided household proof](https://vaguiarl.github.io/Econ803Micro1SFUFall2026/#lab-start). Open the starter’s `lean_lab` directory in Codex and use **Copy prompt** on each lab slide, or copy from the [prompt sheet](lean_lab/HOUSEHOLD_PROOF_PROMPTS.md). Propose the theorem, inspect both Afriat results, extract one certificate per member, and prove efficiency under the shared household budget. The sixth prompt checks the submission. The optional seventh asks you to propose and prove a converse. The following price search exercise begins at [slide 24](https://vaguiarl.github.io/Econ803Micro1SFUFall2026/#slide-24).
+
 1. Compute each member’s two expenditure gaps by hand for an equal split. Compare with `python3 check_split.py 5/2 7/2` in lean_lab.
 2. Ask Codex to write a search over rational candidates. Use the same split for both people, with B receiving the residual at each date. Save the search script and all four gaps for a candidate that passes.
 3. Enter those prices and complete the theorem in LindahlSearchExercise.lean. Run `./check.sh --lindahl-garp-submission` and save the output.
@@ -83,6 +85,6 @@ The content pipeline is:
 
 The mathematical source pipeline requires a TeX installation and Poppler. Students can use the ready PDF and starter ZIP without regenerating the slides.
 
-The PDF preserves the reviewed slides at 2560 by 1440 pixels and includes searchable slide text, Lean code blocks, and table entries. The editable presentation also contains speaker notes. To rebuild the PDF, pass the directory of PNG renders and matching layout JSON files, followed by the output PDF path, to `slides/archive_pdf.py`. The script uses ReportLab.
+The PDF includes searchable text, Lean code blocks and table entries. The base lecture uses reviewed renders at 2560 by 1440 pixels. The eight lab pages are typeset from `slides/household_proof_prompts.json`. To update only those pages, run `python3 slides/update_prompt_pdf.py`. To rebuild the whole PDF, pass the render directory and the output PDF path to `slides/archive_pdf.py`. Both use ReportLab and pypdf. Run `python3 slides/build_lab_starter.py` to refresh the prompt sheet and starter ZIP from the same prompt source.
 
 The HTML lecture uses the original SVG diagrams and equations, four PNG screenshots, and a crop of the reviewed utility chart. Build it with `python3 slides/archive_html.py RENDER_DIRECTORY ECON803_Lean_Household_Bargaining_Slides.html` using Pillow. GitHub Pages serves a copy of the file as `index.html` on the `gh-pages` branch. For the editable deck, run `python3 slides/build_display_images.py` after changing a diagram or equation to regenerate its PNG. This authoring step uses Playwright and Chrome or Chromium.

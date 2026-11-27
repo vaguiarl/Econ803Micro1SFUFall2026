@@ -2,9 +2,13 @@
 set -euo pipefail
 lab_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 mode="${1:---setup}"
-if [[ "$mode" != "--setup" && "$mode" != "--submission" && "$mode" != "--lindahl-garp-submission" && "$mode" != "--boundary-submission" ]]; then
-  echo "Usage: ./check.sh [--setup|--submission|--boundary-submission|--lindahl-garp-submission]" >&2
+if [[ "$mode" != "--setup" && "$mode" != "--submission" && "$mode" != "--lindahl-garp-submission" && "$mode" != "--boundary-submission" && "$mode" != "--household-proof-submission" ]]; then
+  echo "Usage: ./check.sh [--setup|--submission|--boundary-submission|--lindahl-garp-submission|--household-proof-submission]" >&2
   exit 2
+fi
+if [[ "$mode" == "--household-proof-submission" && ! -f "$lab_dir/HouseholdSubmission.lean" ]]; then
+  echo "Create HouseholdSubmission.lean in lean_lab and complete the theorem from the household proof prompts." >&2
+  exit 1
 fi
 env_dir="${WORKSHOP_LAKE_ENV:-$lab_dir}"
 course_env="$lab_dir/../../../formal"
@@ -36,6 +40,39 @@ run_lean() {
 }
 run_lean -o "$build_dir/HouseholdSupplied.olean" "$lab_dir/HouseholdSupplied.lean"
 run_lean -o "$build_dir/LindahlDemo.olean" "$lab_dir/LindahlDemo.lean"
+if [[ "$mode" == "--setup" || "$mode" == "--household-proof-submission" ]]; then
+  run_lean -o "$build_dir/HouseholdProofLab.olean" "$lab_dir/HouseholdProofLab.lean"
+fi
+if [[ "$mode" == "--household-proof-submission" ]]; then
+  run_lean -o "$build_dir/HouseholdSubmission.olean" "$lab_dir/HouseholdSubmission.lean"
+  cat > "$build_dir/HouseholdProofCheck.lean" <<'LEAN'
+import HouseholdSubmission
+open HouseholdProofLab MathEconLib.RevealedPreference
+example {T : Type*} [Fintype T] [Nonempty T] (H : Observations T)
+    (ha : GARP H.memberA) (hb : GARP H.memberB) : EfficientRationalization H :=
+  efficient_of_member_garp H ha hb
+#check HouseholdProofLab.efficient_of_member_garp
+#print axioms HouseholdProofLab.efficient_of_member_garp
+LEAN
+  report="$build_dir/HouseholdProofCheck.log"
+  run_lean "$build_dir/HouseholdProofCheck.lean" | tee "$report"
+  python3 - "$report" <<'PY'
+from pathlib import Path
+import re
+import sys
+name = 'HouseholdProofLab.efficient_of_member_garp'
+output = Path(sys.argv[1]).read_text()
+m = re.search(re.escape("'" + name + "' depends on axioms:") + r"\s*\[([^\]]*)\]", output)
+if m:
+    extra = {s.strip() for s in m[1].split(',') if s.strip()} - {'propext', 'Classical.choice', 'Quot.sound'}
+    if extra:
+        raise SystemExit('Unexpected proof dependencies: ' + ', '.join(sorted(extra)))
+elif f"'{name}' does not depend on any axioms" not in output:
+    raise SystemExit('Could not verify the theorem dependency report.')
+PY
+  echo "Verified household efficiency for all observed dates from the two member GARP hypotheses."
+  exit 0
+fi
 run_lean "$lab_dir/LindahlExercise.lean"
 run_lean -o "$build_dir/LindahlGarp.olean" "$lab_dir/LindahlGarp.lean"
 run_lean -o "$build_dir/LindahlSearchExercise.olean" "$lab_dir/LindahlSearchExercise.lean"

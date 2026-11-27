@@ -1,6 +1,6 @@
 name = "collective-afriat-workshop"
 version = "0.1.0"
-defaultTargets = ["FirstProof", "CollectiveStarter", "AfriatDemo", "ScalarizationOptional", "BargainingBoundaryStarter", "MatchingDemo", "LindahlExercise", "LindahlSearchExercise"]
+defaultTargets = ["FirstProof", "CollectiveStarter", "AfriatDemo", "ScalarizationOptional", "BargainingBoundaryStarter", "MatchingDemo", "LindahlExercise", "LindahlSearchExercise", "HouseholdProofLab"]
 
 [[lean_lib]]
 name = "FirstProof"
@@ -42,3 +42,6 @@ name = "LindahlGarp"
 
 [[lean_lib]]
 name = "LindahlSearchExercise"
+
+[[lean_lib]]
+name = "HouseholdProofLab"
