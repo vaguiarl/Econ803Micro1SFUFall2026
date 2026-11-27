@@ -153,6 +153,8 @@ def slide(render_dir, spec, number):
             parts.append(chart_image(render_dir / f'slide-{number}.png', rect, size))
         else:
             raise ValueError(f'Slide {number}: unhandled element {kind}')
+    if number == 1:
+        parts.append('<a class="el workshop-entry" href="#lab-start">Start the workshop in Codex →</a>')
     prompts = classroom_prompts(spec, number)
     if prompts:
         parts.append(prompts)
@@ -178,6 +180,9 @@ pre.txt{white-space:pre;font-variant-ligatures:none}
 th,td{padding:5px 9px;text-align:left;border:1px solid #c3d4cf;font-weight:normal;line-height:1.15}
 th{background:var(--teal);color:white;font-weight:bold}td{background:white}tr:nth-child(even) td{background:#f0f5f1}
 a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.workshop-entry{left:805px;top:642px;color:var(--teal);font:bold 23px/1.3 Arial,sans-serif;padding:5px 0}
+.read .workshop-entry{display:inline-block;font-size:1.05rem}
+@media print{.workshop-entry{display:none}}
 nav{height:54px;display:flex;align-items:center;justify-content:center;gap:10px;background:#102628;color:white;padding:5px 10px}
 button,select{border:1px solid #526968;border-radius:4px;color:#fff;background:#203e3c;padding:5px 10px;min-height:35px}
 button{cursor:pointer}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #eea868;outline-offset:2px}

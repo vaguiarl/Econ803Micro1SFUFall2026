@@ -2,6 +2,8 @@
 
 [Open the lab in the lecture](https://vaguiarl.github.io/Econ803Micro1SFUFall2026/#lab-start)
 
+To do the workshop inside Codex, download the [student project](https://raw.githubusercontent.com/vaguiarl/Econ803Micro1SFUFall2026/main/course/lean_workshop_2026_11_27/ECON803_Household_Lean_Starter.zip), extract it, and open the `lean_lab` folder as a project. In a new Codex chat, send `$econ803-household`. The tutor will present the model and wait for your conjecture.
+
 One hour of heat costs $5. A pays $3 and B pays $2. They enjoy the same heat, but they can disagree about spending an extra dollar on it.
 
 - Start with the observed household and a proposed division of the heating price.

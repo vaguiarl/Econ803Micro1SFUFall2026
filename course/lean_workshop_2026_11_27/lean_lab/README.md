@@ -1,5 +1,23 @@
 # Collective Afriat Lean lab
 
+## Take the workshop in Codex
+
+Open this `lean_lab` folder as a local project in Codex. In a new chat, send the following message.
+
+```text
+$econ803-household
+```
+
+Start with the heating example and write your conjecture in the chat. You can ask for a hint, try a Lean example, or resume your proof in the same project. When you agree on a theorem statement, Codex can help you compile one step at a time. First time with Lean? Ask for the budget example.
+
+If the skill does not appear, check that the open folder contains `lakefile.toml`. You can also paste this message into that project chat.
+
+```text
+Read .agents/skills/econ803-household/SKILL.md and use it to teach me the workshop. Begin with the economic model and wait for my conjecture.
+```
+
+## Your first Lean proof
+
 Start with [Your first Lean proof](FIRST_PROOF.md). Open [FirstProof.lean](FirstProof.lean) in VS Code and follow how a budget inequality becomes a proof. From this folder, run `lean FirstProof.lean` to check it. This example uses the standard library included with Lean.
 
 ## Set up the economics examples
@@ -11,11 +29,10 @@ This lab uses Victor H. Aguiar's Afriat implementation in MathEconLib, pinned to
 The committed manifest pins transitive dependencies. The course's older `formal/`
 project uses a different Lean version; run these commands from this folder.
 
-With Lean/elan and Git installed, initialize a fresh clone once. The `check.sh`
+With Lean/elan and Git installed, initialize the project once from this folder. The `check.sh`
 commands also require Python 3 for dependency and source checks:
 
 ```bash
-cd course/lean_workshop_2026_11_27/lean_lab
 lake exe cache get
 lake build
 ./check.sh

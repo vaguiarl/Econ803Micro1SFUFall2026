@@ -16,6 +16,9 @@ pre.txt{white-space:pre;font-variant-ligatures:none}
 th,td{padding:5px 9px;text-align:left;border:1px solid #c3d4cf;font-weight:normal;line-height:1.15}
 th{background:var(--teal);color:white;font-weight:bold}td{background:white}tr:nth-child(even) td{background:#f0f5f1}
 a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.workshop-entry{left:805px;top:642px;color:var(--teal);font:bold 23px/1.3 Arial,sans-serif;padding:5px 0}
+.read .workshop-entry{display:inline-block;font-size:1.05rem}
+@media print{.workshop-entry{display:none}}
 nav{height:54px;display:flex;align-items:center;justify-content:center;gap:10px;background:#102628;color:white;padding:5px 10px}
 button,select{border:1px solid #526968;border-radius:4px;color:#fff;background:#203e3c;padding:5px 10px;min-height:35px}
 button{cursor:pointer}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #eea868;outline-offset:2px}
@@ -61,7 +64,11 @@ body.read{background:var(--paper)}.read main{display:block;height:auto;overflow:
 .lab-evidence{border-top:1px solid var(--rule);margin-top:19px;padding-top:14px;display:grid;grid-template-columns:185px 1fr;gap:16px}
 .lab-evidence h3{color:var(--teal);margin-top:3px}
 .lab-evidence p{font-size:24px;line-height:1.25;margin:0;white-space:pre-line}
-.starter-link{display:inline-block;margin-top:8px;color:var(--teal);font-size:21px;font-weight:bold}
+.lab-launch p+p{margin-top:.35em}
+.lab-launch a{color:var(--teal);font-weight:bold}
+.lab-launch code{font:.92em Menlo,Consolas,monospace}
+.lab-launch .launch-copy{margin-top:8px}
+.launch-copy .prompt-field textarea{height:2.4em;min-height:2.4em}
 .lab-points{max-width:1110px;margin:10px 0 12px;padding-left:45px;}
 .lab-points li{padding:8px 0 8px 8px;font-size:27px;line-height:1.28}
 .lab-points li::marker{color:var(--teal);font-weight:bold}
@@ -90,14 +97,13 @@ body.read .lab-page{display:block;}
   .read .model-actions .copy-text{font-size:.83rem}}
 .read .lab-evidence{display:block}
 .read .lab-evidence h3{margin:0 0 .4em}
-.read .starter-link{font-size:1.05rem}
 .read .lab-points{padding-left:1.75rem}
 .read .model-facts>div{display:block;padding:.8rem 0}
 .read .model-facts dt{font-size:1.2rem;margin:0 0 .3rem}
 .read .model-facts dd,.read .model-question{font-size:1.12rem;line-height:1.45}
 @media print{
   .slide.lab-page,.slide.lab-page[hidden]{display:flex}
-  .prompt-box details,.copy-text,.copy-status,.model-actions,.lecture-prompt{display:none}
+  .prompt-box details,.copy-text,.copy-status,.model-actions,.lecture-prompt,.launch-copy{display:none}
   .paper-prompt{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:23px/1.32 Menlo,monospace;padding:18px;margin:0}
 }
 </style></head>
@@ -115,7 +121,8 @@ household</h1>
 <div aria-hidden="true" class="el shape" style="left:1051px;top:414px;width:163px;height:30px;background:#AD4732"></div>
 <p class="el txt prose" style="left:807px;top:459px;width:244px;height:40px;font-size:25px;font-family:Arial,sans-serif;color:#006B61;text-align:left;font-weight:bold">A pays $3</p>
 <p class="el txt prose" style="left:1049px;top:459px;width:177px;height:40px;font-size:25px;font-family:Arial,sans-serif;color:#AD4732;text-align:left;font-weight:bold">B pays $2</p>
-<p class="el txt prose" style="left:806px;top:533px;width:411px;height:73px;font-size:27px;font-family:Georgia,sans-serif;color:#152F33;text-align:left">Both enjoy the same hour.</p></section>
+<p class="el txt prose" style="left:806px;top:533px;width:411px;height:73px;font-size:27px;font-family:Georgia,sans-serif;color:#152F33;text-align:left">Both enjoy the same hour.</p>
+<a class="el workshop-entry" href="#lab-start">Start the workshop in Codex →</a></section>
 <section class="slide" id="slide-2" aria-label="Slide 2. What is Lean?" style="background:rgba(247,243,233,1)"><p class="el txt running" style="left:52px;top:27px;width:700px;height:24px;font-size:17px;font-family:Arial,sans-serif;color:#006B61;text-align:left;font-weight:bold">Learning Lean</p>
 <p class="el txt running" style="left:1060px;top:27px;width:167px;height:24px;font-size:17px;font-family:Arial,sans-serif;color:#476468;text-align:right">Slide 2</p>
 <div aria-hidden="true" class="el shape" style="left:52px;top:57px;width:1176px;height:1.5px;background:#BBCAC5"></div>
@@ -597,8 +604,17 @@ gain and leave B whole?</p>
 <p class="lab-lead">One hour of heat costs $5. A pays $3 and B pays $2. They enjoy the same heat, but they can disagree about spending an extra dollar on it.</p>
 
 <ol class="lab-points"><li>Start with the observed household and a proposed division of the heating price.</li><li>Read the two model pages. Use the transfer example to distinguish what each person can buy from what the household can afford.</li><li>Write your own if–then conjecture before asking Codex for a Lean statement.</li></ol>
-<div class="lab-evidence"><h3>Before you begin</h3><div><p>Open the starter’s lean_lab folder in Codex. Run lake exe cache get and lake build. Start one chat for the lab and paste the prompts in order.</p>
-<a class="starter-link" href="https://raw.githubusercontent.com/vaguiarl/Econ803Micro1SFUFall2026/main/course/lean_workshop_2026_11_27/ECON803_Household_Lean_Starter.zip">Download the Lean starter (ZIP)</a></div></div>
+<div class="lab-evidence lab-launch"><h3>Start in Codex</h3><div>
+<p><a href="codex://new?prompt=Start%20my%20ECON%20803%20household%20workshop.%20Use%20the%20existing%20lean_lab%20in%20this%20project%20if%20available.%20The%20student%20ZIP%20is%20at%20https%3A%2F%2Fraw.githubusercontent.com%2Fvaguiarl%2FEcon803Micro1SFUFall2026%2Fmain%2Fcourse%2Flean_workshop_2026_11_27%2FECON803_Household_Lean_Starter.zip.%20If%20my%20existing%20lab%20lacks%20the%20tutor%2C%20copy%20just%20its%20econ803-household%20skill%20folder%20from%20the%20ZIP%20into%20.agents%2Fskills.%20In%20an%20empty%20project%2C%20extract%20the%20ZIP%20here%20once.%20In%20an%20unrelated%20project%2C%20ask%20me%20to%20open%20the%20lab%20or%20choose%20an%20empty%20folder%20and%20wait.%20In%20lean_lab%2C%20follow%20.agents%2Fskills%2Fecon803-household%2FSKILL.md.%20Introduce%20the%20household%20model%2C%20ask%20for%20my%20conjecture%2C%20and%20wait%20for%20my%20answer.">Open in Codex</a> to review and send the workshop prompt. Choose your lab folder or an empty project.</p>
+<p>For manual setup, <a href="https://raw.githubusercontent.com/vaguiarl/Econ803Micro1SFUFall2026/main/course/lean_workshop_2026_11_27/ECON803_Household_Lean_Starter.zip">download the starter ZIP</a>, extract it, open <code>lean_lab</code> in Codex and send <code>$econ803-household</code>.</p>
+
+<div class="prompt-box launch-copy">
+<details><summary><span class="when-closed">Show command</span><span class="when-open">Hide command</span></summary>
+<div class="prompt-field"><textarea id="launch-command" aria-label="Codex workshop command" readonly spellcheck="false" rows="8">$econ803-household</textarea>
+<p class="manual-copy" hidden>Text selected. Press ⌘C or Ctrl+C, or use your device’s Copy command.</p></div></details>
+<button type="button" class="copy-text" aria-controls="launch-command">Copy command</button>
+<span class="copy-status" role="status"></span></div>
+</div></div>
 </section>
 
 <section class="slide lab-page" id="lab-model" aria-label="Lab B. The household and its budget">

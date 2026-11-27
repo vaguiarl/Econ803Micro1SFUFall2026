@@ -4,6 +4,14 @@ ECON 803, November 27, 2026. Victor Aguiar.
 
 Two people consume the same hours of heat. The worked example explains how individual Afriat inequalities support household efficiency when personalized prices are supplied. In the main lab, only market prices and quantities are given. Use Codex to find a price split and use Lean to prove that both personalized datasets satisfy GARP. The exercise assumes positive personal prices and observed private consumption for each member.
 
+## Take today’s class inside Codex
+
+1. [Download the student project](https://raw.githubusercontent.com/vaguiarl/Econ803Micro1SFUFall2026/main/course/lean_workshop_2026_11_27/ECON803_Household_Lean_Starter.zip) and extract it.
+2. Open the extracted `lean_lab` folder as a local project in Codex. If you cloned the course repository, open `course/lean_workshop_2026_11_27/lean_lab`.
+3. In a new chat, send `$econ803-household`. Start with the model, write your own conjecture and decide which statement to prove. Codex can then help you inspect Afriat’s theorem and check your proof with Lean.
+
+Already working in an earlier starter? Copy the new `.agents` folder into your existing `lean_lab` folder and open a new chat there. Your proof files stay in that project. [Student instructions](lean_lab/README.md#take-the-workshop-in-codex)
+
 ## Class materials
 
 - [Open the HTML lecture](https://vaguiarl.github.io/Econ803Micro1SFUFall2026/) or [download it for offline use](https://raw.githubusercontent.com/vaguiarl/Econ803Micro1SFUFall2026/main/course/lean_workshop_2026_11_27/ECON803_Lean_Household_Bargaining_Slides.html). Use the arrow keys to present or choose **Read** to scroll. Figures, equations and Lean screenshots are embedded in the file.

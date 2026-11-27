@@ -2,9 +2,19 @@
 
 from html import escape
 import re
+from urllib.parse import quote
 
 STARTER_URL = ('https://raw.githubusercontent.com/vaguiarl/Econ803Micro1SFUFall2026/'
                'main/course/lean_workshop_2026_11_27/ECON803_Household_Lean_Starter.zip')
+LAUNCH_PROMPT = (
+    "Start my ECON 803 household workshop. Use the existing lean_lab in this project if available. "
+    "The student ZIP is at " + STARTER_URL + ". "
+    "If my existing lab lacks the tutor, copy just its econ803-household skill folder from the ZIP into .agents/skills. "
+    "In an empty project, extract the ZIP here once. In an unrelated project, ask me to open the lab "
+    "or choose an empty folder and wait. In lean_lab, follow .agents/skills/econ803-household/SKILL.md. "
+    "Introduce the household model, ask for my conjecture, and wait for my answer."
+)
+CODEX_URL = "codex://new?prompt=" + quote(LAUNCH_PROMPT, safe="")
 
 
 def prompt_box(key, text, label, noun='prompt', placement='', print_text=False):
@@ -44,8 +54,11 @@ def lab_pages(lab):
     points = ''.join(f'<li>{escape(item)}</li>' for item in intro['points'])
     page('lab-start', intro['title'], intro['lead'], f"""
 <ol class="lab-points">{points}</ol>
-<div class="lab-evidence"><h3>Before you begin</h3><div><p>{escape(intro['setup'])}</p>
-<a class="starter-link" href="{STARTER_URL}">Download the Lean starter (ZIP)</a></div></div>""")
+<div class="lab-evidence lab-launch"><h3>Start in Codex</h3><div>
+<p><a href="{CODEX_URL}">Open in Codex</a> to review and send the workshop prompt. Choose your lab folder or an empty project.</p>
+<p>For manual setup, <a href="{STARTER_URL}">download the starter ZIP</a>, extract it, open <code>lean_lab</code> in Codex and send <code>$econ803-household</code>.</p>
+{prompt_box('launch-command', '$econ803-household', 'Codex workshop command', noun='command', placement='launch-copy')}
+</div></div>""")
 
     model_text = '\n\n'.join(
         '\n\n'.join([m['title'], m['lead'], *(b['heading'] + '\n' + b['text'] for b in m['blocks']),
@@ -99,7 +112,11 @@ LAB_CSS = """
 .lab-evidence{border-top:1px solid var(--rule);margin-top:19px;padding-top:14px;display:grid;grid-template-columns:185px 1fr;gap:16px}
 .lab-evidence h3{color:var(--teal);margin-top:3px}
 .lab-evidence p{font-size:24px;line-height:1.25;margin:0;white-space:pre-line}
-.starter-link{display:inline-block;margin-top:8px;color:var(--teal);font-size:21px;font-weight:bold}
+.lab-launch p+p{margin-top:.35em}
+.lab-launch a{color:var(--teal);font-weight:bold}
+.lab-launch code{font:.92em Menlo,Consolas,monospace}
+.lab-launch .launch-copy{margin-top:8px}
+.launch-copy .prompt-field textarea{height:2.4em;min-height:2.4em}
 .lab-points{max-width:1110px;margin:10px 0 12px;padding-left:45px;}
 .lab-points li{padding:8px 0 8px 8px;font-size:27px;line-height:1.28}
 .lab-points li::marker{color:var(--teal);font-weight:bold}
@@ -128,14 +145,13 @@ body.read .lab-page{display:block;}
   .read .model-actions .copy-text{font-size:.83rem}}
 .read .lab-evidence{display:block}
 .read .lab-evidence h3{margin:0 0 .4em}
-.read .starter-link{font-size:1.05rem}
 .read .lab-points{padding-left:1.75rem}
 .read .model-facts>div{display:block;padding:.8rem 0}
 .read .model-facts dt{font-size:1.2rem;margin:0 0 .3rem}
 .read .model-facts dd,.read .model-question{font-size:1.12rem;line-height:1.45}
 @media print{
   .slide.lab-page,.slide.lab-page[hidden]{display:flex}
-  .prompt-box details,.copy-text,.copy-status,.model-actions,.lecture-prompt{display:none}
+  .prompt-box details,.copy-text,.copy-status,.model-actions,.lecture-prompt,.launch-copy{display:none}
   .paper-prompt{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:23px/1.32 Menlo,monospace;padding:18px;margin:0}
 }
 """

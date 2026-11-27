@@ -7,6 +7,8 @@ WORKSHOP = Path(__file__).resolve().parent.parent
 LAB = WORKSHOP / "lean_lab"
 # This allowlist excludes local submissions and instructor reference proofs.
 STUDENT_FILES = (
+    ".agents/skills/econ803-household/SKILL.md",
+    ".agents/skills/econ803-household/agents/openai.yaml",
     ".gitignore", "README.md", "FIRST_PROOF.md", "HOUSEHOLD_PROOF_PROMPTS.md",
     "FirstProof.lean", "AfriatDemo.lean", "CollectiveStarter.lean",
     "HouseholdSupplied.lean", "HouseholdProofLab.lean", "ScalarizationOptional.lean",
@@ -23,6 +25,7 @@ def main():
     sections = [
         "# " + source["title"],
         "[Open the lab in the lecture](https://vaguiarl.github.io/Econ803Micro1SFUFall2026/#lab-start)",
+        "To do the workshop inside Codex, download the [student project](https://raw.githubusercontent.com/vaguiarl/Econ803Micro1SFUFall2026/main/course/lean_workshop_2026_11_27/ECON803_Household_Lean_Starter.zip), extract it, and open the `lean_lab` folder as a project. In a new Codex chat, send `$econ803-household`. The tutor will present the model and wait for your conjecture.",
         intro["lead"], "\n".join("- " + point for point in intro["points"]), intro["setup"],
         "Use the first six prompts in the same Codex chat. Review the proposed theorem before approving its proof. The last prompt is an optional extension.",
         "## Economic model",

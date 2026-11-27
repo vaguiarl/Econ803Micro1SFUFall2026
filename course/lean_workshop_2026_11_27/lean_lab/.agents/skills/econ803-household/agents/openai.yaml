@@ -1,0 +1,4 @@
+interface:
+  display_name: "ECON 803 household workshop"
+  short_description: "Explore household choice and prove your conjecture in Lean"
+  default_prompt: "Use $econ803-household to guide me through today’s workshop, starting with the economic model."
