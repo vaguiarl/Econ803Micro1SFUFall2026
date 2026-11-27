@@ -73,7 +73,9 @@ function imageFile(s,subdir,name,x,y,w,h,alt){
       x+=(w-width)/2;y+=(h-height)/2;w=width;h=height;
     }
   }
-  s.images.add({path:filename,position:{left:x,top:y,width:w,height:h},fit:'contain',alt:alt||name});
+  const displayFile=name.endsWith('.svg')?path.join(DIR,'display_images',name.replace(/\.svg$/,'.png')):filename;
+  s.images.add({blob:new Uint8Array(readFileSync(displayFile)),contentType:'image/png',
+    position:{left:x,top:y,width:w,height:h},fit:'contain',alt:alt||name});
 }
 function table(s,values,x,y,w,h,options={}){
   const cols=values[0].length, rel=options.weights || Array(cols).fill(1);

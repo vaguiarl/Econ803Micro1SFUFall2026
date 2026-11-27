@@ -6,6 +6,7 @@ Two people consume the same hours of heat. The worked example explains how indiv
 
 ## Class materials
 
+- [Open the HTML lecture](https://vaguiarl.github.io/Econ803Micro1SFUFall2026/) or [download it for offline use](https://raw.githubusercontent.com/vaguiarl/Econ803Micro1SFUFall2026/main/course/lean_workshop_2026_11_27/ECON803_Lean_Household_Bargaining_Slides.html). Use the arrow keys to present or choose **Read** to scroll. Figures, equations and Lean screenshots are embedded in the file.
 - [Lecture slides](ECON803_Lean_Household_Bargaining_Slides.pdf). Slides 2 to 7 introduce Lean with a budget proof. Slides 18 to 23 cover personalized budgets. Slides 24 to 26 introduce the unknown price exercise.
 - [Try your first Lean proof](lean_lab/FIRST_PROOF.md) with the [runnable example](lean_lab/FirstProof.lean). Slides 4 to 7 show the same proof in the editor, including one deliberate mistake.
 - [Main GARP worksheet](GARP_Lindahl_Lab.pdf), [candidate checker](lean_lab/check_split.py), and [student Lean file](lean_lab/LindahlSearchExercise.lean).
@@ -83,3 +84,5 @@ The content pipeline is:
 The mathematical source pipeline requires a TeX installation and Poppler. Students can use the ready PDF and starter ZIP without regenerating the slides.
 
 The PDF preserves the reviewed slides at 2560 by 1440 pixels and includes searchable slide text, Lean code blocks, and table entries. The editable presentation also contains speaker notes. To rebuild the PDF, pass the directory of PNG renders and matching layout JSON files, followed by the output PDF path, to `slides/archive_pdf.py`. The script uses ReportLab.
+
+The HTML lecture uses the original SVG diagrams and equations, four PNG screenshots, and a crop of the reviewed utility chart. Build it with `python3 slides/archive_html.py RENDER_DIRECTORY ECON803_Lean_Household_Bargaining_Slides.html` using Pillow. GitHub Pages serves a copy of the file as `index.html` on the `gh-pages` branch. For the editable deck, run `python3 slides/build_display_images.py` after changing a diagram or equation to regenerate its PNG. This authoring step uses Playwright and Chrome or Chromium.
