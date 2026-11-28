@@ -1,5 +1,7 @@
 # Collective Afriat Lean lab
 
+For the research theorem on **unknown personal prices**, [open the note and diagrams in the full workshop](https://github.com/vaguiarl/Econ803Micro1SFUFall2026/tree/main/course/lean_workshop_2026_11_27/household_chain). The research project includes a runnable counterexample and a prompt for challenging the theorem.
+
 ## Take the workshop in Codex
 
 Open this `lean_lab` folder as a local project in Codex. In a new chat, send the following message.

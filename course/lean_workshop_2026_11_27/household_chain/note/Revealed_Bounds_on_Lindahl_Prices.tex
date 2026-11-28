@@ -1,0 +1,173 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.00in,top=.87in,bottom=.90in]{geometry}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,booktabs,microtype}
+\usepackage[scaled=.94]{sourcesanspro}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{enumitem,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Revealed Bounds on Lindahl Prices},pdfauthor={Victor H. Aguiar},pdfsubject={A universal revealed preference test for collective households}}
+\definecolor{ink}{HTML}{192C35}\definecolor{sea}{HTML}{236960}\definecolor{pale}{HTML}{E1EFEB}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheoremstyle{upright}{7pt}{6pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{upright}\newtheorem*{axiom}{Household chain axiom}
+\setlist[enumerate]{nosep,leftmargin=1.7em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.7pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily Revealed bounds on Lindahl prices}
+\fancyhead[R]{\small\sffamily Victor H. Aguiar}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\linespread{1.10}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Revealed Bounds on Lindahl Prices\par}
+\vspace{.27cm}
+{\large Victor H. Aguiar\par}
+Department of Economics, Simon Fraser University\\
+November 28, 2026
+\end{center}
+\vspace{.15cm}
+\begin{abstract}\noindent
+Can a household's purchases reveal that no division of the price of a shared good is consistent with the choices of its members? Consider two people whose private consumptions are observed and who purchase one shared good. I give a necessary and sufficient condition for collective rationalizability under strictly positive personalized prices. The condition is a universal inequality over sequences of observed budgets. Each comparison carries a bound on one person's price to another observation. A rejection occurs when a chain exhausts the market price. When every chain passes, the same construction recovers supporting prices for both members. Three observations suffice for every pair to pass on its own while the complete record fails.
+\end{abstract}
+\noindent{\small\textit{Keywords}\quad Collective choice, revealed preference, Lindahl prices, household public goods.}
+\section{Introduction}
+Two people share the heat in their home. We observe the market price and how much heat they purchase. How much of that price would lead each person to choose the observed quantity? Suppose we also observe each person's private consumption. What pattern would rule out \emph{every} division of the heating price?
+
+The issue is consistency across comparisons. One pair of dates can force the first person's price at a particular date below one. Another pair can force the second person's price at that same date below two. If the market price there is three, the two explanations cannot coexist. The result below extends this argument to any finite number of observations. It gives an observable certificate for rejection and recovers a supporting schedule when the data pass.
+
+Cherchye, De Rock and Vermeulen \cite{cdv} characterize collective demand by personalized datasets satisfying the generalized axiom of revealed preference (GARP). Smeulders et al.\ \cite{smeulders} identify a closely related setting in which each person consumes only two goods and transitivity adds no further pairwise restrictions under their conventions. For individual welfare analysis, Cherchye et al.\ \cite{welfare} use observed expenditure comparisons and the adding up of personalized prices to derive outer bounds. I use observed private allocations, a common private numeraire and one shared good to turn comparisons of this kind into a complete test. The resulting inequality quantifies only over sequences of dates.
+
+\clearpage
+\section{Observations and the observable axiom}
+There are $T\ge1$ dates. At each date $t$ we observe nonnegative private quantities $c_{At},c_{Bt}$, shared consumption $Q_t\ge0$, and its market price $P_t>0$. The private good costs one. Write $M_t=c_{At}+c_{Bt}+P_tQ_t$. A household allocation $(a,b,q)\ge0$ is feasible when $a+b+P_tq\le M_t$. Personal bundles are $(a,q)$ and $(b,q)$. A regular utility is finite, continuous, concave and coordinatewise strictly increasing on $\R^2$. Only nonnegative bundles are consumed. The global domain gives finite supporting slopes even at zero consumption.
+
+The data are \emph{collectively rationalizable} if two regular utilities $u_A,u_B$, fixed across dates, and positive weights $\theta_{At},\theta_{Bt}$ make each choice maximize
+\begin{equation}\label{eq:weighted}
+\theta_{At}u_A(a,q)+\theta_{Bt}u_B(b,q)
+\quad\text{subject to}\quad a+b+P_tq\le M_t,\quad (a,b,q)\ge0 .
+\end{equation}
+Weights may vary by date. A Lindahl division assigns prices $p_{At},p_{Bt}>0$ with $p_{At}+p_{Bt}=P_t$. At such a division member $i$ faces the personal budget $c+p_{it}q\le c_{it}+p_{it}Q_t$.
+
+For an ordered pair $u,v$ with $Q_u\ne Q_v$, compute the price at which member $i$'s two bundles have equal expenditure,
+\begin{equation}\label{eq:chord}
+k_i(u,v)=\frac{c_{iu}-c_{iv}}{Q_v-Q_u}.
+\end{equation}
+This cutoff is the same in either direction. The \emph{departure} and \emph{arrival} of the ordered comparison depend on its direction according to
+\begin{equation}\label{eq:links}
+(a_{uv},b_{uv})=
+\begin{cases}
+(k_A(u,v),k_A(u,v)), & Q_u>Q_v,\\
+(P_u-k_B(u,v),P_v-k_B(u,v)), & Q_u<Q_v .
+\end{cases}
+\end{equation}
+Equal heat quantities produce no comparison. For a sequence $t_0,\ldots,t_m$ with consecutive heat quantities different, write $(a_j,b_j)=(a_{t_{j-1}t_j},b_{t_{j-1}t_j})$.
+\begin{axiom}
+For every such sequence with $m\ge1$,
+\begin{equation}\label{eq:axiom}
+a_1\le0,\quad b_j\ge a_{j+1}\ (1\le j<m)
+\qquad\Longrightarrow\qquad b_m<P_{t_m}.
+\end{equation}
+\end{axiom}
+Start with a comparison whose departure is covered by zero. Continue whenever its arrival covers the next departure. The last arrival must leave room below the market price. Dates may recur. The order records the direction of inference.
+
+\begin{theorem}\label{th:main}
+For the observations above, the household chain axiom, the existence of one positive Lindahl division at all dates for which both members satisfy GARP, and collective rationalizability in \eqref{eq:weighted} are equivalent.
+\end{theorem}
+
+\section{Why a chain characterizes the data}
+Fix a division and put $x_t=p_{At}$, so $p_{Bt}=P_t-x_t$. A direct affordability comparison at date $t$ points from its observed bundle to any observed bundle weakly cheaper at its prices. GARP rules out a chain of such comparisons when the initial bundle is strictly cheaper than the final bundle at the final date's prices.
+
+\begin{lemma}\label{lem:step}
+At a fixed interior division, both members satisfy GARP if and only if, for every ordered comparison $(u,v)$ in \eqref{eq:links} and for each $\diamond\in\{>,\ge\}$,
+\begin{equation}\label{eq:transfer}
+x_u\diamond a_{uv}\quad\Longrightarrow\quad x_v\diamond b_{uv}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $Q_s>Q_t$ and $k=k_i(t,s)$. The cost of member $i$'s bundle from $s$ minus that of the bundle from $t$, evaluated at a personal price $p$, is $(Q_s-Q_t)(p-k)$. A pairwise violation therefore occurs precisely when $p_{it}\le k\le p_{is}$ with at least one strict inequality. To rule it out one needs both $p_{is}>k\Rightarrow p_{it}>k$ and $p_{is}\ge k\Rightarrow p_{it}\ge k$. For A these are the falling heat comparisons. For B, substituting $P-x$ and taking contrapositives yields the rising heat comparisons. When heat is equal the relative costs have the same ranking at both dates. Each member consumes two goods at strictly positive prices. The two commodity theorem of Banerjee and Murphy \cite{bm} makes the pairwise test with one strict inequality equivalent to GARP.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{th:main}]
+Suppose first that a division passes both personal GARP tests. Since $x_{t_0}>0$, the first premise of \eqref{eq:axiom} gives $x_{t_0}>a_1$. Lemma \ref{lem:step} now gives $x_{t_1}>b_1$. Each join preserves the strict lower bound, even when $b_j=a_{j+1}$. At the final date, $b_m<x_{t_m}<P_{t_m}$.
+
+For the converse, call a sequence \emph{joined} if it meets the premises of \eqref{eq:axiom}. Let $L_t$ be the maximum of zero and the arrivals of all joined sequences ending at $t$. Only finitely many arrival values occur. The axiom gives $L_t<P_t$. For a comparison with $a_{uv}\le L_u$, either $a_{uv}\le0$ and it starts a joined sequence, or it extends one attaining $L_u$. Thus $b_{uv}\le L_v$.
+
+At each date choose $x_t$ strictly between $L_t$ and the smallest larger number among $P_t$ and that date's departures and arrivals. This interval is nonempty. For every local cutoff $r$, the statements $x_t>r$ and $x_t\ge r$ both hold exactly when $r\le L_t$. The preceding implication therefore gives \eqref{eq:transfer} for both signs. Lemma \ref{lem:step} establishes both GARP tests for a single positive division. The equivalence with \eqref{eq:weighted} follows from Appendix \ref{app:welfare}.
+\end{proof}
+
+\section{Which comparisons need to be checked?}
+A rejecting sequence has a short certificate. If it repeats an ordered comparison, keep its first occurrence and delete through its second occurrence. The retained endpoint and arrival agree with those at the deletion point, so the remaining joins still hold. Iterating leaves at most $T(T-1)$ comparisons. Distinct comparisons can visit the same date.
+
+One can find such a certificate without enumerating sequences. At each date form a vertex for every distinct departure or arrival there and a vertex at zero. Join each cutoff to its immediate lower neighbor in sorted order. For each ordered comparison add an edge from its departure at $u$ to its arrival at $v$. Start a graph search from all the zero vertices. Reaching a value at least $P_t$ at date $t$ rejects the data. The downward edges allow an arrival to cover any smaller departure at the same date. Deleting those edges from a rejecting path gives a joined sequence. Conversely, every joined sequence is traceable from a zero vertex. For a passing record, the largest reachable value at each date gives $L_t$ in the proof.
+
+There are $O(T^2)$ vertices and edges. Sorting costs $O(T^2\log T)$ comparisons and the search takes $O(T^2)$ further operations. These are arithmetic and comparison counts. With rational inputs the ratios in \eqref{eq:chord} and the midpoints used to recover a division have polynomial bit length. Broader collective tests can be computationally hard \cite{nobibon}. Snyder \cite{snyder} derives observable restrictions for two observations of a public goods economy with different income and production observables. Here tractability comes from a scalar personalized price and observed private quantities at every date.
+
+\begin{corollary}\label{cor:lattice}
+If $x$ and $y$ are two supporting schedules for A, their pointwise minimum and pointwise maximum are also supporting schedules.
+\end{corollary}
+\begin{proof}
+For a fixed cutoff, the minimum exceeds it precisely when both schedules do. The maximum exceeds it when either does. The same reasoning applies to weak comparisons. Each implication in \eqref{eq:transfer} is preserved in both cases. Complementary prices for B are obtained by subtraction from the market price.
+\end{proof}
+
+These conclusions concern the set of prices compatible with the recorded choices. A particular latent division need not be uniquely determined. If only total private consumption is observed, its division changes the cutoffs in \eqref{eq:chord}. With several shared goods, a personal price becomes a vector and its cutoffs no longer lie on a single ordered scale. Both changes affect the argument that makes the present test exact.
+
+\section{Every pair passes, yet the household fails}
+Consider the three observations in Table \ref{tab:data}. Compare B at dates 1 and 3. B gives up four private units for two extra units of heat, so $k_B=2$. B's date 1 price lies strictly below $P_1=2$. At these prices B could strictly afford the date 3 bundle. To avoid a reversal, B's earlier bundle must be strictly more expensive at date 3, which requires $p_{B3}<2$. For A, comparing dates 2 and 3 gives $k_A=1$. Since $p_{A2}<P_2=1$, the same argument gives $p_{A3}<1$. These two prices cannot add to $P_3=3$.
+
+\begin{center}
+\begin{minipage}[c]{.37\textwidth}
+\refstepcounter{table}\label{tab:data}\textbf{Table \thetable.} Observed purchases\par\medskip
+\centering
+\begin{tabular}{@{}ccccc@{}}\toprule
+$t$ & $c_{At}$ & $c_{Bt}$ & $Q_t$ & $P_t$\\\midrule
+1 & 3 & 5 & 1 & 2\\
+2 & 2 & 4 & 2 & 1\\
+3 & 1 & 1 & 3 & 3\\\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{.575\textwidth}
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,>=Stealth, font=\footnotesize]
+\fill[pale] (0,0) rectangle (1,2);
+\draw[densely dotted,sea] (0,2)--(1,2)--(1,0);
+\draw[ink,thick] (0,3)--(3,0);
+\draw[sea,dashed] (0,2.5)--(2.5,0);
+\draw[sea,line width=1.9pt] (.5,2)--(1,1.5);
+\foreach \x/\y in {.5/2,1/1.5}{\draw[sea,fill=white] (\x,\y) circle (1.5pt);}
+\draw[ink,fill=white,thick] (1,2) circle (2.2pt);
+\draw[ink!65] (1.06,2.05)--(1.34,2.34);
+\node[anchor=west] at (1.27,2.49) {excluded $(1,2)$};
+\draw[->] (0,0)--(3.62,0) node[right] {$p_{A3}$};
+\draw[->] (0,0)--(0,3.37) node[above] {$p_{B3}$};
+\foreach \t in {1,2,3}{
+ \draw (\t,-.035)--(\t,.035) node[below=3pt] {\t};
+ \draw (-.035,\t)--(.035,\t) node[left=3pt] {\t};}
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+\noindent\textbf{Figure 1.} The open shaded rectangle contains prices satisfying the two personal bounds. The solid line is $p_{A3}+p_{B3}=3$. When the market price is $2.5$, the dashed line intersects the rectangle on the marked open segment.
+
+Every pair of dates separately admits a division. For pairs $(1,2)$, $(1,3)$, and $(2,3)$ one may take A's prices to be $(1/2,1/2)$, $(3/2,2)$, and $(1/2,1/2)$, respectively. The sequence $1\to3\to2$ combines the comparisons. Its departure and arrival pairs are $(0,1)$ and $(1,1)$. Because they join at one, the axiom would require $1<P_2=1$.
+
+There is a sharp price implication. Hold the quantities and $P_1,P_2$ fixed. For any $P_3>0$ the supporting prices for A at date 3 are exactly
+\[
+\max\{0,P_3-2\}<p_{A3}<\min\{1,P_3\}.
+\]
+The two bounds follow from the comparisons above and positivity. Conversely, take any price in this interval and set $p_{A1}=p_{A2}=1/2$. All three of A's chord prices are one and all of A's personal prices lie below one. B's chord prices for pairs $(1,2),(1,3),(2,3)$ are $1,2,3$ respectively. B's prices $(3/2,1/2,P_3-p_{A3})$ pass all three comparisons since $0<P_3-p_{A3}<2$. Thus these quantities can be rationalized exactly when $0<P_3<3$. Changing $P_3$ in this exercise also changes implied expenditure $M_3=2+3P_3$.
+
+\appendix
+\input{weighted_bridge.tex}
+\paragraph{Formal verification.}
+The Lean 4 proofs establish the equivalence between the universal axiom on lists of dates, the simultaneous personal GARP tests, and a rationalization with personal optima and household Pareto efficiency. The proof reuses MathEconLib's expenditure comparisons and Afriat certificates. The lattice result and the three observation rejection are also formalized. The multiplier argument in this appendix and the running time bound are analytic results. The numerical chain test was compared with a full GARP search on 5,842 finite datasets, using exact rational arithmetic.
+\input{references.tex}
+\end{document}

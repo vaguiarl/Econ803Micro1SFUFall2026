@@ -6,6 +6,8 @@ Two people consume the same hours of heat. The worked example explains how indiv
 
 ## Take today’s class inside Codex
 
+For the research follow up on unknown personal prices, [open the note, diagrams and proof](household_chain/README.md) or [download the complete Codex project](https://raw.githubusercontent.com/vaguiarl/Econ803Micro1SFUFall2026/main/course/lean_workshop_2026_11_27/ECON803_Household_Theorem.zip). The November 27 starter below is the original classroom exercise.
+
 1. [Download the student project](https://raw.githubusercontent.com/vaguiarl/Econ803Micro1SFUFall2026/main/course/lean_workshop_2026_11_27/ECON803_Household_Lean_Starter.zip) and extract it.
 2. Open the extracted `lean_lab` folder as a local project in Codex. If you cloned the course repository, open `course/lean_workshop_2026_11_27/lean_lab`.
 3. In a new chat, send `$econ803-household`. Start with the model, write your own conjecture and decide which statement to prove. Codex can then help you inspect Afriat’s theorem and check your proof with Lean.

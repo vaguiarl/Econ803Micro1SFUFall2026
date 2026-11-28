@@ -45,3 +45,6 @@ name = "LindahlSearchExercise"
 
 [[lean_lib]]
 name = "HouseholdProofLab"
+
+[[lean_lib]]
+name = "HouseholdChains"

@@ -1,0 +1,27 @@
+\section{Welfare weights and personal budgets}\label{app:welfare}
+Suppose the observed allocations solve \eqref{eq:weighted} for fixed regular utilities and positive weights. Consider a date with $M_t>0$. A strictly feasible allocation with all three quantities positive exists. The optimality conditions for the concave program give a budget multiplier $\eta_t\ge0$ and a supergradient $g_{it}=(g_{it}^c,g_{it}^q)$ of each utility at the chosen bundle such that
+\[
+ \theta_{it}g_{it}^c\le\eta_t\quad (i=A,B),\qquad
+ \sum_i\theta_{it}g_{it}^q\le\eta_tP_t.
+\]
+The private condition binds when $c_{it}>0$. The public condition binds when $Q_t>0$. Each component of a supergradient is strictly positive. Indeed, moving one unit along that coordinate strictly raises utility, and the supergradient bounds this gain from above. In particular, $\eta_t>0$.
+
+Start with $p_{it}=\theta_{it}g_{it}^q/\eta_t$. If $Q_t=0$, add half of the residual $P_t-\sum_i p_{it}$ to each price. The resulting prices are positive and sum to $P_t$. For an alternative on the personal budget, write $\Delta c=c-c_{it}$ and $\Delta q=q-Q_t$. Concavity and the optimality conditions give
+\[
+\theta_{it}\bigl[u_i(c,q)-u_i(c_{it},Q_t)\bigr]
+  \le \theta_{it}(g_{it}^c\Delta c+g_{it}^q\Delta q)
+  \le \eta_t(\Delta c+p_{it}\Delta q)\le0 .
+\]
+Whenever a coefficient in the middle inequality has slack, its observed quantity is zero and its change is nonnegative. At a date with $M_t=0$, all observed quantities vanish and any positive division leaves each member only the zero bundle. We have thus supported every choice with the original utilities, which implies personal GARP.
+
+Conversely, suppose both members satisfy GARP at one positive price schedule. For each member Afriat's theorem \cite{afriat} gives $U_{it}$ and $\lambda_{it}>0$ satisfying
+\[
+ U_{is}\le U_{it}+\lambda_{it}\bigl(c_{is}-c_{it}+p_{it}(Q_s-Q_t)\bigr)
+ \qquad\text{for all }s,t .
+\]
+Set $u_i(c,q)$ equal to the lower envelope of the affine functions on the right, evaluated at $(c,q)$ in place of $(c_{is},Q_s)$. This finite envelope is regular on $\R^2$ since all slopes are positive. It equals $U_{it}$ at each observation, where the affine function for that date supports it from above. Let $\theta_{it}=1/\lambda_{it}$. For any feasible $(a,b,q)$, write $a_A=a$ and $a_B=b$. Dividing the two personal support inequalities by their respective $\lambda_{it}$ and adding yields
+\[
+ \sum_i\theta_{it}\bigl[u_i(a_i,q)-u_i(c_{it},Q_t)\bigr]
+ \le a+b-c_{At}-c_{Bt}+P_t(q-Q_t)\le0 .
+\]
+These positive weights support the household's observed choice at every date. \hfill$\square$

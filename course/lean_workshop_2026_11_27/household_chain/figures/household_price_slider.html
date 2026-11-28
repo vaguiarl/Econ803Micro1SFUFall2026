@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which prices can A pay for heat? · ECON 803</title>
+  <style>
+    :root {
+      --background: #fff;
+      --foreground: #182a37;
+      --muted-foreground: #435962;
+      --border: #bdc9cb;
+      --viz-series-1: #00655d;
+      --viz-series-2: #884526;
+      --font-size-base: 1rem;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--foreground); font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 45rem; margin: 3rem auto; padding: 0 1.25rem; }
+    h1 { margin: 0 0 .3rem; font: 600 clamp(1.8rem, 5vw, 2.5rem)/1.15 Georgia, serif; }
+    p { margin: 0; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    input[type=range] { width: 100%; min-height: 2rem; margin: 0; accent-color: var(--viz-series-1); }
+    .hh-figure { margin-top: 1rem; }
+    .hh-result { padding: .55rem .75rem; background: #ecf4f3; }
+    footer { margin-top: 2rem; }
+    a { color: var(--viz-series-1); }
+    @media (max-width: 420px) {
+      :root { --font-size-base: .86rem; }
+      main { margin: 1.5rem auto; padding: 0 .875rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+<section id="household-heat-price" aria-labelledby="hh-price-title">
+  <style>
+    #household-heat-price { display:grid; gap:calc(var(--font-size-base) * .65); }
+    #household-heat-price .hh-figure { display:block; width:100%; height:168px; overflow:visible; }
+    #household-heat-price .hh-figure text { fill:var(--foreground); font-family:inherit; font-size:var(--font-size-base); }
+    #household-heat-price .hh-figure .hh-tick { fill:var(--muted-foreground); font-size:calc(var(--font-size-base) * .9); }
+    #household-heat-price .hh-guide { stroke:var(--border); stroke-width:1; }
+    #household-heat-price .hh-a { color:var(--viz-series-1); }
+    #household-heat-price .hh-b { color:var(--viz-series-2); }
+    #household-heat-price .hh-band { stroke:currentColor; stroke-width:4; }
+    #household-heat-price .hh-open { fill:var(--background); stroke:currentColor; stroke-width:2; }
+    #household-heat-price .hh-result { min-height:1.4em; font-weight:500; }
+    #household-heat-price .hh-control { display:grid; gap:calc(var(--font-size-base) * .2); }
+    #household-heat-price .hh-control .hh-label { display:flex; align-items:baseline; justify-content:space-between; gap:1em; }
+  </style>
+  <h1 id="hh-price-title">Which prices can A pay for heat at date 3?</h1>
+  <p>The household buys heat for both members. On date 3, let <var>x</var>₃ be A’s price per unit. B pays the rest of the market price. A’s purchases require A to pay less than 1. B’s purchases require B to pay less than 2. Each person must pay a positive price.</p>
+  <p>Move the slider to see when the two restrictions overlap. Open circles mark excluded prices.</p>
+  <svg class="hh-figure" role="img" aria-labelledby="hh-figure-title hh-figure-desc">
+    <title id="hh-figure-title">Admissible personalized prices per unit of heat for A</title>
+    <desc id="hh-figure-desc">Two open intervals on one price axis. At a market price of 3 the intervals meet at 1, which both exclude.</desc>
+    <g id="hh-grid"></g>
+    <text x="0" y="18">A’s choices · dates 2 and 3</text>
+    <text id="hh-atxt" y="18" text-anchor="end" class="tabular-nums">0 &lt; x₃ &lt; 1</text>
+    <g class="hh-a" id="hh-a">
+      <line class="hh-band" y1="38" y2="38" />
+      <circle class="hh-open" cy="38" r="4" /><circle class="hh-open" cy="38" r="4" />
+    </g>
+    <text x="0" y="80">B’s choices · dates 1 and 3</text>
+    <text id="hh-btxt" y="80" text-anchor="end" class="tabular-nums">1 &lt; x₃ &lt; 3</text>
+    <g class="hh-b" id="hh-b">
+      <line class="hh-band" y1="100" y2="100" />
+      <circle class="hh-open" cy="100" r="4" /><circle class="hh-open" cy="100" r="4" />
+    </g>
+    <g id="hh-axis"></g>
+    <text id="hh-axis-title" y="166" text-anchor="middle">A’s price per unit of heat</text>
+  </svg>
+  <p class="hh-result tabular-nums" id="hh-price-status" aria-live="polite">No supporting split. Both intervals exclude 1.</p>
+  <div class="hh-control">
+    <div class="hh-label"><label for="hh-market" class="form-label">Market price at date 3</label><output id="hh-market-output" for="hh-market" class="tabular-nums">3.00</output></div>
+    <input id="hh-market" class="form-range" type="range" min="2.4" max="3.6" step="0.05" value="3" aria-label="Market price per unit of heat at date 3">
+  </div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('household-heat-price');
+  const element = id => root.querySelector('#hh-' + id);
+  const svg = root.querySelector('svg');
+  const slider = element('market');
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const format = n => Number(n.toFixed(2)).toString();
+  const make = (name, attrs, parent) => {
+    const node = document.createElementNS(svgNS, name);
+    Object.entries(attrs).forEach(([key,value]) => node.setAttribute(key,value));
+    parent.appendChild(node);
+    return node;
+  };
+  function draw() {
+    const p = Number(slider.value);
+    const low = (Math.round(p*100)-200)/100;
+    const w = Math.max(270,Math.round(svg.getBoundingClientRect().width));
+    const position = v => 8 + (w-16)*v/3.6;
+    svg.setAttribute('viewBox','0 0 '+w+' 168');
+    element('atxt').setAttribute('x', w);
+    element('btxt').setAttribute('x', w);
+    element('btxt').textContent = format(low)+' < x₃ < '+format(p);
+    element('axis-title').setAttribute('x',w/2);
+    element('market-output').textContent = p.toFixed(2);
+    const text = low < 1 ? 'A’s price can be any value strictly between '+format(low)+' and 1.' :
+      low === 1 ? 'No supporting split. Both intervals exclude 1.' : 'No supporting split. B requires more than '+format(low)+' for A, while A requires less than 1.';
+    element('price-status').textContent = text;
+    element('figure-desc').textContent = 'A’s choices require A’s price to be between zero and one. B’s choices require A’s price to be between '+format(low)+' and '+format(p)+'. All endpoints are open. '+text;
+    const grid = element('grid'), axis = element('axis');
+    grid.replaceChildren();
+    axis.replaceChildren();
+    [38,100,122].forEach(y => make('line',{x1:position(0),x2:position(3.6),y1:y,y2:y,class:'hh-guide'},grid));
+    for (const tick of [0,1,2,3]) {
+      const x = position(tick);
+      make('line',{x1:x,x2:x,y1:122,y2:127,class:'hh-guide'},axis);
+      const label = make('text',{x:x,y:141,'text-anchor':'middle',class:'hh-tick'},axis);
+      label.textContent = tick;
+    }
+    const band = (id,left,right) => {
+      const group = element(id), line = group.querySelector('line');
+      const points = group.querySelectorAll('circle');
+      line.setAttribute('x1',position(left));
+      line.setAttribute('x2',position(right));
+      points[0].setAttribute('cx',position(left));
+      points[1].setAttribute('cx',position(right));
+    };
+    band('a',0,1);
+    band('b',low,p);
+  }
+  draw();
+  new ResizeObserver(draw).observe(svg);
+  slider.addEventListener('input',draw);
+})();
+</script>
+<noscript><p>The diagram requires JavaScript. <a href="household_price_compatibility.pdf">Read the static diagrams (PDF).</a></p></noscript>
+<footer><a href="household_price_compatibility.pdf">View both diagrams (PDF)</a> · <a href="../note/Revealed_Bounds_on_Lindahl_Prices.pdf">Read the research note (PDF)</a></footer>
+</main>
+</body>
+</html>
