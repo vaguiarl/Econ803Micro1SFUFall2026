@@ -6,6 +6,8 @@ Two people heat the same home. We observe how much heat they buy, its market pri
 
 [Read the six page note](note/Revealed_Bounds_on_Lindahl_Prices.pdf) · [See both diagrams](figures/household_price_compatibility.pdf) · [Read the main Lean proof](../lean_lab/HouseholdChains/UniversalChains.lean)
 
+[How I developed the theorem with Codex, Lean and MathEconLib](WORKFLOW.md)
+
 ## Read the diagrams
 
 In the first diagram, try to divide the price of 3 at date 3. One comparison forces A to pay less than 1. Another forces B to pay less than 2. Where could the rest of the price go? On the second diagram, label the three price scales with dates 1, 3 and 2. Follow the arrows to see why the last bound exhausts the entire price at date 2. Open `figures/household_price_slider.html` in a browser after downloading the project. Move the third price from 3 to 2.5 and look for a division that works at every date. [Interactive figure source](figures/household_price_slider.html)
