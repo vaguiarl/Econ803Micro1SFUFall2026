@@ -35,6 +35,16 @@
           "sha256": "f00f97eb0039bfa73c5302e1d743cf59778bf0311596ee4cf5a080280d42f2e2"
         }
       ]
+    },
+    {
+      "assessment": "Final examination, December 14, 2026, worked solutions for students",
+      "released_on": "2026-12-14",
+      "files": [
+        {
+          "path": "course/released_assessments/2026-12-14/ECON803_Final_Fall2026_Worked_Solutions.pdf",
+          "sha256": "8ffd7ca61cd1d37dd89c8a915a5540888c9cbd4615a0828189dba3817bb4b027"
+        }
+      ]
     }
   ]
 }
