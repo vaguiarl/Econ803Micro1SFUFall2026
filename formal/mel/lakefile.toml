@@ -1,0 +1,14 @@
+name = "Textbook"
+version = "0.1.0"
+defaultTargets = ["Textbook"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Textbook"
+
+[[require]]
+name = "matheconlib"
+git = "https://github.com/matheconlib/matheconlib.git"
+rev = "e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5"

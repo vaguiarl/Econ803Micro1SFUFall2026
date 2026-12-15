@@ -189,3 +189,7 @@ print(f"audited declarations: {len(reported)}")
 PY
 
 printf 'PASS: Lean builds; coverage declarations exist and are audited; axioms are whitelisted.\n'
+
+printf 'Checking the MathEconLib textbook proofs and statement index...\n'
+python3 "$formal_dir/mel/check.py"
+python3 "$formal_dir/scripts/statement_map.py"

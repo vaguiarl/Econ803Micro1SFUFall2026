@@ -57,6 +57,12 @@ def phrase_pattern(phrase: str) -> re.Pattern[str]:
 def rewrite(source: str) -> str:
     revised = source
     for label, old, new in REPLACEMENTS:
+        # The current book teaches the roadmap through the bakery. Preserve
+        # both preceding editions for the original migration's --apply mode.
+        if label == "book roadmap" and "\\begin_layout Chapter*\nHow to read this book" in revised:
+            if phrase_pattern(old).search(revised) or phrase_pattern(new).search(revised):
+                raise ValueError("the current reading guide and a superseded roadmap coexist")
+            continue
         old_matches = list(phrase_pattern(old).finditer(revised))
         new_matches = list(phrase_pattern(new).finditer(revised))
         if new_matches:

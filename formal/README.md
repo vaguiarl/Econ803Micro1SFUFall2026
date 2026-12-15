@@ -1,38 +1,45 @@
 # Formal verification
 
-This directory is a reproducible Lean 4 project for the mathematical core of
-*Microeconomic Theory I*. It does not claim that every theorem in the book is
-formalized.
+Start with the [chapter index](STATEMENTS.md). It lists each formal result in
+the LyX book, its assumptions, the available proofs and any remaining gap.
+The [writing guide](../editorial/MATHEMATICAL_WRITING.md) shows how to read
+a proof alongside the economic argument.
 
-## One-command check
+## Check the book
 
-From the repository root:
+Run this from the course root.
 
 ```bash
 bash formal/scripts/check.sh
 ```
 
-The first run fetches the pinned dependencies and may take several minutes.
-Later runs use Lake's local cache. The checker:
+The first build fetches the pinned libraries. The script builds both projects,
+checks the expected dependencies, inspects kernel assumptions and compares
+the statement index with the current LyX source. To build only the MathEconLib
+project and audit its theorems, run `python3 formal/mel/check.py`.
 
-1. verifies the exact dependency revisions in `lake-manifest.json`;
-2. rejects unchecked declarations in the textbook Lean source;
-3. validates the machine-readable coverage ledger, including semicolon-separated
-   declaration lists, and requires every verified declaration to appear in the
-   kernel trust audit;
-4. builds the local library together with the consumed slice of the pinned
-   WGARP dependency and typechecks every verified coverage declaration by its
-   fully qualified name;
-5. runs `#print axioms` on every audited result and accepts only `propext`,
-   `Classical.choice`, and `Quot.sound`.
+## New work on MathEconLib
 
-The complete book build calls this same checker:
+The [Textbook library](mel/Textbook.lean) uses Lean 4.35.0 with
+[MathEconLib at e32922f](https://github.com/matheconlib/matheconlib/tree/e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5).
+Open `formal/mel` as the project folder in your editor. In a terminal there,
+run `lake build` before opening a proof.
 
-```bash
-bash scripts/check_book.sh
-```
+| Topic | Where to start |
+|---|---|
+| Choice and duality | [Utility maximization and expenditure](mel/Textbook/Duality.lean), [comparative statics](mel/Textbook/Comparisons.lean) |
+| Revealed preference | [Afriat](mel/Textbook/Afriat.lean), [finite observations on general bundles](mel/Textbook/Diversion.lean) |
+| Uncertainty | [Finite stochastic dominance](mel/Textbook/Risk.lean) |
+| Markets | [Surplus](mel/Textbook/Surplus.lean), [price adjustment](mel/Textbook/Prices.lean) |
+| Sequential trade and matching | [Asset spanning](mel/Textbook/Sequential.lean), [deferred acceptance](mel/Textbook/Matching.lean) |
+| Replication | [The strong block, its induction and the coalition arithmetic](mel/Textbook/ReplicaCore.lean) |
+| The bakery | [Household demand, profit maximization, market clearing and the Pareto argument](mel/Textbook/Bakery.lean) |
+| Examples | [Cost efficiency, hiring and calibration](mel/Textbook/Applications.lean) |
 
-## Pinned environment
+## Existing proofs on WGARP
+
+The second project lives in `formal`. Its toolchain differs from the one
+used by MathEconLib. Each project compiles separately.
 
 - Lean: `leanprover/lean4:v4.32.0-rc1`
 - WGARP: `vaguiarl/wgarp-lean` commit
@@ -44,12 +51,13 @@ is not copied into this repository. The local Afriat declarations are typed
 consumers of exact upstream theorems, so an incompatible upstream interface
 causes the build to fail.
 
-## Modules
+### WGARP project modules
 
 | Module | Checked content |
 |---|---|
 | `Econ803.Foundations.Relations` | relation parts, finite greatest elements, transitive closure, Szpilrajn extension |
 | `Econ803.Choice.WARP` | greatest-element choice and set-valued WARP |
+| `Econ803.Consumer.Existence` | existence, compactness, continuity, convexity and uniqueness of demand under the respective hypotheses |
 | `Econ803.Consumer.Demand` | budget scaling, demand homogeneity, imported budget exhaustion |
 | `Econ803.Consumer.RevealedPreference` | imported finite GARP/Afriat and compensated-demand certificates |
 | `Econ803.Consumer.Duality` | expenditure homogeneity, concavity, and relative-supergradient Shephard core on an explicit nonempty admissible price domain |
@@ -57,12 +65,13 @@ causes the build to fail.
 | `Econ803.DiscreteChoice.Logit` | multinomial-logit odds/IIA identity with a strictly positive economic scale, plus its algebraic core |
 | `Econ803.Firm.Profit` | profit homogeneity, convexity, relative subgradient, and efficiency core on an explicit nonempty admissible price domain |
 | `Econ803.Equilibrium.Welfare` | finite price-support summation lemmas consumed by later welfare and core theorems |
+| `Econ803.Equilibrium.FromChoice` | price support from choice, welfare with exchange and production, and the core |
 | `Econ803.BookNarrative` | dependency-order metadata only, not economic proofs |
 | `Econ803.TrustAudit` | kernel axiom reports for coverage-listed and selected supporting declarations |
 
 `OrderTheory.lean`, `ChoiceTheory.lean`, and `BookNarrativeLogic.lean` are the
-original small standalone checks retained for history. New formal work belongs
-in the `Econ803/` library.
+original small standalone checks retained for history. Start new reusable proofs in `mel/Textbook`. Use `Econ803/` when a proof
+needs the older pinned WGARP interfaces.
 
 ## What “theorem star” means
 
@@ -76,8 +85,10 @@ mean “Lean verified.” Each reader theorem has a full mathematical target in
   the book's full theorem remains;
 - `future-target` or `cited-only`: no local proof is claimed.
 
-See `ARCHITECTURE.md` for competing proof routes and `coverage.json` for exact
-declarations, weakest assumptions, and missing bridges.
+See [proof design](ARCHITECTURE.md) for the proof strategy. The target list
+in `coverage.json` covers the WGARP project alone. The [index](STATEMENTS.md)
+reports coverage across both projects. In `theorem_pairs.tsv`, the prefix
+`mel.` identifies the project directory. Lean imports begin with `Textbook.`.
 
 ## Trust boundary
 

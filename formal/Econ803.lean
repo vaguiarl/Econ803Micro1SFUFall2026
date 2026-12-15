@@ -9,3 +9,6 @@ import Econ803.DiscreteChoice.Logit
 import Econ803.Firm.Profit
 import Econ803.Equilibrium.Welfare
 import Econ803.BookNarrative
+import Econ803.Consumer.Existence
+import Econ803.Equilibrium.FromChoice
+import Econ803.MiddleAudit

@@ -11,6 +11,75 @@ from math import sqrt
 import unittest
 
 
+class BakeryIllustrations(unittest.TestCase):
+    def test_rationing_and_access_fee(self):
+        w, r, cap = F(12), F(2), F(2)
+        self.assertEqual(w / (2*r), 3)
+        x = min(cap, w / (2*r))
+        y = w - r*x
+        self.assertEqual((x, y, x*y), (2, 8, 16))
+        # Utility gradients at the cap give the budget and access multipliers.
+        lam, mu = x, y - r*x
+        self.assertEqual((lam, mu, mu/lam), (2, 4, 2))
+        self.assertEqual((w - mu/lam)**2 / (4*r), F(25, 2))
+        fee = w - 2*sqrt(r*x*y)
+        self.assertAlmostEqual((w - fee)**2 / (4*r), x*y)
+        self.assertEqual(round(fee, 2), 0.69)
+        self.assertLess(fee, mu/lam)
+        # Unrationed demand for x*y^2 gives the same receipt.
+        self.assertEqual((w / (3*r), 2*w / 3), (x, y))
+
+    def test_payment_rates_for_extra_bread(self):
+        def bounds(h):
+            return 2 + h / 2, 8 / (2 + h)
+        self.assertEqual(bounds(F(0)), (2, 4))  # limits at zero
+        self.assertEqual(bounds(F(2, 3))[1], 3)
+        low, high = bounds(F(1))
+        self.assertEqual((low, high), (F(5, 2), F(8, 3)))
+        payment = F(13, 5)
+        self.assertLess(low, payment)
+        self.assertLess(payment, high)
+        self.assertEqual(3 * (8 - payment), F(81, 5))
+        self.assertEqual(payment - low, F(1, 10))
+        self.assertEqual(3 * (8 - low), F(33, 2))
+        low, high = bounds(sqrt(17) - 3)
+        self.assertAlmostEqual(low, high)
+
+    def test_rent_with_a_different_marginal_plot(self):
+        for yields, rents in (((100, 90, 80), (20, 10, 0)), ((100, 90), (10, 0))):
+            self.assertEqual(tuple(y - yields[-1] for y in yields), rents)
+
+    def test_compensation_and_revealed_preference(self):
+        x, y = sqrt(6), 3*sqrt(6)
+        self.assertAlmostEqual(x*y, 18)
+        self.assertEqual(round(3*x + y - 12, 2), 2.70)
+        old, new = (3, 6), (4, 3)
+        for price, costs in ((2, (12, 11)), (3, (15, 15))):
+            self.assertEqual(tuple(price*a + b for a, b in (old, new)), costs)
+
+    def test_dependence_and_baking_before_demand(self):
+        fixed = [(30, F(1))]
+        together = [(0, F(7, 10)), (100, F(3, 10))]
+        for states, best in ((fixed, 30), (together, 0)):
+            self.assertEqual(sum(d*p for d, p in states), 30)
+            profit = [sum(p*(2*min(q, d) - q) for d, p in states)
+                      for q in range(101)]
+            peak = max(profit)
+            self.assertEqual([q for q, v in enumerate(profit) if v == peak], [best])
+            self.assertEqual(peak, 30 if states == fixed else 0)
+
+    def test_bread_clearing_and_ownership_income(self):
+        self.assertEqual([F(6, r) - r for r in (2, 3)], [1, -1])
+        for transfer, r, goods, luis, cost in ((0, sqrt(6), 6, 3, 3), (4, 2, 4, 6, 2)):
+            wealth = 12 - transfer
+            q = r
+            self.assertAlmostEqual(wealth / (2*r), q)
+            self.assertAlmostEqual(wealth - r*q, goods)
+            self.assertAlmostEqual(q*q / 2, cost)
+            self.assertAlmostEqual(transfer + r*q - cost, luis)
+            self.assertEqual(goods + luis + cost, 12)
+
+
 class EquilibriumIllustrations(unittest.TestCase):
     def test_edgeworth_opposite_origins_and_shared_budget(self):
         totals = (F(4), F(4))
@@ -125,6 +194,34 @@ class EquilibriumIllustrations(unittest.TestCase):
         for psi1, psi2 in ((F(1, 3), F(2, 3)), (F(3, 4), F(1, 5))):
             qb, qa = psi1 + psi2, psi1
             self.assertEqual(qb * bond + qa * security, psi1 - psi2)
+
+    def test_replica_new_exclusions(self):
+        # All coalition counts, including singletons and the grand coalition.
+        def blockers(r, t):
+            return {(m, n) for m in range(r + 1) for n in range(r + 1)
+                    if (4*m+n)*(m+4*n) > (m*t+n*(5-t))**2}
+
+        for t, first in ((F(3), 2), (F(13, 5), 3), (F(51, 20), 6)):
+            self.assertFalse(blockers(first - 1, t))
+            self.assertEqual(blockers(first, t), {(first - 1, first)})
+            self.assertEqual(blockers(first, 5-t), {(first, first - 1)})
+        self.assertEqual(2*F(13, 62) + 3*F(12, 62), 1)
+        self.assertEqual(11*14 - F(62, 5)**2, F(6, 25))
+
+    def test_replica_strong_block_by_induction(self):
+        for r in range(2, 12):
+            # A2 stays out. Keep the three original bundles when appending pairs.
+            group_a = [(3, 3)]*(r-1)
+            group_b = [(F(3, 2), 3)]*2 + [(2, 2)]*(r-2)
+            self.assertEqual(tuple(map(sum, zip(*(group_a+group_b)))),
+                             (4*(r-1)+r, (r-1)+4*r))
+            gains = [x*y-9 for x, y in group_a]+[x*y-4 for x, y in group_b]
+            self.assertTrue(all(g >= 0 for g in gains))
+            self.assertEqual(sum(g > 0 for g in gains), 2)
+        ax, ay, bx, by = F(27, 10), F(9, 5), F(18, 5), F(12, 5)
+        self.assertEqual((2*ax+bx, 2*ay+by), (9, 6))
+        self.assertEqual(ax*ay-F(11, 5)**2, F(1, 50))
+        self.assertEqual(bx*by-F(14, 5)**2, F(4, 5))
 
     def test_replica_core_formula(self):
         for r in range(1, 12):

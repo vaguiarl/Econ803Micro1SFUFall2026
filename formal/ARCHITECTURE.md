@@ -1,172 +1,82 @@
-# Lean architecture for the textbook
+# From a textbook claim to a Lean proof
 
-## Contract and trust boundary
+Start with the conclusion the student needs. Work backwards until each
+remaining step follows from a definition, an existing theorem or a precise
+new lemma. The [chapter index](STATEMENTS.md) records the reach of each
+argument. See the [project guide](README.md) for build instructions.
 
-The terminal goal is not “put theorem names in Lean.” It is a reproducible
-kernel check of the exact mathematical layer that later full theorem records
-consume. The immutable acceptance conditions are:
+## Choose the proof environment
 
-- the public project builds with the pinned toolchain and dependency revisions;
-- no textbook declaration uses an unchecked placeholder or a local axiom;
-- every verified claim names an exact Lean declaration;
-- a core-only proof records the missing bridge to the book's full statement;
-- imported results compile against an immutable upstream revision;
-- theorem-narrative metadata is never presented as mathematical verification.
+Start new work in [Textbook](mel/Textbook.lean). Reuse MathEconLib's economic
+objects when their domains and conventions agree with the book. For example,
+[Afriat](mel/Textbook/Afriat.lean) uses the library's finite dataset and adds
+the implication from local nonsatiation. [Deferred acceptance](mel/Textbook/Matching.lean)
+uses the library's marriage market and rejection process. Its bound counts
+rounds of rejections, not individual operations.
 
-`coverage.json` is the machine-readable implementation ledger.
-`theorem_pairs.tsv` is the editorial reader-theorem/full-theorem pairing
-ledger. The two ledgers answer different questions and must agree before a
-result receives a “Lean complete” badge.
+Preserve results tied to [WGARP](Econ803/Consumer/RevealedPreference.lean)
+in the existing Econ803 project. The projects currently use different Lean
+versions. Before porting a result, compare domains, budgets, tie conventions
+and conclusions. Compile the port and check its axioms before changing the
+book's reference. A declaration from one build cannot be imported into the
+other just by changing its name.
 
-## Backward slice and priority
+## A completed argument
 
-The main economic consumers, in dependency order, are:
+To rule out a Pareto improvement, first ask what it would cost. In
+[FromChoice](Econ803/Equilibrium/FromChoice.lean), a strictly preferred
+bundle must cost more than wealth by optimality. A weakly preferred bundle
+must cost at least wealth by local nonsatiation and continuity of expenditure.
+One strict improvement therefore raises total required spending above total
+wealth. Feasibility and profit maximization put the opposite bound on its
+value. The file derives the household inequalities and proves the result
+for exchange and for production. For coalitions, sum over their members
+and use their own endowments.
 
-```text
-relations/order
-  -> rational choice -> WARP
-  -> finite budgets -> demand homogeneity / exhaustion
-       -> compensated demand -> GARP / Afriat
-       -> expenditure envelope -> Shephard / Slutsky targets
-  -> finite risk order -> FOSD target
-  -> production support -> profit/cost duality
-       -> common price support -> welfare / core
-       -> excess demand -> existence / uniqueness targets
-  -> finite algorithms -> deferred acceptance / TTC targets
-```
+## An unfinished argument
 
-Priority 1 is the reusable finite core: order, WARP, observed demand, Afriat,
-value-function algebra, welfare price summation, finite stochastic order, and
-finite algorithms. Priority 2 is finite-dimensional analysis and linear
-algebra. Priority 3 is correspondence topology, separation/fixed points, and
-general probability. Source-gated representation results come only after an
-exact theorem version is selected.
+The [price map](mel/Textbook/Prices.lean) sends the simplex into itself.
+At a fixed point, write each positive part of excess demand as `aᵢ` and their
+sum as `S`. The fixed point gives `aᵢ = S pᵢ`. Multiplying by each excess
+demand and summing gives `∑ aᵢ² = S (p · z) ≤ 0`. Every shortage vanishes.
+With strictly positive prices and budget exhaustion, every market clears.
 
-## Selected architecture: full theorem plus verified core
+This calculation assumes a fixed point. To complete the existence result,
+check the domain and continuity of the actual excess demand on the chosen
+simplex, supply the fixed point argument and justify the price conditions
+used for equality. In particular, demand at zero prices requires attention.
 
-The project uses a two-level result interface.
+## Next proof obligations
 
-1. A reader theorem states the economic conclusion and visible assumptions.
-2. The full record freezes domains, quantifiers, hypotheses, dependencies,
-   proof status, and the exact Lean mapping.
-3. Lean verifies the full theorem when feasible. Otherwise it verifies the
-   weakest independently meaningful core and names the missing bridge.
+* **Expected utility.** Derive an affine representation from an order on the
+  finite lottery simplex with continuity and independence. Treat universal
+  indifference separately. Prove uniqueness up to positive affine changes.
+  The current [dominance proof](mel/Textbook/Risk.lean) takes utility as given.
+* **Comparative statics.** State the differentiability and interior conditions
+  where the book uses Roy's identity or Slutsky derivatives. A supporting
+  inequality by itself need not yield an ordinary derivative.
+* **Second welfare theorem.** Separate a feasible efficient allocation from
+  improvements. Establish the price support and explain which assumptions
+  turn a quasi equilibrium into individual optimality. Keep the quasilinear
+  transfer calculation separate from this general result.
 
-The star in a reader theorem means “compressed reader statement,” never
-“approximately true” or “Lean verified.” Verification status is a separate
-field. This adopts the pedagogical idea behind Strzalecki's marked theorems
-while using a stricter local rule: every marked result has one full target and
-an explicit proof-status record.
+## Maintain the correspondence
 
-## Competing proof architectures
-
-### Finite Afriat theorem
-
-**Route A — rebuild locally.** Define budgets, graph reachability, Afriat
-inequalities, construct the lower envelope, and prove all four implications.
-
-- Terminal theorem reached: GARP iff regular utility rationalization.
-- Largest missing interface: a second complete finite revealed-preference API.
-- Estimated proof surface: large and almost entirely duplicated.
-- Acceptance risk: high risk of notation drift from the existing project.
-
-**Route B — pin and consume the public WGARP project (selected).** Compile the
-exact upstream commit and expose theorem-exact downstream declarations.
-
-- Lean bridge: `finite_Afriat_theorem` and `finite_Afriat_constructive`.
-- Required leaves: upstream `WGARP.GARP` and `WGARP.GlobalAfriat`.
-- Largest missing interface: manuscript-dataset to `WGARP.Dataset` encoding.
-- Acceptance risk: low; the dependency and Mathlib revisions are in the Lake
-  manifest and checked by the build script.
-
-The selected route removes duplication while preserving the full kernel proof.
-
-### First welfare theorem
-
-**Route A — formalize the complete analytic economy.** Build preferences,
-consumption and production correspondences, local nonsatiation, ownership,
-profit maximization, and derive every price-support inequality internally.
-
-- Terminal theorem reached: the full competitive-equilibrium theorem.
-- Largest missing interface: topology plus the “weak improvement cannot be
-  strictly cheaper” lemma in the exact production economy.
-- Estimated proof surface: medium-to-large and sensitive to model conventions.
-
-**Route B — prove the exact downstream price-support contradiction (selected
-first).** Treat the weak/strict price-support inequalities as the immutable
-intermediate contract and kernel-check the aggregate-price contradiction.
-
-- Lean bridge: `priceSupport_rulesOut_paretoImprovement`.
-- Required leaves: market clearing, finite summation, support inequalities.
-- Verified frontier: the complete downstream economic contradiction.
-- Structural blocker for the full theorem: derive support from the final
-  manuscript definitions of optimality and local nonsatiation.
-
-Route B is not labeled a complete first welfare theorem. It is the smallest
-core that the full theorem will consume regardless of the chosen analytic API.
-
-### Finite expected utility
-
-**Route A — simplex/affine architecture (preferred future route).** Represent
-lotteries as a finite simplex, prove an affine representation from independence
-and mixture continuity, then evaluate the affine functional on Dirac lotteries.
-
-- Terminal theorem reached: finite expected utility and affine uniqueness.
-- Largest missing interface: the mixture-continuity-to-affine-representation
-  theorem on the simplex.
-- Reusable code: Mathlib finite sums and convex sets.
-
-**Route B — quotient order plus mixture calibration.** Quotient lotteries by
-indifference, choose best/worst prizes, calibrate each lottery by its mixture
-with the extremes, and use the calibration as utility.
-
-- Terminal theorem reached: the same representation under explicit best/worst
-  and Archimedean lemmas.
-- Largest missing interface: existence and uniqueness of the calibration.
-- Acceptance risk: the proof becomes tied to extra nondegeneracy cases.
-
-No declaration is installed merely to make this row look complete. Route A is
-recorded as a future target until its expensive leaf is proved.
-
-### Deferred acceptance
-
-**Route A — executable state machine (preferred future route).** Implement
-proposals and held matches, prove a decreasing finite measure, an invariant,
-stability, and the rejection lemma for proposer optimality.
-
-**Route B — relational existence proof.** Specify a terminal relation over
-states and prove all maximal runs end in a stable matching.
-
-Route A has the larger initial implementation cost but a smaller missing proof
-cone for termination and produces executable examples. Work begins only after
-the book freezes its acceptability and unmatched-agent convention.
-
-## Current verified frontier
-
-- **END-TO-END VERIFIED:** Appendix order parts, finite greatest element,
-  transitive closure, Szpilrajn extension, rational-choice WARP, demand HD0,
-  logit odds, and the stated finite monotone-coupling theorem.
-- **CONSUMER VERIFIED THROUGH PINNED DEPENDENCY:** budget exhaustion,
-  compensated demand, finite GARP/Afriat inequalities, and constructive regular
-  Afriat rationalization.
-- **CORE VERIFIED:** expenditure curvature/supergradient and profit
-  curvature/subgradient on explicit nonempty admissible price domains (with
-  scale or mixture membership assumed only by the result that uses it), profit
-  efficiency at positive prices, the price-support summation lemma consumed by
-  a first-welfare theorem, and the price-support no-blocking lemma consumed by
-  the Walrasian core argument.
-- **FUTURE OR CITED:** continuous utility representation, finite expected
-  utility, Berge demand continuity, smooth Roy/Shephard/Slutsky, general FOSD,
-  second welfare, equilibrium existence/SMD, Brown--Matzkin, Arrow--Radner,
-  deferred acceptance, and TTC.
-
-The exact declarations and missing bridges are in `coverage.json`; this prose
-summary cannot upgrade their status.
-
-## Replanning rule
-
-If three proof attempts fail at the same absent interface, stop local tactic
-search and reconsider the nearest architectural branch. In particular, do not
-rebuild a theorem already available at the pinned WGARP interface, and do not
-formalize a source-gated theorem before its exact mathematical statement is
-frozen.
+1. Edit the [LyX book](../notes/Microeconomics_1_notes_by_Victor_Aguiar.lyx).
+   Compare the exact statement, all inherited definitions and the proof's
+   hypotheses with the formal version. Include ties and boundary cases.
+2. Add the proof to its project and import its module in the root library.
+   In the MathEconLib project use a public `theorem` declaration beginning
+   in column one. The audit collects those declarations. In the WGARP
+   project include the full name in `Econ803/TrustAudit.lean`.
+3. Run `python3 formal/scripts/statement_map.py`. The script compares the
+   normalized text of each LyX result with its reviewed digest. A change
+   to a definition outside the result requires manual follow up.
+4. Review the affected rows in [statements.tsv](statements.tsv). Update
+   the scope, names, missing steps and digest only after that review. Run
+   `python3 formal/scripts/statement_map.py --write` to refresh links.
+   This command cannot approve a changed statement.
+5. From the course root run `bash formal/scripts/check.sh`. The two projects
+   check their own declarations and permit only `propext`, `Classical.choice`
+   and `Quot.sound` in the reported kernel assumptions. The index then
+   checks the references. The editorial comparison remains a human task.

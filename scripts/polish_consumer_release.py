@@ -71,12 +71,28 @@ x^{*}\in x(p,w):=\arg\max_{y\in B(p,w)}u(y).
     (
         "definition transition",
         "We need some definitions.",
-        "The next definitions separate the assumptions used in the comparative-statics results.",
+        r"""Existence alone leaves open whether the consumer spends all available wealth. To rule out an optimum with money left over, we need to find a better bundle close enough to remain affordable.""",
     ),
     (
         "local nonsatiation wording",
         "If a locally nonsatiated utility function generates the Marshallian demand correspondence, then every demanded bundle exhausts the budget:",
-        "If a utility function representing a locally nonsatiated preference relation generates the Marshallian demand correspondence, then every demanded bundle exhausts the budget:",
+        r"""Budget exhaustion. Suppose
+\begin_inset Formula $u$
+\end_inset
+
+ represents locally nonsatiated preferences on
+\begin_inset Formula $X$
+\end_inset
+
+. For every
+\begin_inset Formula $q\in x(p,w)$
+\end_inset
+
+,
+\begin_inset Formula $p\cdot q=w$
+\end_inset
+
+.""",
     ),
     (
         "quasilinearity converse",
@@ -456,18 +472,42 @@ literal "false"
  then \begin_inset Formula $\int u\,dF\geq\int u\,dG$\end_inset
  for every increasing Bernoulli utility \begin_inset Formula $u$\end_inset
  for which the integrals exist.  Strict dominance together with strict monotonicity yields a strict inequality under the usual support conditions.""",
-        r""" If \begin_inset Formula $F\succeq^{\mathrm{FOSD}}G$\end_inset
-,
- then \begin_inset Formula $\int u\,dF\geq\int u\,dG$\end_inset
- for every nondecreasing measurable Bernoulli utility \begin_inset Formula $u$\end_inset
- for which both expectations are finite.
+        r"""First-order stochastic dominance.
+ Let
+\begin_inset Formula $F$
+\end_inset
+
+ and
+\begin_inset Formula $G$
+\end_inset
+
+ be cumulative distribution functions on
+\begin_inset Formula $\mathbb{R}$
+\end_inset
+
+, and let
+\begin_inset Formula $u$
+\end_inset
+
+ be a nondecreasing measurable function with finite expectations under both distributions.
  If 
+\begin_inset Formula $F\succeq^{\mathrm{FOSD}}G$
+\end_inset
+
+, then
+\begin_inset Formula $\int u\,dF\geq\int u\,dG$
+\end_inset
+
+.
+ The inequality is strict if
 \begin_inset Formula $F\neq G$
 \end_inset
+
  and 
 \begin_inset Formula $u$
 \end_inset
- is strictly increasing, the inequality is strict.""",
+
+ is strictly increasing.""",
     ),
     (
         "sparse-max equivalence",
@@ -521,20 +561,20 @@ Conversely, any full-information bundle
         "Shannon zero mass convention",
         r"""with the convention \begin_inset Formula $0\log 0=0$\end_inset
 .""",
-        r"""The sum may equivalently be taken only over actions with 
-\begin_inset Formula $q(a)>0$
-\end_inset
-.
- A term with 
-\begin_inset Formula $q(a\mid s)=0<q(a)$
-\end_inset
- is defined as zero; because the prior has full support, 
+        r"""Because the prior has full support,
 \begin_inset Formula $q(a)=0$
 \end_inset
+
  implies 
 \begin_inset Formula $q(a\mid s)=0$
 \end_inset
- for every state, so that inactive action contributes zero.""",
+
+ in every state.
+ Thus the sum can be restricted to actions with
+\begin_inset Formula $q(a)>0$
+\end_inset
+
+.""",
     ),
     (
         "Gaussian precision closed domain",
@@ -548,24 +588,34 @@ Conversely, any full-information bundle
  an interior optimum satisfies \begin_inset Formula $\gamma=\sigma_\theta^{2}/(2\kappa)$\end_inset
  and is truncated to \begin_inset Formula $[0,1)$\end_inset
  when the unconstrained value lies outside that interval.  The comparative statics depend on the cost specification.""",
-        r"""For example, with \begin_inset Formula $\mathcal C(\gamma)=\kappa\gamma^{2}/2$\end_inset
-,
- the solution is 
-\begin_inset Formula $\gamma^{*}=\min\{1,\sigma_\theta^{2}/(2\kappa)\}$
+        r"""For example, with
+\begin_inset Formula $\mathcal{C}(\gamma)=\kappa\gamma^{2}/2$
 \end_inset
+
+ and
+\begin_inset Formula $\kappa>0$
+\end_inset
+
+, the solution is
+\begin_inset Formula $\gamma^{*}=\min\{1,\sigma^{2}_{\theta}/(2\kappa)\}$
+\end_inset
+
 .
  Here 
 \begin_inset Formula $\gamma=1$
 \end_inset
- denotes the limiting noiseless signal 
-\begin_inset Formula $\sigma_{\varepsilon}^{2}=0$
+
+ denotes a noiseless signal with
+\begin_inset Formula $\sigma^{2}_{\varepsilon}=0$
 \end_inset
+
 .
- Cost specifications that diverge as 
+ If costs diverge as
 \begin_inset Formula $\gamma\uparrow1$
 \end_inset
-, such as the logarithmic specification below, instead guarantee an interior precision.
- The comparative statics therefore depend on the cost specification.""",
+
+, full precision is ruled out.
+ Zero precision can still be optimal if the marginal cost at zero exceeds the marginal benefit and costs are convex.""",
     ),
     (
         "Gaussian illustration title",
@@ -585,20 +635,40 @@ Conversely, any full-information bundle
  and solve 
 \begin_inset Formula $\max_{0\leq\gamma<1}\mathbb{E}[\max\{\mu_g(Y),0\}]-\mathcal C(\gamma)$\end_inset
  with an increasing attention cost """,
-        r"""If both group means are negative, the lower-mean group has the higher signal threshold.
- Hiring rates must nevertheless be computed from the group-conditional distributions because 
+        r"""When
+\begin_inset Formula $0<\gamma<1$
+\end_inset
+
+, the group with the lower prior mean faces a higher signal threshold.
+ With a noiseless signal, both thresholds are zero.
+ To compute hiring rates, use the group-specific distribution of
 \begin_inset Formula $Y\mid G=g$
 \end_inset
- has mean 
-\begin_inset Formula $q_g$
+
+, whose mean is
+\begin_inset Formula $q_{g}$
 \end_inset
-; the groups share a noise variance, not a common signal distribution.
- If information is chosen, parameterize the decision by precision or by the informativeness index 
+
+.
+ If the firm chooses information, it solves
+\begin_inset Formula $\max_{0\leq\gamma\leq1}\mathbb{E}[\max\{\mu_{g}(Y),0\}]-\mathcal{C}(\gamma)$
+\end_inset
+
+ over precision levels
 \begin_inset Formula $\gamma\in[0,1]$
 \end_inset
- and solve 
-\begin_inset Formula $\max_{0\leq\gamma\leq1}\mathbb{E}[\max\{\mu_g(Y),0\}]-\mathcal C(\gamma)$\end_inset
- with an increasing attention cost """,
+
+, with an increasing attention cost
+\begin_inset Formula $\mathcal{C}$
+\end_inset
+
+.
+ Greater noise variance means less information, so increasing the cost in
+\begin_inset Formula $\sigma^{2}_{\varepsilon}$
+\end_inset
+
+ would reverse the intended tradeoff.
+ Group-specific attention choices depend on the group priors and the cost function.""",
     ),
     (
         "aggregate demand paragraph spacing",
@@ -629,12 +699,22 @@ Aggregate demand is """,
         "Gorman derivative scope",
         r"""Under the usual differentiability and integrability conditions,
  the local signature of Gorman aggregation is the common wealth derivative """,
-        r"""Differentiating the displayed Gorman form yields the common wealth derivative """,
+        r"""Differentiating individual demand with respect to wealth gives
+\begin_inset Formula
+\[
+D_{w_{i}}x_{i}(p,w_{i})=B(p)\qquad\text{for every consumer }i.
+\]
+
+\end_inset
+
+The common slope is necessary for this Gorman representation.
+ A converse requires additional domain and integrability conditions.""",
     ),
     (
         "Gorman converse caution",
         r""" The converse is a local statement and should not be read as a global representation without the regularity assumptions.""",
-        r""" This equality is necessary for the displayed Gorman representation; no global converse is asserted without separate integrability and domain hypotheses.""",
+        r"""The common slope is necessary for this Gorman representation.
+ A converse requires additional domain and integrability conditions.""",
     ),
     (
         "aggregate WARP exact assumptions",
@@ -677,73 +757,43 @@ The proof first normalizes each price--total-wealth pair to unit total wealth an
 .
  If the shares change with prices or if wealth is reallocated after compensation,
  this argument no longer applies.""",
-        r"""Sufficient condition for aggregate WARP.
- Suppose wealth shares are fixed and strictly positive,
- 
-\begin_inset Formula $w_i=\alpha_iW$
+        r"""A sufficient condition for aggregate WARP.
+ For each total wealth
+\begin_inset Formula $W>0$
 \end_inset
-, where 
-\begin_inset Formula $\alpha_i>0$
+
+, allocate
+\begin_inset Formula $w_{i}=\alpha_{i}W$
 \end_inset
+
+ with fixed shares
+\begin_inset Formula $\alpha_{i}>0$
+\end_inset
+
  and 
-\begin_inset Formula $\sum_i\alpha_i=1$
+\begin_inset Formula $\sum_{i}\alpha_{i}=1$
 \end_inset
+
 .
- Suppose every individual demand is single-valued, homogeneous of degree zero, and satisfies Walras' law.
- Assume also that, for every normalized price pair 
+ Suppose each individual demand is single-valued, homogeneous of degree zero in prices and wealth, and satisfies Walras' law.
+ For each consumer
+\begin_inset Formula $i$
+\end_inset
+
+ and every pair of normalized prices
 \begin_inset Formula $q,q'\gg0$
 \end_inset
-,
-\begin_inset Formula
-\[
-(q-q')\cdot\bigl[x_i(q,\alpha_i)-x_i(q',\alpha_i)\bigr]\leq0,
-\]
-\end_inset
-with strict inequality whenever the two individual demanded bundles differ.
- Then the aggregate demand formed with these fixed shares satisfies aggregate WARP.
-\end_layout
 
-\begin_layout Proof
-Set 
-\begin_inset Formula $q=p/W$
-\end_inset
- and 
-\begin_inset Formula $X(q)=\sum_i x_i(q,\alpha_i)$
-\end_inset
-.
- Homogeneity gives 
-\begin_inset Formula $x^A(p,W)=X(q)$
-\end_inset
-, while Walras' law gives 
-\begin_inset Formula $q\cdot X(q)=1$
-\end_inset
-.
- Summing the individual inequalities yields
+, assume
 \begin_inset Formula
 \[
-(q-q')\cdot[X(q)-X(q')]\leq0,
+(q-q')\cdot\bigl[x_{i}(q,\alpha_{i})-x_{i}(q',\alpha_{i})\bigr]\leq0,
 \]
+
 \end_inset
-and the inequality is strict whenever 
-\begin_inset Formula $X(q)\neq X(q')$
-\end_inset
-.
- If 
-\begin_inset Formula $q\cdot X(q')\leq1$
-\end_inset
- and the aggregate bundles differ, then
-\begin_inset Formula
-\[
-0>(q-q')\cdot[X(q)-X(q')]
-=2-q\cdot X(q')-q'\cdot X(q),
-\]
-\end_inset
-so 
-\begin_inset Formula $q'\cdot X(q)>2-q\cdot X(q')\geq1$
-\end_inset
-.
- This is aggregate WARP on the normalized domain and hence on the original price--wealth domain.
- Fixed shares are essential: if shares change with prices or after compensation, the summation argument does not apply.""",
+
+with strict inequality whenever the two individual bundles differ.
+ Then aggregate demand under these shares satisfies WARP.""",
     ),
 ]
 

@@ -1,0 +1,44 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\definecolor{Ink}{HTML}{2A1D18}
+\definecolor{Soft}{HTML}{665249}
+\definecolor{Clay}{HTML}{9F462C}
+\begin{document}
+\begin{tikzpicture}[text=Ink,font=\normalsize,
+  coalition/.style={draw=Soft,line width=.52pt},
+  gain/.style={text=Clay},
+  balance/.style={font=\small,text=Soft}]
+  % A column is one original pair. The outline encloses just the traders.
+  \foreach \x/\r in {0/1,4.5/2,10/3}
+    \node at (\x,2.7) {$r=\r$};
+  \node at (0,1.38) {$A_1$};
+  \node at (0,0) {$B_1$};
+  \node[balance] at (0,-1.25) {\strut No strong block};
+  \begin{scope}[xshift=4.5cm]
+    \draw[coalition] (-1.42,2.03)--(-.02,2.03)--(-.02,.65)
+      --(1.42,.65)--(1.42,-.65)--(-1.42,-.65)--cycle;
+    \node at (-.77,1.38) {$A_1$};
+    \node[text=Soft] at (.77,1.38) {$A_2$};
+    \node[gain] at (-.77,0) {$B_1$};
+    \node[gain] at  (.77,0) {$B_2$};
+    \foreach \x in {-.77,.77}
+      \draw[Clay,line width=.85pt] (\x,-.26) +(-6pt,0)--+(6pt,0);
+    \node[balance] at (0,-1.25) {\strut $1A+2B$};
+  \end{scope}
+  % A2 remains outside when the new pair A3, B3 joins.
+  \begin{scope}[xshift=10cm]
+    \draw[coalition] (-2.19,2.03)--(-.79,2.03)--(-.79,.65)
+      --(.79,.65)--(.79,2.03)--(2.19,2.03)--(2.19,-.65)--(-2.19,-.65)--cycle;
+    \node at (-1.54,1.38) {$A_1$};
+    \node[text=Soft] at (0,1.38) {$A_2$};
+    \node at (1.54,1.38) {$A_3$};
+    \node[gain] at (-1.54,0) {$B_1$};
+    \node[gain] at (0,0) {$B_2$};
+    \node at (1.54,0) {$B_3$};
+    \foreach \x in {-1.54,0}
+      \draw[Clay,line width=.85pt] (\x,-.26) +(-6pt,0)--+(6pt,0);
+    \node[balance] at (0,-1.25) {\strut $2A+3B$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

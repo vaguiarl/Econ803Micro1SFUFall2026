@@ -12,7 +12,7 @@ set_option autoImplicit false
 namespace Econ803.BookNarrative
 
 inductive VerificationLevel where
-  | localLean | importedLean | theoremStar | textbookProof | citedTheorem
+  | localLean | importedLean | theoremStar | textbookProof | citedTheorem | empiricalInput | assumption
 deriving DecidableEq, Repr
 
 structure Step where
@@ -644,5 +644,91 @@ theorem modernProduction_physical_branch_closes
       (c.additionalIntegrationDynamicRestrictions → c.recoveredRemainingTechnology) := by
   have elasticity := links.flexibleElasticity scalar timing interior
   exact ⟨elasticity, links.remainingTechnology scalar timing elasticity⟩
+
+/-!
+## Ana and Luis
+
+The rows give the order of the economic arguments, including the two
+independent branches on data and forecasts. This checks their prerequisites.
+The separate Textbook.Bakery module proves the four marked calculations.
+-/
+def bakeryMap : List Step := [
+  ⟨1, "Budget, tastes and a posted price", .assumption, []⟩,
+  ⟨2, "Ana's unrestricted demand", .localLean, [1]⟩,
+  ⟨3, "The shelf constraint changes the observed purchase", .textbookProof, [1, 2]⟩,
+  ⟨4, "Compensate the old basket or the old utility", .textbookProof, [2, 3]⟩,
+  ⟨5, "Test the two receipts on unrestricted budgets", .textbookProof, [1, 3, 4]⟩,
+  ⟨6, "Commute probabilities and realized choices in the BART sample", .empiricalInput, []⟩,
+  ⟨7, "Sum probabilities to forecast total demand", .textbookProof, [6]⟩,
+  ⟨8, "Dependence matters when output precedes arrivals", .textbookProof, [7]⟩,
+  ⟨9, "Return to bread with certain sales and a quadratic cost", .assumption, []⟩,
+  ⟨10, "Luis's profit bound", .localLean, [9]⟩,
+  ⟨11, "A positive price reconciles both plans", .localLean, [2, 10]⟩,
+  ⟨12, "Ownership, profit distribution and the composite resource account", .textbookProof, [11]⟩,
+  ⟨13, "No feasible Pareto improvement in the original economy", .localLean, [2, 10, 11, 12]⟩,
+  ⟨14, "Initial redistribution changes demand and the clearing price", .textbookProof, [11, 12]⟩,
+  ⟨15, "With smoke the composite bound no longer follows", .textbookProof, [12, 13]⟩
+]
+
+theorem bakery_order :
+    idsIncrease bakeryMap = true ∧ dependenciesPrecede bakeryMap = true := by
+  decide
+
+/-! Reading order for the margin arguments. Historical illustrations
+are kept separate from the assumptions of the bread economy. The identity
+proofs live in Textbook.Margins. This graph checks prerequisites alone. -/
+def marginMap : List Step := [
+  ⟨1, "A stock and a ranking of alternative uses", .assumption, []⟩,
+  ⟨2, "Removing one interchangeable loaf displaces the last use", .textbookProof, [1]⟩,
+  ⟨3, "Positive prices, divisible goods and product utility", .assumption, []⟩,
+  ⟨4, "Exact utility change along the budget", .localLean, [3]⟩,
+  ⟨5, "Feasible directions at an interior choice and at a cap", .textbookProof, [3, 4]⟩,
+  ⟨6, "Equal inputs on plots of unequal quality and a free marginal plot", .assumption, []⟩,
+  ⟨7, "Competition for the better plot and differential rent", .textbookProof, [6]⟩,
+  ⟨8, "Quadratic cost and price taking", .assumption, []⟩,
+  ⟨9, "Exact change in profit", .localLean, [8]⟩,
+  ⟨10, "Compare the prices of a slice and a whole kilo", .textbookProof, [3, 4, 8, 9]⟩,
+  ⟨11, "Two smooth consumers with interior holdings and positive gradients", .assumption, []⟩,
+  ⟨12, "A rate between two distinct marginal valuations permits a small gain", .textbookProof, [11]⟩,
+  ⟨13, "Twelve units of the composite and a fixed amount for Luis", .assumption, []⟩,
+  ⟨14, "Resource balance and utility change when Ana covers extra cost", .localLean, [3, 8, 13]⟩,
+  ⟨15, "Third kilo at the original shortage leaves Luis whole", .localLean, [3, 8, 13, 14]⟩,
+  ⟨16, "Interior marginal equality and the separate global welfare test", .textbookProof, [3, 5, 8, 9, 13, 14]⟩
+]
+
+theorem margins_in_order :
+    idsIncrease marginMap = true ∧ dependenciesPrecede marginMap = true ∧
+    marginMap.all (fun step => step.dependencies.isEmpty ==
+      (step.verification == .assumption)) = true := by
+  decide
+
+/-! Chapter 11. The induction excludes a particular endpoint. The interval
+requires a separate argument over all coalitions. The last step invokes an
+independent result under different hypotheses. This map checks reading order.
+The mathematical proofs marked localLean are in Textbook.ReplicaCore. -/
+def replicaMap : List Step := [
+  ⟨1, "Finite exchange, feasibility and the two blocking conventions", .assumption, []⟩,
+  ⟨2, "Two endowments, divisible goods, Cobb Douglas shares and r copies", .assumption, []⟩,
+  ⟨3, "Competitive demands and the clearing price", .textbookProof, [2]⟩,
+  ⟨4, "Equal expenditure shares of one half", .assumption, []⟩,
+  ⟨5, "Competitive division survives every coalition", .textbookProof, [1, 2, 3, 4]⟩,
+  ⟨6, "Diagonal efficiency and the interval for one pair", .textbookProof, [1, 2, 4]⟩,
+  ⟨7, "Grand coalition and the two minima imply equal treatment", .textbookProof, [1, 2, 4, 6]⟩,
+  ⟨8, "The three person trade at the upper endpoint", .localLean, [1, 2, 4, 6]⟩,
+  ⟨9, "Append a pair and retain a strict gainer by induction", .localLean, [1, 2, 4, 8]⟩,
+  ⟨10, "Cauchy Schwarz and proportional shares give an exact test", .textbookProof, [1, 2, 4, 7]⟩,
+  ⟨11, "Squared gap identity and the sharp count bound", .localLean, [2, 4, 10]⟩,
+  ⟨12, "Sharp interval from every composition and its reflection", .textbookProof, [1, 2, 4, 6, 7, 10, 11]⟩,
+  ⟨13, "A new exclusion at three copies", .textbookProof, [2, 4, 10, 12]⟩,
+  ⟨14, "Every finite interval has width and the radius tends to zero", .textbookProof, [2, 4, 5, 12]⟩,
+  ⟨15, "Finite types, positive endowments, continuous strictly convex and strongly monotone preferences", .assumption, []⟩,
+  ⟨16, "General replica limit under those assumptions", .citedTheorem, [1, 15]⟩
+]
+
+theorem replica_in_order :
+    idsIncrease replicaMap = true ∧ dependenciesPrecede replicaMap = true ∧
+    replicaMap.all (fun step => step.dependencies.isEmpty ==
+      (step.verification == .assumption)) = true := by
+  decide
 
 end Econ803.BookNarrative

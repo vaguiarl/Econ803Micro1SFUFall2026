@@ -1,5 +1,6 @@
 {
   "schema_version": 1,
+  "project_scope": "Econ803 with WGARP only. For results checked in either project, see STATEMENTS.md.",
   "generated_for": "Microeconomic Theory I / ECON 803 Fall 2026",
   "lean_toolchain": "leanprover/lean4:v4.32.0-rc1",
   "wgarp_revision": "d874dab846e28928f2a75b2359a0c2a8766a7b93",
@@ -32,7 +33,7 @@
       "scope": "Every nonempty finite set has a greatest element under a complete transitive relation.",
       "weakest_assumptions": "Finite nonempty carrier subset, completeness, transitivity.",
       "module": "Econ803.Foundations.Relations",
-      "declaration": "Econ803.Foundations.finite_exists_greatest",
+      "declaration": "Econ803.Foundations.finite_exists_greatest; Econ803.Foundations.greatest_implies_maximal",
       "missing_bridge": null
     },
     {
@@ -100,11 +101,11 @@
       "rank": 1,
       "topic": "Consumer demand",
       "book_ref": "Chapter 1, utility maximization",
-      "status": "verified-imported",
-      "scope": "A demanded bundle exhausts its budget.",
-      "weakest_assumptions": "At least one good, positive prices, strict coordinatewise monotonicity, utility maximization.",
-      "module": "Econ803.Consumer.Demand",
-      "declaration": "Econ803.Consumer.demanded_bundle_exhausts_budget",
+      "status": "verified-local",
+      "scope": "Demand exhausts wealth even at a corner.",
+      "weakest_assumptions": "Local nonsatiation on the nonnegative orthant and utility maximization at a linear budget.",
+      "module": "Econ803.Consumer.Existence",
+      "declaration": "Econ803.Consumer.demanded_bundle_exhausts_budget_of_locallyNonsatiated",
       "missing_bridge": null
     },
     {
@@ -112,12 +113,24 @@
       "rank": 2,
       "topic": "Consumer demand",
       "book_ref": "Chapter 1, Berge demand theorem",
-      "status": "future-target",
-      "scope": "UMP existence, compact-valued upper-hemicontinuous demand, and continuous indirect utility.",
-      "weakest_assumptions": "Continuous utility, positive prices and wealth, Euclidean nonnegative orthant.",
-      "module": null,
-      "declaration": null,
-      "missing_bridge": "Package a compact budget correspondence and its lower-hemicontinuity proof, then apply Berge."
+      "status": "verified-local",
+      "scope": "Existence and compactness of demand, upper hemicontinuity, and continuity of indirect utility.",
+      "weakest_assumptions": "Utility continuous on the nonnegative orthant and strictly positive prices. Wealth may be zero for existence and compactness and must be positive for the continuity results.",
+      "module": "Econ803.Consumer.Existence",
+      "declaration": "Econ803.Consumer.exists_utilityDemand; Econ803.Consumer.utilityDemandSet_compact; Econ803.Consumer.utilityDemand_upperHemicontinuousAt; Econ803.Consumer.indirectUtility_eq_of_demand; Econ803.Consumer.continuousAt_indirectUtility",
+      "missing_bridge": null
+    },
+    {
+      "id": "C01-DEMAND-SHAPE",
+      "rank": 1,
+      "topic": "Consumer demand",
+      "book_ref": "Chapter 1, convexity and uniqueness",
+      "status": "verified-local",
+      "scope": "Demand is convex under quasiconcavity. Under strict quasiconcavity it contains at most one bundle and, given existence, exactly one.",
+      "weakest_assumptions": "Linear budget, nonnegative bundles, quasiconcavity or strict quasiconcavity of utility on that domain. Existence also uses continuity, positive prices, and nonnegative wealth.",
+      "module": "Econ803.Consumer.Existence",
+      "declaration": "Econ803.Consumer.inBudget_convex; Econ803.Consumer.utilityDemandSet_convex; Econ803.Consumer.utilityDemand_unique; Econ803.Consumer.existsUnique_utilityDemand",
+      "missing_bridge": null
     },
     {
       "id": "C03-CONSUMER-DUALITY",
@@ -268,12 +281,12 @@
       "rank": 1,
       "topic": "General equilibrium",
       "book_ref": "Chapter 11, first welfare theorem",
-      "status": "verified-core",
-      "scope": "A common supporting price and market clearing rule out a Pareto-improving market-clearing allocation.",
-      "weakest_assumptions": "A finite consumer type, market clearing, and weak and strict price-support inequalities. A global Nonempty consumer instance is not needed because a claimed Pareto improvement already supplies a strict improver.",
-      "module": "Econ803.Equilibrium.Welfare",
-      "declaration": "Econ803.Equilibrium.priceSupport_rulesOut_paretoImprovement",
-      "missing_bridge": "Derive the price-support inequalities from utility maximization, budget exhaustion, transitivity, and local nonsatiation in the manuscript's exact model."
+      "status": "verified-local",
+      "scope": "Individual optimization implies the weak and strict expenditure bounds. In exchange and in production economies with transfers or private ownership, no feasible Pareto improvement exists.",
+      "weakest_assumptions": "Finite agents, utility representation, local nonsatiation, consumer optimization, profit maximization, aggregate budget balance and feasibility. Nonnegative prices support free disposal. No existence claim.",
+      "module": "Econ803.Equilibrium.FromChoice",
+      "declaration": "Econ803.Equilibrium.weakImprovement_costs_at_least_wealth; Econ803.Equilibrium.MaximizesOnBudget.exhausts; Econ803.Equilibrium.utilityDemand_exhausts_of_locallyNonsatiated; Econ803.Equilibrium.priceSupport_of_choice; Econ803.Equilibrium.exchange_firstWelfareTheorem; Econ803.Equilibrium.firstWelfareTheorem; Econ803.Equilibrium.ownershipWealth_sum; Econ803.Equilibrium.privateOwnership_firstWelfareTheorem",
+      "missing_bridge": null
     },
     {
       "id": "C10-SECOND-WELFARE",
@@ -340,12 +353,12 @@
       "rank": 1,
       "topic": "General equilibrium",
       "book_ref": "Chapter 11, Walrasian allocations in the core",
-      "status": "verified-core",
-      "scope": "Under the strong-blocking convention, no finite coalition can exactly redistribute its own aggregate endowment so that every member weakly improves and at least one strictly improves at a common weak/strict supporting price.",
-      "weakest_assumptions": "Finite consumers, individual equilibrium-budget equalities, common weak and strict price-support inequalities, exact coalition resource equality, weak improvement of every coalition member, and one strict-improvement witness.",
-      "module": "Econ803.Equilibrium.Welfare",
-      "declaration": "Econ803.Equilibrium.priceSupport_rulesOut_strongCoalitionBlock",
-      "missing_bridge": "Derive the common weak/strict price-support inequalities from Walrasian optimization and local nonsatiation; the finite coalition summation argument and the book's strong-blocking quantifiers are verified here."
+      "status": "verified-local",
+      "scope": "An equilibrium allocation belongs to the strong core and the core, with price support derived from household choice.",
+      "weakest_assumptions": "Finite exchange, represented locally nonsatiated preferences, household optimization, market clearing, and exact redistribution of coalition endowments.",
+      "module": "Econ803.Equilibrium.FromChoice",
+      "declaration": "Econ803.Equilibrium.strongCore_subset_core; Econ803.Equilibrium.walrasian_mem_strongCore; Econ803.Equilibrium.walrasian_mem_core",
+      "missing_bridge": null
     },
     {
       "id": "C12-BROWN-MATZKIN",
@@ -369,7 +382,7 @@
       "weakest_assumptions": "Finite states/goods/assets, full row rank payoff matrix, no portfolio constraints, no arbitrage, positive numeraires.",
       "module": null,
       "declaration": null,
-      "missing_bridge": "Finite-dimensional spanning lemma and the two budget-set maps."
+      "missing_bridge": "Checked separately in mel/Textbook/Sequential.lean. No port to this toolchain is required."
     },
     {
       "id": "C14-GALE-SHAPLEY",
@@ -381,7 +394,7 @@
       "weakest_assumptions": "Finite two-sided market, strict preferences, one frozen acceptability/unmatched convention.",
       "module": null,
       "declaration": null,
-      "missing_bridge": "Executable DA state machine, invariant, termination measure, and rejection lemma."
+      "missing_bridge": "Checked separately in mel/Textbook/Matching.lean via MathEconLib. No port to this toolchain is required."
     },
     {
       "id": "C14-TTC",

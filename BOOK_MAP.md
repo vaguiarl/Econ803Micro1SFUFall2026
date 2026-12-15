@@ -4,9 +4,9 @@ Generated from the LyX source by `scripts/book_map.pl`. Generated problems are c
 
 | Part | Chapter | Definitions | Results | Proofs | Exercises/examples |
 |---|---|---:|---:|---:|---:|
-| The Classical Rational Consumer | Utility Maximization and Consumer Demand | 5 | 4 | 1 | 15 |
-| The Classical Rational Consumer | Duality, Comparative Statics, and Welfare | 1 | 22 | 1 | 14 |
-| The Classical Rational Consumer | Revealed Preference and Recoverability | 10 | 14 | 2 | 8 |
+| The Classical Rational Consumer | Utility Maximization and Consumer Demand | 5 | 4 | 2 | 15 |
+| The Classical Rational Consumer | Duality, Comparative Statics, and Welfare | 1 | 22 | 3 | 14 |
+| The Classical Rational Consumer | Revealed Preference and Recoverability | 10 | 14 | 2 | 9 |
 | The Classical Rational Consumer | Choice Without Budget Geometry | 7 | 4 | 2 | 4 |
 | Risk, Stochastic Choice, and Attention | Expected Utility and Risk | 8 | 10 | 0 | 5 |
 | Risk, Stochastic Choice, and Attention | Stochastic Choice and Random Utility | 3 | 4 | 2 | 5 |
@@ -14,10 +14,10 @@ Generated from the LyX source by `scripts/book_map.pl`. Generated problems are c
 | Aggregation and Markets | Aggregate Demand and Representative Consumers | 4 | 2 | 1 | 3 |
 | Production and Equilibrium | Theory of the Firm | 4 | 6 | 2 | 13 |
 | Production and Equilibrium | Competitive Markets and Partial Equilibrium | 4 | 4 | 0 | 13 |
-| Production and Equilibrium | General Equilibrium | 16 | 13 | 2 | 29 |
+| Production and Equilibrium | General Equilibrium | 16 | 12 | 7 | 29 |
 | Advanced Equilibrium Applications | Niche Consumption and Product Space | 1 | 2 | 2 | 0 |
-| Advanced Equilibrium Applications | Sequential Trade | 3 | 1 | 0 | 4 |
-| Advanced Equilibrium Applications | Matching | 1 | 2 | 0 | 3 |
+| Advanced Equilibrium Applications | Sequential Trade | 3 | 1 | 1 | 4 |
+| Advanced Equilibrium Applications | Matching | 1 | 2 | 2 | 3 |
 | Advanced Equilibrium Applications | Computable General Equilibrium | 1 | 0 | 0 | 6 |
 | Supplemental material | Additional Practice Reserve | 0 | 0 | 0 | 10 |
 | Mathematical appendices | Order Theory | 7 | 6 | 6 | 9 |
@@ -29,7 +29,7 @@ Generated from the LyX source by `scripts/book_map.pl`. Generated problems are c
 
 ### Utility Maximization and Consumer Demand
 
-- The Benchmark Model
+- The classical rational consumer
 - Commodity Space and Budget Sets
 - Utility Maximization
 - Demand Correspondences
@@ -200,10 +200,15 @@ Generated from the LyX source by `scripts/book_map.pl`. Generated problems are c
 - Gross substitutes: an extra restriction that restores uniqueness
   - A production qualification
 - Coalitions, the core and the discipline of replication
-  - What resources does a blocking coalition own?
-  - A concrete noncompetitive allocation and its challengers
-  - The shrinking intervals can be computed, not just sketched
-  - The general core convergence statement
+  - Endowments and blocking
+  - LatexCommand label name "sec:replica-exchange" The replica economy
+  - LatexCommand label name "sec:replica-one" The core with one pair
+  - LatexCommand label name "sec:replica-equal" Equal treatment
+  - LatexCommand label name "sec:replica-block" A coalition of three
+  - LatexCommand label name "sec:replica-induction" The induction step
+  - LatexCommand label name "sec:replica-interval" The core in a finite market
+  - LatexCommand label name "sec:replica-three" The third pair
+  - LatexCommand label name "sec:replica-limit" Convergence
 - General equilibrium with inattention
 - What equilibrium observations can reveal
 - Afriat inequalities and elimination of unobservables

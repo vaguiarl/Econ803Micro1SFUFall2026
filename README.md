@@ -1,6 +1,14 @@
 # Microeconomic Theory I — Fall 2026
 
-This repository contains the public, student-facing first edition of Victor Aguiar's graduate microeconomic theory text for Simon Fraser University. The book is designed for the role that *Microeconomic Theory* by Mas-Colell, Whinston, and Green has traditionally played: a rigorous common language for graduate theory, complemented by modern revealed-preference, behavioral, random-choice, and computational material.
+[Read the book (PDF)](notes/Microeconomics_1_notes_by_Victor_Aguiar.pdf) · [Contents (PDF)](notes/reading/ECON803_Chapter_Guide.pdf) · [Practice book (PDF)](problemsets/practice_book/ECON803_Practice_Book_Fall2026.pdf) · [Check a proof in Lean](formal/STATEMENTS.md)
+
+These are my graduate microeconomics notes, developed over years of teaching at Western University and Simon Fraser University. Each time you read a theorem, try removing an assumption. Can you find a counterexample? Where did the proof use that assumption?
+
+For a first example, read [The core and replication](notes/reading/ECON803_Core_and_Replication.pdf). Two growers agree on a division of their harvests. A second pair arrives. Can three of the four growers make a better deal? Follow the [proof in Lean](formal/mel/Textbook/ReplicaCore.lean) from the first coalition to the induction step.
+
+The [Lean project](formal/README.md) builds on MathEconLib. The [proof index](formal/STATEMENTS.md) distinguishes results with matching proofs, partial results and statements still awaiting formalization.
+
+## ECON 803 at Simon Fraser University
 
 The Fall 2026 course runs from September 9 through December 7. Class meets Fridays from 9:30 a.m. to 12:20 p.m. in WMC 4602.
 
@@ -39,7 +47,9 @@ The Fall 2026 baseline has four commitments:
 - Chapter and duplication map: [`BOOK_MAP.md`](BOOK_MAP.md)
 - House notation: [`NOTATION.md`](NOTATION.md)
 - Notation link-validation ledger: [`editorial/notation/glossary.tsv`](editorial/notation/glossary.tsv)
-- Mathematical verification ledger: [`formal/COVERAGE.md`](formal/COVERAGE.md)
+- [Check a result against its Lean proof](formal/STATEMENTS.md)
+- [Mathematical writing and self study](editorial/MATHEMATICAL_WRITING.md)
+- [Scope of the two Lean libraries](formal/COVERAGE.md)
 - Lean proof architecture: [`formal/ARCHITECTURE.md`](formal/ARCHITECTURE.md)
 - Reader/full theorem architecture and migration record: [`THEOREM_STAR_PLAN.md`](THEOREM_STAR_PLAN.md)
 - Figure, provenance, and rights audit: [`FIGURE_AUDIT.md`](FIGURE_AUDIT.md)
@@ -62,7 +72,7 @@ With LyX, LaTeX (including TikZ/PGFPlots), Poppler, Python 3 with `pypdf`, Perl,
 bash scripts/check_book.sh
 ```
 
-The command rebuilds and preflights all vector figures before exporting LyX, verifies the notation ledger against the canonical LyX source, compiles the PDF, checks every bidirectional first-use/glossary destination and link in that PDF, rejects raster images and unsafe fonts, builds the pinned Lean project together with the exact WGARP dependency, audits kernel assumptions and proof placeholders, validates the theorem-pair ledger, rejects restricted assessment files, and regenerates the chapter, duplication, and theorem indexes.
+The command rebuilds and preflights all vector figures before exporting LyX, verifies the notation ledger against the canonical LyX source, compiles the PDF, checks every bidirectional first-use/glossary destination and link in that PDF, rejects raster images and unsafe fonts, builds the pinned MathEconLib and WGARP projects, audits kernel assumptions and proof placeholders, validates the theorem-pair ledger, rejects restricted assessment files, and regenerates the chapter, duplication, and theorem indexes.
 
 ## Assessment policy
 

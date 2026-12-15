@@ -1,0 +1,42 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{../figure_style.tex}
+\begin{document}
+\begin{tikzpicture}[x=8.8cm,y=2.12cm,font=\small,
+  axis/.style={black!75,line width=.55pt,-{Stealth[length=4pt]}},
+  guide/.style={BookGray,line width=.5pt,densely dashed},
+  tick/.style={black!75,line width=.45pt}]
+  \pgfmathsetmacro{\limit}{sqrt(17)-3}
+  \pgfmathsetmacro{\cutoff}{2/3}
+  \def\base{1.72}
+
+  % Each vertical slice gives the rates that benefit both traders.
+  \fill[BookGreen!15] plot[domain=0:\limit,samples=100] (\x,{8/(2+\x)})
+    -- (0,2) -- cycle;
+  \draw[axis] (0,\base)--(1.5,\base);
+  \draw[axis] (0,\base)--(0,4.18);
+  \node[rotate=90] at (-.095,2.95) {Payment rate $t/h$ (\$/kg)};
+  \node at (.75,1.32) {Extra bread $h$ (kg)};
+  \foreach \rate in {2,3,4}
+    \draw[tick] (0,\rate)--++(-.013,0) node[left,text=black] {$\rate$};
+  \foreach \qty/\lab in {0/0,\cutoff/{2/3},1/1}
+    \draw[tick] (\qty,\base)--++(0,-.04) node[below,text=black] {$\lab$};
+
+  \draw[black!70,line width=.65pt,dashed] (0,3)--(\cutoff,3);
+  \draw[guide] (\cutoff,3)--(\cutoff,\base);
+  \draw[guide] (1,\base)--(1,2.6);
+  \draw[BookBlue,very thick,domain=0:1.46,samples=140] plot (\x,{8/(2+\x)});
+  \draw[BookOrange,very thick] (0,2)--(1.46,2.73);
+  \draw[BookBlue,thick,fill=white] (0,4) circle(2.1pt);
+  \draw[BookOrange,thick,fill=white] (0,2) circle(2.1pt);
+  \draw[BookGray,line width=.45pt] (\cutoff,3)--(.835,3.285)--(.89,3.285);
+  \node[anchor=west] at (.89,3.285) {Ana breaks even at \$3/kg};
+  \fill[BookBlue] (\cutoff,3) circle(2.1pt);
+
+  \node[BookBlue] at (.58,3.57) {Ana's maximum, $8/(2+h)$};
+  \node[BookOrange!86!black] at (.365,1.91) {Luis's minimum, $2+h/2$};
+  \node[BookGreen!55!black,font=\normalsize] at (.27,2.60) {Both gain};
+  \draw[black!65,line width=.5pt] (.932,2.60)--(1,2.60);
+  \node[anchor=east] at (.932,2.6) {1 kg for \$2.60};
+  \fill[black!85] (1,2.6) circle(1.95pt);
+\end{tikzpicture}
+\end{document}

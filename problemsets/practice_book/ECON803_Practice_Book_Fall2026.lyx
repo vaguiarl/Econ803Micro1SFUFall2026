@@ -5328,7 +5328,7 @@ A coalition challenges a competitive allocation
 \begin_layout Standard
 \series bold
 Chapter use case.\series default
- Seed: Problem 12.4. Fixed: all unlisted primitives and assumptions. Scaled: the blocking predicate from all-strict improvement to weak improvement for all members and strict improvement for one witness. Tool: Codex + Lean. Verification: Compile the Lean strong-coalition price-support declaration and match each hypothesis to the economic proof. Lean verifies the finite price-summing contradiction, not the derivation of price support from Walrasian optimization or the replica-economy convergence claim. This case closes the price-support and core thread; Problems 12.2 and 12.3 are separate regularity and uniqueness extensions.
+ Seed: Problem 12.4. Fixed: all unlisted primitives and assumptions. Scaled: the blocking predicate from all-strict improvement to weak improvement for all members and strict improvement for one witness. Tool: Codex + Lean. Verification: Read the Lean proof of strong core membership. Identify where local nonsatiation enters the weak expenditure comparison and where optimality gives strict inequality. The finite coalition argument establishes core membership at equilibrium. Convergence under replication requires a separate proof.
 \end_layout
 
 \begin_layout Exercise*
@@ -5683,7 +5683,7 @@ Complete versus incomplete sequential markets
 Chapter use case.\series default
  Seed: Problems 14.1, 14.2. Fixed: all unlisted primitives and assumptions. Scaled: the asset span from rank \begin_inset Formula $S-1$\end_inset
  to rank \begin_inset Formula $S$\end_inset
- at a fixed number of states. Tool: Codex + Python; Lean target. Verification: Check portfolio replication, the state-price units map, and present-value budgets; include a rank-deficient claim that cannot be implemented. Arrow-Radner equivalence remains a future Lean target.
+ at a fixed number of states. Tool: Codex + Python + Lean. Verification: Check portfolio replication, state price units and present value budgets. Find a claim that cannot be implemented with incomplete markets. In the Lean equivalence proof, locate the full rank hypothesis and explain why a common replication rule clears asset markets.
 \end_layout
 
 \begin_layout Exercise*

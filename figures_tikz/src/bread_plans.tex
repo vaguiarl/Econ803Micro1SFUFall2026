@@ -1,0 +1,47 @@
+\documentclass[tikz,border=5pt]{standalone}
+\input{../figure_style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.42cm,y=1.06cm,font=\small,
+  axis/.style={black!75,line width=.55pt,-{Stealth[length=4pt]}},
+  guide/.style={BookGray,densely dashed,line width=.5pt},
+  tick/.style={black!75,line width=.45pt},
+  curve label/.style={align=center,inner sep=0pt}]
+  \pgfmathsetmacro{\clearing}{sqrt(6)}
+  % Both panels use the same scales and the same schedules.
+  \newcommand{\market}[1]{%
+    \node at (2.3,4.96) {\normalsize\strut #1};
+    \draw[axis] (0,0)--(4.6,0);
+    \draw[axis] (0,0)--(0,4.6);
+    \node[rotate=90] at (-.61,2.3) {Relative price $r$};
+    \node at (2.3,-.78) {Bread $Q$ (kg per week)};
+    \node[below left] at (0,0) {$0$};
+    \foreach \v in {1,4} {
+      \draw[tick] (\v,0)--++(0,-.06) node[below,text=black] {$\v$};
+      \draw[tick] (0,\v)--++(-.045,0) node[left,text=black] {$\v$};
+    }
+    \draw[BookOrange,very thick] (0,0)--(4.35,4.35);
+    \draw[BookBlue,very thick,domain=1.38:4.45,samples=120] plot (\x,{6/\x});
+    \node[curve label,BookBlue] at (.77,3.58) {Ana's\\demand};
+    \node[curve label,BookOrange!88!black] at (4.03,2.92) {Luis's\\supply};
+  }
+  \market{(a) Shortage at $r=2$}
+  \foreach \v in {2,3} {
+    \draw[tick] (\v,0)--++(0,-.06) node[below,text=black] {$\v$};
+    \draw[tick] (0,\v)--++(-.045,0) node[left,text=black] {$\v$};
+    \draw[guide] (\v,0)--(\v,2);
+  }
+  \draw[guide] (0,2)--(2,2);
+  \draw[black!80,line width=1.2pt] (2,2)--(3,2);
+  \fill[BookOrange] (2,2) circle(2.4pt);
+  \fill[BookBlue] (3,2) circle(2.4pt);
+  \node at (2.5,1.68) {$1$ kg};
+
+  \begin{scope}[xshift=7.97cm]
+    \market{(b) Market clearing at $r=\sqrt{6}$}
+    \draw[tick] (\clearing,0)--++(0,-.06) node[below,text=black] {$\sqrt{6}$};
+    \draw[tick] (0,\clearing)--++(-.045,0) node[left,text=black] {$\sqrt{6}$};
+    \draw[guide] (0,\clearing)--(\clearing,\clearing)--(\clearing,0);
+    \fill[BookGreen!80!black] (\clearing,\clearing) circle(2.5pt);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -47,12 +47,13 @@ diagrams for the exchange example in Chapter 11. All curves, the trade lens,
 the strong core segment and the two budget lines come from the explicit
 utilities and endowments in the text. They are not tracings of another source.
 
-The equilibrium expansion adds ten original model based diagrams. The six
+The equilibrium expansion adds eleven diagrams. The seven
 positive equilibrium sources, now in the unified Chapter 11, are `ge_excess_demand.tex`, `ge_fixed_point.tex`,
 `ge_regular_roots.tex`, `ge_multiple_equilibria.tex`,
-`ge_price_adjustment.tex` and `ge_replica_core.tex`. They distinguish
-existence, regularity, uniqueness, adjustment and coalition blocking rather
-than treating them as the same claim. The remaining four are
+`ge_price_adjustment.tex`, `ge_replica_coalitions.tex` and `ge_replica_core.tex`.
+The first replica figure tracks the people who trade in Question 1 of the
+Fall 2026 final. The second tests a fixed division against the exact core
+intervals as the number of pairs grows. The remaining four are
 `pe_continuum_aggregation.tex`, `ge_production_support.tex`,
 `ge_asset_span.tex` and `ge_circular_flow.tex`. Their curves and accounting
 arrows follow the explicit examples in the partial equilibrium, general equilibrium,
