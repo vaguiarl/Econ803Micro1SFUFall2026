@@ -438,15 +438,19 @@ In my first microeconomics course as an undergraduate in Ecuador, we used
 \emph on
 Microeconomic Theory
 \emph default
- by Mas-Colell, Whinston and Green. It felt foreign to me. I promised myself that one day I would understand it. At Brown, Roberto Serrano helped me keep that promise.
+ by Mas-Colell, Whinston and Green (MWG). It felt foreign to me. I promised myself that one day I would understand it.
 \end_layout
 
 \begin_layout Standard
-To Wilson Pérez and Roberto Serrano, thank you. I hope these pages pass on to my students some of what I learned from you.
+I thank Carlos de la Torre for introducing me to MWG and Wilson Pérez and Roberto Serrano for helping me keep that promise.
 \end_layout
 
 \begin_layout Standard
-I still ask my students to sit down with a pencil and a blank sheet of paper. Think of going to the gym. If I lift the weights for you, which of us gets stronger?
+I owe Roberto a special debt. My teacher at Brown became my coauthor. On several projects we have worked side by side to extend the theory I first learned from MWG. Chapter 3 draws on our work with Per Hjertstrand and Özgür Evren. Can a consumer still be optimizing when no single utility function explains all her choices?
+\end_layout
+
+\begin_layout Standard
+I ask my students to start with pencil and paper. Think of the gym. If I lift the weights for you, which of us gets stronger?
 \end_layout
 
 \begin_layout Standard
@@ -454,7 +458,7 @@ Before you differentiate anything, tell me what Ana can choose, what she takes a
 \end_layout
 
 \begin_layout Standard
-Give your argument to an AI assistant. Ask it to find a case you missed, replace numbers with parameters and help write a proof in Lean. Lean is a proof assistant. It checks each step against the stated assumptions and the results you invoke.
+Ask AI to find a case you missed and help write the proof in Lean, a proof assistant that checks each step against the assumptions and results you invoke.
 \end_layout
 
 \begin_layout Standard
@@ -487,7 +491,7 @@ target "https://github.com/matheconlib/matheconlib"
 literal "false"
 
 \end_inset
-, a library of economics in Lean. We use its proof of the finite Afriat test both for a finite list of goods and for a continuum. You can follow all 83 numbered results from the book to their Lean proofs in the
+, a library of economics in Lean. We reuse its Afriat test even with a continuum of goods. Find the Lean proofs of all 83 numbered results in the
 \begin_inset space ~
 \end_inset
 
@@ -502,7 +506,7 @@ literal "false"
 \end_layout
 
 \begin_layout Standard
-AI and Lean together let us work on a larger scale. AI can find a useful lemma or suggest a missing assumption. Lean checks the revised proof. You need to know enough economics to notice when a revision has quietly changed the question.
+AI and Lean together let us work on a larger scale. AI can suggest an assumption. Lean checks the new proof. You must decide whether you are still answering the same question.
 \end_layout
 
 \begin_layout Standard
@@ -517,7 +521,7 @@ target "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b09
 literal "false"
 
 \end_inset
-, Lean’s mathematical library. You will find a proof that the Riemann zeta function vanishes at every negative even integer. A few lines below, you will find a
+, Lean’s mathematical library. It proves that the Riemann zeta function vanishes at every negative even integer. A few lines below is the
 \begin_inset space ~
 \end_inset
 
@@ -539,7 +543,7 @@ literal "false"
 \end_layout
 
 \begin_layout Standard
-My test of understanding is simple. Close the laptop. Can you explain the result to a classmate, say when it fails and give an example of why anyone should care?
+Close the laptop. Can you explain the result to a classmate, say when it fails and give an example of why anyone should care?
 \end_layout
 
 \begin_layout Chapter*
