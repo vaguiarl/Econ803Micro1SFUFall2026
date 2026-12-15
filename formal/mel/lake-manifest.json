@@ -3,6 +3,18 @@
   "packagesDir": ".lake/packages",
   "packages": [
     {
+      "url": "https://github.com/harfe/fixed-point-theorems-lean4.git",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "93a3eed3364281a9dbf9652bb52356a8db65057c",
+      "name": "\u00abfixed-point-theorems\u00bb",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "93a3eed3364281a9dbf9652bb52356a8db65057c",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
       "url": "https://github.com/matheconlib/matheconlib.git",
       "type": "git",
       "subDir": null,

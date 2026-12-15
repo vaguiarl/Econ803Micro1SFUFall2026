@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make the one page index and the replication reading from the compiled LyX book.
+"""Make the one page index, study guide and replication reading from the compiled LyX book.
 
 Run with an output directory, e.g. python3 scripts/build_reading_guide.py ~/Downloads.
 Requires PyMuPDF and pdfLaTeX. All page numbers come from the book itself.
@@ -122,11 +122,28 @@ def make_reading(book, outline, first, last, target):
         headings = [[1, 'The core and replication', 1]]
         headings += [[2, title, n - first] for level, title, n in outline
                      if level == 4 and first < n <= last + 1]
-        headings.append([2, 'The replica theorem and exercises', len(doc)])
+        headings.append([2, 'The replica theorem', len(doc)])
         doc.set_toc(headings, collapse=0)
         doc.set_metadata(dict(title='The core and replication', author=book.metadata['author'],
                               subject=book.metadata['title']))
         doc.save(target / 'ECON803_Core_and_Replication.pdf', garbage=4, deflate=True)
+
+
+def make_study(book, outline, target):
+    title = 'How to study microeconomics in the age of AI'
+    lab = 'What did we prove about Ana?'
+    pages = {name: n - 1 for level, name, n in outline if level == 1}
+    first, last = pages[title], pages[lab]
+    if last != first + 1 or 'Close the laptop' not in book[last].get_text():
+        raise ValueError('Check the page breaks of the study exercise.')
+    with pdf.open() as doc:
+        doc.insert_pdf(book, from_page=first, to_page=last)
+        doc.set_toc([[1, title, 1], [1, lab, 2]])
+        doc.set_metadata(dict(title=title, author=book.metadata['author'],
+                              subject=book.metadata['title']))
+        doc.set_page_labels([dict(startpage=i, prefix=book[n].get_label(), style='')
+                             for i, n in enumerate((first, last))])
+        doc.save(target / 'ECON803_Studying_Microeconomics.pdf', garbage=4, deflate=True)
 
 
 def main():
@@ -137,6 +154,7 @@ def main():
     with pdf.open(BOOK) as book:
         outline = book.get_toc()
         first, last = reading_bounds(outline)
+        make_study(book, outline, target)
         make_guide(book, outline, first, last, target)
         make_reading(book, outline, first, last, target)
         print(f'Chapter guide and reading, pp. {book[first].get_label()} to {book[last].get_label()}')

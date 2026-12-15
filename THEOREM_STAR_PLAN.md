@@ -7,9 +7,18 @@
 **Inventory audited:** `formal/theorem_inventory.tsv`
 **Purpose:** give the main text short, memorable theorem statements while preserving exact assumptions, complete arguments, citations, and formal-verification boundaries in a technical appendix.
 
-**Current architecture, October 22, 2026:** The former General Equilibrium, Positive Theory and Equilibrium Manifold chapters are one printed Chapter 11. Sequential Trade and Matching are now Chapters 12 and 13. Appendix B develops fixed points and equilibrium existence; the consumer technical records are now Appendix C. The historical chapter and appendix numbers in the planning sections below describe the earlier architecture. Stable theorem and problem IDs are preserved; `formal/theorem_pairs.tsv` controls current placement and proof status.
+**December 2026.** General equilibrium is Chapter 11. Product space,
+sequential trade and matching are Chapters 12, 13 and 14. Appendix B
+develops fixed points and existence. Appendix C gives the full consumer
+theorems. References to the earlier numbering below belong to the original
+migration plan.
 
-**Implementation status (19 September 2026):** The consumer technical appendix and paired reader statements are implemented for `TS-C03-WGARP-CMU` and `TS-C03-WARP-CMU`. The ledger contains 24 pairs: 2 migrated, 19 planned, and 3 source-gated. The WGARP pair is delegated to a checked wrapper around the pinned external theorem; the WARP strict-CMU pair is cited only and has no Lean certificate.
+The [theorem ledger](formal/theorem_pairs.tsv) tracks 24 proposed editorial
+pairs. Two have both versions in print, 19 are planned and three await
+source review. Both printed pairs have [complete Lean proofs](formal/Econ803/Consumer/CompactCMUCharacterizations.lean).
+The [statement index](formal/STATEMENTS.md) links the 83 numbered result
+blocks actually in the current book to their proofs. This count includes
+the two short statements and their two full counterparts.
 
 ## Editorial decision
 
@@ -49,9 +58,9 @@ Our system is deliberately stronger:
 - a deep theorem with only a citation is identified as such and is not described as having a complete proof in this book;
 - no proof is copied from a copyrighted source. Standard arguments are either written independently, built from Mathlib or another licensed formal library, or delegated by precise citation.
 
-## Audit of the current theorem surface
+## Historical inventory before the December revision
 
-The prior inventory contained 245 rows, including 85 purported result rows: 67 `Proposition`, 11 `Theorem`, 3 `Lemma`, 2 `Corollary`, 1 `Fact`, and 1 `Claim`. Those were paragraph counts, not environment counts. After the grouping repair and the consumer restructure, the current inventory contains 230 records and 71 theorem-like environments:
+The prior inventory contained 245 rows, including 85 purported result rows: 67 `Proposition`, 11 `Theorem`, 3 `Lemma`, 2 `Corollary`, 1 `Fact`, and 1 `Claim`. Those were paragraph counts, not environment counts. After the grouping repair and the consumer restructure, the September inventory contained 230 records and 71 theorem-like environments:
 
 | Environment | Current count |
 |---|---:|
@@ -71,7 +80,7 @@ The discrepancy has two causes:
 
 Before theorem migration, `formal_inventory.pl` needed to group a complete LyX theorem inset/environment as one record. That repair is now implemented: consecutive subparagraph layouts are grouped, raw-ERT proof blocks are recognized, and citations and subparts stay inside one record. Labels are deliberately left to the separate pairing ledger, where they can be checked as semantic identifiers rather than inferred from prose.
 
-Important results currently invisible as theorem records include Roy's identity, the Slutsky equation, the Tarski--Seidenberg elimination principle, and the Brown--Matzkin result. The integrability section correctly refuses to state a global theorem without choosing a precise version; that restraint should be preserved.
+Results outside the September inventory included Roy's identity, the Slutsky equation, the Tarski--Seidenberg elimination principle, and the Brown--Matzkin result. The integrability section correctly refuses to state a global theorem without choosing a precise version; that restraint should be preserved.
 
 ## The three-layer contract
 

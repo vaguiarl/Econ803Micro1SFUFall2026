@@ -2,8 +2,8 @@
 """Inject the dated, question-only weekly plan into the LyX book.
 
 The actual question text remains in the generated end-of-chapter problem
-blocks. This index appears at the end of the main text and points to stable
-problem identifiers without duplicating questions or case studies.
+blocks and the reserve. This index translates the released bank identifiers
+to their numbers in the book.
 """
 
 from __future__ import annotations
@@ -166,18 +166,23 @@ def read_plan() -> tuple[list[dict[str, str]], dict[str, tuple[str, str]]]:
 
 
 def render(
-    rows: list[dict[str, str]], reserve: dict[str, tuple[str, str]]
+    rows: list[dict[str, str]], reserve: dict[str, tuple[str, str]], *, edition=None
 ) -> str:
     advanced_plan = parse_advanced_plan(
         ROOT / "problems" / "ADVANCED_PRACTICE_PLAN.tsv", parse_problem_bank(BANK)
     )
+    if edition is not None:
+        rows = [dict(row, required_ids=edition.ids(row["required_ids"]),
+                     extension_ids=edition.ids(row["extension_ids"])) for row in rows]
+        advanced_plan = {key: (edition.ids(first), edition.ids(rest))
+                         for key, (first, rest) in advanced_plan.items()}
     parts = [
         layout("Chapter*", "Weekly Problem Sets: Fall 2026"),
         marker(START),
         schedule_pdf_metadata(),
         layout(
             "Standard",
-            "The end-of-chapter questions are the source of record. The weekly sets below are question-only release views for ECON 803; chapter case studies are assigned separately. Required problems are the board-scale core, while extensions supply a proof or formal/computational bridge. Solutions are not included in the public book.",
+            "Numbers in this schedule refer to the problems in this edition. Look for numbers beginning with R in the Additional Practice Reserve. Start with the required problems by hand. The extensions ask for a proof or a computation. Chapter case studies are assigned separately.",
         ),
     ]
     for row in rows:
@@ -264,7 +269,8 @@ def main() -> None:
     args = parser.parse_args()
     rows, reserve = read_plan()
     source = BOOK.read_text(encoding="utf-8")
-    revised = replace_or_insert(source, render(rows, reserve))
+    from book_edition import load
+    revised = replace_or_insert(source, render(rows, reserve, edition=load(source)))
     if args.check:
         if source != revised:
             raise SystemExit("weekly problem-set plan is not synchronized")

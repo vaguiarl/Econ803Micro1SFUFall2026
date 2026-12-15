@@ -40,6 +40,7 @@ printf '1/10 Building and validating vector figures...\n'
 bash "$repo_dir/figures_tikz/build_and_check.sh"
 
 printf '2/10 Checking that generated problem sets and reserve match the public banks...\n'
+python3 "$repo_dir/scripts/test_book_edition.py"
 python3 "$repo_dir/scripts/test_advanced_problem_program.py"
 python3 "$repo_dir/scripts/test_advanced_case_packets.py"
 python3 "$repo_dir/scripts/test_ge_chapter_grouping.py"

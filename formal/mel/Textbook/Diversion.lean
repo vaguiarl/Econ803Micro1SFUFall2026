@@ -125,8 +125,8 @@ theorem local_diversion
     (hl : sL =ᶠ[𝓝 p] fun t => F (boundary κ B C q r) - F (boundary κ A B t q))
     (ho : own =ᶠ[𝓝 q] fun t => F (boundary κ B C t r) - F (boundary κ A B p t))
     (hr : sR =ᶠ[𝓝 r] fun t => F (boundary κ B C q t) - F (boundary κ A B p q))
-    (hgl : gainL =ᶠ[𝓝 q] fun t => F (boundary κ A B p t) - F a)
-    (hgr : gainR =ᶠ[𝓝 q] fun t => F c - F (boundary κ B C t r)) :
+    (hgl : gainL =ᶠ[𝓝 q] fun t => F (boundary κ A B p t) - a)
+    (hgr : gainR =ᶠ[𝓝 q] fun t => c - F (boundary κ B C t r)) :
     HasDerivAt sL (flow κ f A B p q) p ∧
     HasDerivAt own (-flow κ f B C q r - flow κ f A B p q) q ∧
     HasDerivAt sR (flow κ f B C q r) r ∧
@@ -139,8 +139,8 @@ theorem local_diversion
   have dl := (hll.const_sub (F (boundary κ B C q r))).congr_of_eventuallyEq hl
   have dc := (hrl.sub hlr).congr_of_eventuallyEq ho
   have dr := (hrr.sub_const (F (boundary κ A B p q))).congr_of_eventuallyEq hr
-  have dgl := (hlr.sub_const (F a)).congr_of_eventuallyEq hgl
-  have dgr := (hrl.const_sub (F c)).congr_of_eventuallyEq hgr
+  have dgl := (hlr.sub_const a).congr_of_eventuallyEq hgl
+  have dgr := (hrl.const_sub c).congr_of_eventuallyEq hgr
   rw [neg_neg] at dl dgr
   have posL : 0 < flow κ f A B p q := div_pos hfL (gap_pos hκ hAB)
   have posR : 0 < flow κ f B C q r := div_pos hfR (gap_pos hκ hBC)

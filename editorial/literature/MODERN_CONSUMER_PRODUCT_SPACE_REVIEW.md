@@ -122,9 +122,13 @@ is a concave rationalization. On compact \(\mathcal G\), continuous strictly pos
 - the envelope is strictly increasing in the measure order;
 - every future strictly positive continuous-price budget is weak-star compact, so demand is attained.
 
-This is a direct corollary of the finite Afriat certificate plus Riesz duality and Banach–Alaoglu. It should be presented as a derived textbook proposition, not attributed as a verbatim theorem to an existing paper. It is also an excellent future Lean target: the algebraic envelope can first be generalized from coordinate vectors to an ordered vector space paired with positive linear functionals; weak-star compactness can remain a separate analytic theorem.
-
-The local repository audit found finite-dimensional Afriat and WGARP formalizations, but no existing Victor Aguiar theorem specifically for a continuum of commodity labels. The book should therefore not describe this extension as previously formalized work without a more precise source pointer.
+The proposition combines the finite Afriat certificate with Riesz duality
+and Banach–Alaoglu. The [Lean proof](../../formal/mel/Textbook/Continuum.lean)
+takes the positive weak dual formulation as its starting point. The
+observations enter the finite test through expenditures. The bounds and
+attainment argument hold on the original space of baskets. The identification
+of Radon measures with positive continuous linear functionals is the
+representation used to interpret the result.
 
 ## 4. Neighborhood cross-price elasticities
 
@@ -239,7 +243,10 @@ The accompanying Lean narrative map checks four structural claims about the sect
 3. the empirical finding depends on an empirical input;
 4. analytic results and model assumptions do not depend on later empirical evidence.
 
-That check does **not** verify the empirical estimates, the prose, the unformalized local-diversion calculus, or the functional-analytic Afriat proposition. Those remain separately auditable mathematical and empirical claims.
+The [diversion proof](../../formal/mel/Textbook/Neighborhoods.lean) derives
+the changes in market shares from winner sets. The [continuum Afriat proof](../../formal/mel/Textbook/Continuum.lean)
+establishes regularity and attainment. Empirical estimates and their
+interpretation require a separate review.
 
 ## 9. Claims the textbook should avoid
 

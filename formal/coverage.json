@@ -70,7 +70,7 @@
       "weakest_assumptions": "Positive original prices, at least one good, asymmetric and strictly increasing preference function, and demand at the original and compensated budgets. Positivity of the new price is not consumed by the inequality proof.",
       "module": "Econ803.Consumer.RevealedPreference",
       "declaration": "Econ803.Consumer.compensated_law_of_demand",
-      "missing_bridge": "The manuscript's strict inequality for unequal single-valued WARP demand requires a separate exact bridge from its WARP convention."
+      "missing_bridge": "The strict and differential versions are checked separately in mel/Textbook/Slutsky.lean."
     },
     {
       "id": "C02-RATIONAL-WARP",
@@ -142,7 +142,7 @@
       "weakest_assumptions": "A nonempty admissible price set P; exact attained minimization over a price-independent upper-contour set only for prices in P; membership of the scaled price or convex combination only for the corresponding conclusion.",
       "module": "Econ803.Consumer.Duality",
       "declaration": "Econ803.Consumer.expenditure_homogeneous; Econ803.Consumer.expenditure_concave; Econ803.Consumer.hicksian_bundle_is_supergradient",
-      "missing_bridge": "Existence/continuity of the expenditure value and differentiable Shephard/Roy/Slutsky corollaries remain analytic targets."
+      "missing_bridge": "See mel/Textbook/Hicksian.lean, Envelope.lean and Restrictions.lean for the compact budget arguments, duality and smooth price derivatives."
     },
     {
       "id": "C03-AFRIAT",
@@ -161,24 +161,24 @@
       "rank": 1,
       "topic": "Revealed preference",
       "book_ref": "Chapter 3 and Appendix C, WGARP and coherent CMU",
-      "status": "verified-imported",
-      "scope": "The pinned finite-data Theorem 1 proves the five adjacent equivalences among asymmetric continuous preference-function rationalization, a finite coherent-CMU normal form, a skew-symmetric matrix/simplex CMU normal form, WGARP, pairwise Afriat feasibility, and pairwise Varian feasibility.",
-      "weakest_assumptions": "Finite nonempty observations; at least two goods; strictly positive prices; nonzero nonnegative observed bundles; the exact finite and matrix/simplex CMU structures defined by the pinned WGARP project.",
-      "module": "Econ803.Consumer.CoalitionalMultiUtility",
-      "declaration": "Econ803.Consumer.finite_wgarp_cmu_characterization",
-      "missing_bridge": "Relate the imported finite and matrix/simplex CMU normal forms to the manuscript's broader hyperspace formulation of arbitrary compact coalition structures; the local theorem deliberately does not claim this type-level equivalence."
+      "status": "verified-local",
+      "scope": "WGARP is equivalent to continuous asymmetric strictly increasing preference rationalization, continuous strictly increasing coherent CMU, a skew-symmetric continuous coherent CMU with strictly increasing concave agents, and the pairwise Afriat and Varian tests. The proof constructs compact coalitions of continuous utilities on the nonnegative orthant and a compact family in the Hausdorff topology.",
+      "weakest_assumptions": "Finite observations, at least two goods, strictly positive prices, nonzero nonnegative purchases and wealth equal to observed expenditure. Repeated purchases and empty datasets are allowed.",
+      "module": "Econ803.Consumer.CompactCMUCharacterizations",
+      "declaration": "Econ803.Consumer.wgarp_and_coherent_cmu; Econ803.Consumer.full_wgarp_cmu_characterization",
+      "missing_bridge": null
     },
     {
       "id": "C03-WARP-CMU",
       "rank": 2,
       "topic": "Revealed preference",
       "book_ref": "Chapter 3 and Appendix C, WARP and strict coherent CMU",
-      "status": "cited-only",
-      "scope": "WARP is characterized by asymmetric strictly star-concave preference functions and the corresponding strict coherent-CMU representations.",
-      "weakest_assumptions": "Finite nonempty observations; at least two goods; strictly positive prices; nonzero nonnegative observed bundles; the cited theorem's exact strict star-concavity and strict-concavity conventions.",
-      "module": null,
-      "declaration": null,
-      "missing_bridge": "The pinned WGARP package contains no WARP or strict-star-concavity theorem; freeze those definitions and formalize the separate strict representation argument before claiming Lean coverage."
+      "status": "verified-local",
+      "scope": "WARP is equivalent to continuous asymmetric strictly star-concave preference rationalization, continuous strictly star-concave coherent CMU, and a skew-symmetric continuous coherent CMU with strictly increasing strictly concave agents. The proof constructs strict pairwise utilities and verifies the compact coalition representation.",
+      "weakest_assumptions": "Finite observations, at least two goods, strictly positive prices, nonzero nonnegative purchases and wealth equal to observed expenditure. Repeated purchases and empty datasets are allowed.",
+      "module": "Econ803.Consumer.CompactCMUCharacterizations",
+      "declaration": "Econ803.Consumer.warp_and_strict_coherent_cmu; Econ803.Consumer.full_warp_cmu_characterization",
+      "missing_bridge": null
     },
     {
       "id": "C05-EU-FINITE",
@@ -190,7 +190,7 @@
       "weakest_assumptions": "Finite nonempty prize space, all lotteries, complete/transitive preference, independence, mixture continuity.",
       "module": null,
       "declaration": null,
-      "missing_bridge": "Build a simplex API and the affine representation theorem; a statement skeleton is not counted."
+      "missing_bridge": "Checked separately in mel/Textbook/ExpectedUtility.lean and AffineLottery.lean, including the case of complete indifference."
     },
     {
       "id": "C05-FOSD",
@@ -202,7 +202,7 @@
       "weakest_assumptions": "Finite preordered prize space, nonnegative coupling with the stated marginals and monotone support.",
       "module": "Econ803.Uncertainty.FiniteDominance",
       "declaration": "Econ803.Uncertainty.monotoneCoupling_implies_expectedUtility_order",
-      "missing_bridge": "Prove the finite one-dimensional equivalence between CDF dominance and existence of a monotone coupling; general measures remain separate."
+      "missing_bridge": "Checked separately in mel/Textbook. Risk.lean and Quantiles.lean cover finite and general distributions, including the strict comparison."
     },
     {
       "id": "C05-RISK-DATA",
@@ -211,10 +211,10 @@
       "book_ref": "Chapter 5, finite-data risk aversion",
       "status": "cited-only",
       "scope": "Feasibility test for risk-averse expected-utility rationalization.",
-      "weakest_assumptions": "Must be frozen from the cited Polisson-Quah-Renou theorem.",
+      "weakest_assumptions": "Finite observations, positive prices, interior consumption and a common full support probability vector.",
       "module": null,
       "declaration": null,
-      "missing_bridge": "Exact source theorem and boundary/interior KKT convention."
+      "missing_bridge": "Checked separately in mel/Textbook. RiskTest.lean proves both directions for interior contingent consumption, including ties."
     },
     {
       "id": "C06-GORMAN",
@@ -226,7 +226,7 @@
       "weakest_assumptions": "Differentiable Gorman-form indirect utilities with a common positive wealth slope and Roy conditions.",
       "module": null,
       "declaration": null,
-      "missing_bridge": "Formalize Roy's identity or state the demand-level affine special case."
+      "missing_bridge": "Checked separately in mel/Textbook/Gorman.lean under the stated Roy identity, with aggregation in Comparisons.lean."
     },
     {
       "id": "C07-LOGIT-IIA",
@@ -250,7 +250,7 @@
       "weakest_assumptions": "Finite alternatives, integrable shocks, almost-sure unique maximizer; differentiability at the target index.",
       "module": null,
       "declaration": null,
-      "missing_bridge": "Measure-theoretic interchange/envelope infrastructure."
+      "missing_bridge": "Checked separately in mel/Textbook. WDZ.lean derives the gradient and the Jacobian restrictions from strict winners almost surely and finite first moments."
     },
     {
       "id": "C08-FIRM-DUALITY",
@@ -262,7 +262,7 @@
       "weakest_assumptions": "A nonempty admissible price set P; exact attained maximization over a price-independent production set only for prices in P; scaled-price or mixture membership only where used; positive prices only for efficiency.",
       "module": "Econ803.Firm.Profit",
       "declaration": "Econ803.Firm.profit_homogeneous; Econ803.Firm.profit_convex; Econ803.Firm.profit_maximizer_is_subgradient; Econ803.Firm.profit_maximizer_is_efficient",
-      "missing_bridge": "Topological conditions guaranteeing finite attained profit and differentiable Hotelling supply."
+      "missing_bridge": "Checked separately in mel/Textbook. Technology.lean, Supply.lean, Cost.lean and Envelope.lean cover profit, cost and the price derivatives."
     },
     {
       "id": "C09-PARTIAL-EQUILIBRIUM",
@@ -274,7 +274,7 @@
       "weakest_assumptions": "Exact endpoint, curvature, and tail conditions from the chapter's assumption box.",
       "module": null,
       "declaration": null,
-      "missing_bridge": "Intermediate-value and strict-monotonicity assembly after the assumptions are frozen."
+      "missing_bridge": "Checked separately in mel/Textbook. Partial.lean proves existence and uniqueness. Surplus.lean and Decentralization.lean handle welfare and transfers."
     },
     {
       "id": "C10-FIRST-WELFARE",
@@ -298,19 +298,19 @@
       "weakest_assumptions": "Convex preferences/technology plus the exact closedness, properness, and cheaper-bundle assumptions selected for Appendix B.",
       "module": null,
       "declaration": null,
-      "missing_bridge": "Separation theorem and positive-price upgrade."
+      "missing_bridge": "Checked separately in mel/Textbook. OrdinalWelfare.lean and Welfare.lean construct support, balance incomes and apply the cheaper bundle condition. SmoothWelfare.lean covers the interior and attention results."
     },
     {
       "id": "C11-EXISTENCE",
       "rank": 3,
       "topic": "General equilibrium",
       "book_ref": "Chapter 11, Brouwer existence; appendix thm:ge-existence-kakutani",
-      "status": "cited-only",
+      "status": "future-target",
       "scope": "Analytic finite pure exchange existence: the main chapter uses a continuous capped demand function and Brouwer; Appendix B retains the convex preference correspondence proof using Kakutani.",
       "weakest_assumptions": "Finite consumers, nonnegative Euclidean consumption, strictly positive individual endowments, continuous complete transitive strongly monotone preferences. Strict convexity is sufficient for the main function proof; ordinary convexity suffices for the appendix correspondence proof.",
       "module": null,
       "declaration": null,
-      "missing_bridge": "The manuscript supplies the analytic boundary demand, cap removal and clearing proofs. Neither Brouwer nor Kakutani nor the economic existence theorem is locally Lean verified; the new narrative map checks only declared dependency order and explicit logical contracts."
+      "missing_bridge": "Checked separately in mel/Textbook/Walrasian.lean. The correspondence proof and the continuous demand proof share the economic clearing argument."
     },
     {
       "id": "C11-REGULARITY",
@@ -322,7 +322,7 @@
       "weakest_assumptions": "Differentiability near the equilibrium and nonsingular reduced Jacobian.",
       "module": null,
       "declaration": null,
-      "missing_bridge": "Specialize Mathlib's inverse function theorem to the normalized price chart."
+      "missing_bridge": "Checked separately in mel/Textbook/EquilibriumTests.lean using the inverse function theorem."
     },
     {
       "id": "C11-GROSS-SUBSTITUTES",
@@ -334,7 +334,7 @@
       "weakest_assumptions": "Continuity, homogeneity, Walras' law, positive normalized prices, exact strict-GS or irreducibility convention.",
       "module": null,
       "declaration": null,
-      "missing_bridge": "Formal maximum-relative-price contradiction."
+      "missing_bridge": "Checked separately in mel/Textbook/EquilibriumTests.lean by a minimum price ratio argument."
     },
     {
       "id": "C11-SMD",
@@ -402,11 +402,11 @@
       "topic": "Matching",
       "book_ref": "Chapter 14, top trading cycles",
       "status": "future-target",
-      "scope": "Termination, Pareto efficiency, and unique core allocation in a strict housing market.",
+      "scope": "Termination, Pareto efficiency, competitive support and uniqueness in the strong core with one house per agent and strict rankings.",
       "weakest_assumptions": "Finite agents/houses, bijective ownership, strict complete preferences, fixed blocking convention.",
       "module": null,
       "declaration": null,
-      "missing_bridge": "Cycle removal induction and core uniqueness."
+      "missing_bridge": "Checked separately in mel/Textbook. Housing.lean and StrongCore.lean derive termination, Pareto efficiency, price support and strong core uniqueness from strict rankings."
     }
   ]
 }

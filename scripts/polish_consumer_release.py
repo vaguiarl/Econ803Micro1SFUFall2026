@@ -351,7 +351,16 @@ e(p,v(p,w))&=w.
  with single-valued choice and strict concavity,
  SARP replaces GARP and the Afriat inequalities become strict.
  The two results are parallel but answer different rationalizability questions.""",
-        r"""The preceding section used GARP to characterize weak rationalization, allowing ties in observed choice.
+        r"""Section\begin_inset space ~
+\end_inset
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:afriat-data"
+nolink "false"
+
+\end_inset
+ used GARP to characterize rationalization allowing ties in observed choice.
  SARP is the acyclicity condition associated with strict or unique rationalization.
  The exact equivalence depends on how duplicate observed bundles and strict choice are treated, so this section states the condition without claiming that merely replacing every Afriat inequality by a strict one is sufficient.""",
     ),
@@ -449,17 +458,20 @@ Taking the minimum proves
 
 : such limits need not exist or be independent of the approximating sequence.""",
         r"""Proof record.
- This is Debreu's continuous-utility theorem specialized to the Euclidean orthant; see
+ For the continuous utility theorem on the Euclidean orthant, see
 \begin_inset CommandInset citation
 LatexCommand citep
 key "debreu1959"
 literal "false"
 
 \end_inset
+
 .
- The orthant is second countable, separable, and connected, and a continuous total preorder on this space satisfies the theorem's topological hypotheses.
- The published proof constructs an order-dense countable family of indifference classes, assigns compatible real values to those classes, and extends the assignment continuously to the whole space.
- We rely on that theorem here rather than reproduce its topological construction.
+ The orthant is second countable,
+ separable,
+ and connected,
+ and a continuous total preorder on this space satisfies the theorem's topological hypotheses.
+ The Lean proof in OrderUtility first identifies each indifference class with a single point. It then assigns real scores to the ordered classes so that the score varies continuously with the bundle. The same construction works on any separable connected space with closed upper and lower contours.
  An arbitrary limit of a utility defined only on 
 \begin_inset Formula $\mathbb{Q}^{L}$
 \end_inset

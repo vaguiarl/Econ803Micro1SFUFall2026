@@ -3,6 +3,10 @@ import Econ803.Choice.WARP
 import Econ803.Consumer.Demand
 import Econ803.Consumer.RevealedPreference
 import Econ803.Consumer.CoalitionalMultiUtility
+import Econ803.Consumer.CompactCoalitions
+import Econ803.Consumer.MatrixCoalitions
+import Econ803.Consumer.StrictPairUtilities
+import Econ803.Consumer.CompactCMUCharacterizations
 import Econ803.Consumer.Duality
 import Econ803.Uncertainty.FiniteDominance
 import Econ803.DiscreteChoice.Logit

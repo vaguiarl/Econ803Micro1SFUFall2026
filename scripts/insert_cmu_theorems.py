@@ -437,8 +437,7 @@ Formalization Record and Boundaries
 
 \begin_layout Description
 CT-RP-CMU-SINGLETON.
- Textbook proof complete; local Lean target.
- The exact singleton reduction is elementary and introduces no compactness machinery beyond the singleton case.
+ The Lean proof in ChoiceTests verifies compactness and coherence for the singleton family. Both extrema reduce to a utility difference, so the two demand sets coincide even when there are ties.
 \end_layout
 
 \begin_layout Description
@@ -450,8 +449,12 @@ CT-RP-CMU-CLD.
 
 \begin_layout Description
 CT-RP-WGARP-CMU and CT-RP-WARP-CMU.
- Cited theorems, not yet Lean complete.
- A complete formalization requires the pairwise Afriat construction, compact-open and Hausdorff topology, coherence, and the strict-rationalization dependencies.
+ Lean proves that the six conditions in Theorem C.1 are equivalent.
+ It separately proves the equivalence of the four conditions in Theorem C.2.
+ The file \begin_inset Formula $\texttt{CompactCMUCharacterizations}$\end_inset
+ covers both results for finite data,
+ including the construction of compact coherent coalitions
+ and the strict rationalization under WARP.
 \end_layout
 
 \begin_layout Standard

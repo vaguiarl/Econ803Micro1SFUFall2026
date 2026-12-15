@@ -104,6 +104,18 @@ PY
 printf 'Building the textbook library and pinned WGARP dependency...\n'
 (cd "$formal_dir" && lake build)
 
+# Elaborate the same two budget tests with both dataset types. The WGARP
+# dataset carries two extra premises, so keep the two toolchains isolated.
+sed -e '/^import MathEconLib.RevealedPreference.Basic$/d' \
+    -e 's/^open MathEconLib.RevealedPreference$/open WGARP/' \
+    "$formal_dir/mel/Textbook/PairTests.lean" >> "$coverage_check"
+cat >> "$coverage_check" <<'LEAN'
+open Textbook.Pairs
+variable {L : ℕ} {T : Type*} (D : WGARP.Dataset L T)
+example : WeakPairs D ↔ WGARP.WGARP D := Iff.rfl
+example : StrictPairs D ↔ Econ803.Consumer.CMU.WARP D := Iff.rfl
+LEAN
+
 printf 'Typechecking every verified coverage declaration...\n'
 (cd "$formal_dir" && lake env lean "$coverage_check") >/dev/null
 
@@ -191,5 +203,7 @@ PY
 printf 'PASS: Lean builds; coverage declarations exist and are audited; axioms are whitelisted.\n'
 
 printf 'Checking the MathEconLib textbook proofs and statement index...\n'
-python3 "$formal_dir/mel/check.py"
-python3 "$formal_dir/scripts/statement_map.py"
+python3 "$formal_dir/mel/check.py" --compact
+printf 'Checking the student exercise in the introduction...\n'
+(cd "$formal_dir/mel" && lake env lean Study.lean)
+python3 "$formal_dir/scripts/statement_map.py" --require-complete

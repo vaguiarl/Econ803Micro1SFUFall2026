@@ -731,4 +731,24 @@ theorem replica_in_order :
       (step.verification == .assumption)) = true := by
   decide
 
+/-- The introduction distinguishes a selection from the whole demand set.
+This check concerns the order of exposition. Textbook.BreadLimit checks
+the economic implications in the MathEconLib project. -/
+def studyMap : List Step := [
+  ⟨1, "Divisible goods, product utility, budget inequality and shelf limit", .assumption, []⟩,
+  ⟨2, "A positive bread price and positive wealth", .assumption, []⟩,
+  ⟨3, "A feasible selection for every nonnegative limit", .localLean, [1, 2]⟩,
+  ⟨4, "Compare the selection with every other affordable bundle in stock", .localLean, [1, 2, 3]⟩,
+  ⟨5, "A positive limit makes this the only optimum", .localLean, [1, 2, 4]⟩,
+  ⟨6, "With an empty shelf every feasible bundle is optimal", .localLean, [1]⟩,
+  ⟨7, "Zero and full expenditure can both be optimal", .localLean, [2, 6]⟩,
+  ⟨8, "The selection does not exhaust demand at a zero limit", .textbookProof, [4, 7]⟩
+]
+
+theorem study_in_order :
+    idsIncrease studyMap = true ∧ dependenciesPrecede studyMap = true ∧
+    studyMap.all (fun step => step.dependencies.isEmpty ==
+      (step.verification == .assumption)) = true := by
+  decide
+
 end Econ803.BookNarrative

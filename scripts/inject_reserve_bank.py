@@ -193,9 +193,10 @@ def render(problems: list[ReserveProblem], weekly: dict[str, str]) -> str:
         pdf_metadata(),
         layout(
             "Standard",
-            "These question-only problems are cleaned and independently checked descendants of older Western/UWO and SFU assessments. Each begins with hand-solvable work and then supplies a controlled formal or computational scale-up. They supplement, rather than replace, the end-of-chapter problem sets. Solutions and source provenance are kept in the private instructor handbook.",
+            "Use this collection for a second pass through the material. Problems R001 to R010 extend the weekly sets. For a longer exam problem in production, try R011. Problems R012 to R015 cover partial equilibrium, from a continuum of traders to demand estimation.",
         ),
     ]
+    from inject_problem_sets import lyx_inline as book_inline
     previous_topic: str | None = None
     for problem in problems:
         if problem.topic != previous_topic:
@@ -214,7 +215,8 @@ def render(problems: list[ReserveProblem], weekly: dict[str, str]) -> str:
         parts.append(ert_command("end{samepage}"))
         for paragraph in problem.paragraphs:
             cleaned = paragraph.replace("**", "")
-            parts.append(layout("Exercise*", lyx_inline(cleaned)))
+            inline = book_inline if problem.label == "Advanced" else lyx_inline
+            parts.append(layout("Exercise*", inline(cleaned)))
     parts.append(marker(END))
     return "\n".join(parts)
 
@@ -251,6 +253,22 @@ def main() -> None:
     problems = parse_bank()
     weekly = parse_map({problem.identifier for problem in problems})
     original = BOOK.read_text(encoding="utf-8")
+    from book_edition import BANK, load
+    from dataclasses import replace
+    from inject_problem_sets import parse_advanced_plan, parse_problem_bank
+    edition = load(original)
+    problems = [replace(p, paragraphs=tuple(edition.prose(x) for x in p.paragraphs))
+                for p in problems]
+    plan = parse_advanced_plan(BANK / "ADVANCED_PRACTICE_PLAN.tsv",
+                               parse_problem_bank(BANK / "PROBLEM_BANK.md"))
+    placement = {edition.numbers[x.strip()]: ps for ps, fields in plan.items()
+                 for field in fields for x in field.split(",") if x.strip()}
+    for problem in edition.moved:
+        week = placement[problem.identifier]
+        topic = {"PS08": "Production", "PS09": "Partial equilibrium"}[week]
+        problems.append(ReserveProblem(problem.identifier, problem.level,
+                                       problem.title, topic, problem.paragraphs))
+        weekly[problem.identifier] = week
     revised = replace_or_insert(original, render(problems, weekly))
     if args.check:
         if original != revised:

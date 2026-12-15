@@ -36,20 +36,21 @@ class GeneralEquilibriumRevision(unittest.TestCase):
         self.assertLess(body.index("Existence through a continuous price map"), body.index("One consumer and one producer"))
         self.assertLess(body.index("What equilibrium observations can reveal"), body.index(ge.heading("Section", "Problems")))
 
-    def test_all_stable_ge_problems_live_at_chapter_end(self):
+    def test_general_equilibrium_has_one_sequence_including_the_replica_problem(self):
         start = self.source.index(ge.heading("Chapter", "General Equilibrium"))
         end = self.source.index(ge.heading("Part", "Advanced Equilibrium Applications"), start)
         body = self.source[start:end]
         ids = re.findall(r"\\series bold\nProblem ((?:11|12|13)\.A?[0-9]+) \[", body)
-        self.assertEqual(len(ids), 19)
-        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(ids, [f"11.{n}" for n in range(1, 21)])
+        self.assertIn("Problem 11.13 [Core]. Which growers can block?", body)
+        self.assertNotIn("\\begin_layout Subsection*\nAnswers\n", body)
         self.assertNotIn("Problem 16.A", body)
 
     def test_main_and_appendix_assumption_scopes_are_separate(self):
         self.assertIn("strictly convex and strongly monotone", ge.EXISTENCE)
         self.assertIn("continuous, convex and strongly monotone", ge.APPENDIX)
         self.assertIn("Demand need not be unique", ge.APPENDIX)
-        self.assertIn("not claimed as locally Lean verified", ge.APPENDIX)
+        self.assertIn("The Lean file FixedPoints checks both fixed point theorems", ge.APPENDIX)
         self.assertIn("app:ge-existence", ge.EXISTENCE)
         for token in ("thmstar:walrasian-existence", "thmfull:walrasian-existence", "thm:ge-existence-kakutani"):
             position = self.source.index('name "' + token + '"')

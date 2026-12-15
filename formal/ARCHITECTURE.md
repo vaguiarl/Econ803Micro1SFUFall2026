@@ -33,32 +33,103 @@ value. The file derives the household inequalities and proves the result
 for exchange and for production. For coalitions, sum over their members
 and use their own endowments.
 
-## An unfinished argument
+## What can be proved once?
 
-The [price map](mel/Textbook/Prices.lean) sends the simplex into itself.
-At a fixed point, write each positive part of excess demand as `aᵢ` and their
-sum as `S`. The fixed point gives `aᵢ = S pᵢ`. Multiplying by each excess
-demand and summing gives `∑ aᵢ² = S (p · z) ≤ 0`. Every shortage vanishes.
-With strictly positive prices and budget exhaustion, every market clears.
+**The same bundle solves two problems.** At an optimum, local nonsatiation
+rules out spending less for the same utility. The converse uses continuity
+to contract a bundle that beats the target. Keep both arguments at the
+level of [sets of maximizers](mel/Textbook/Duality.lean). This preserves
+ties and gives [Hicksian existence and duality](mel/Textbook/Hicksian.lean)
+without imposing smoothness. The contraction argument also helps
+[remove a cap](mel/Textbook/Truncation.lean) in general equilibrium.
 
-This calculation assumes a fixed point. To complete the existence result,
-check the domain and continuity of the actual excess demand on the chosen
-simplex, supply the fixed point argument and justify the price conditions
-used for equality. In particular, demand at zero prices requires attention.
+**One supporting price calculation.** A cost minimizing bundle gives an
+upper bound on expenditure at any other prices. A profit maximizing plan
+gives a lower bound on profit. At a differentiability point, the same
+[linear support argument](mel/Textbook/Envelope.lean) identifies either
+optimizer with the gradient. The shared Hessian calculation gives symmetry.
+The signs follow from the [law of supply](mel/Textbook/Supply.lean)
+and the compensated law of demand. Only [the Slutsky identity](mel/Textbook/Restrictions.lean)
+needs the extra step of varying wealth with expenditure.
 
-## Next proof obligations
+**Two existence proofs with one economic conclusion.** A constant objective
+makes every affordable bundle optimal. Thus upper hemicontinuity of
+[capped demand](mel/Textbook/CappedDemand.lean) also gives it for
+[budgets](mel/Textbook/BudgetContinuity.lean). A small contraction gives
+lower hemicontinuity even when a price is zero. From here choose a route.
 
-* **Expected utility.** Derive an affine representation from an order on the
-  finite lottery simplex with continuity and independence. Treat universal
-  indifference separately. Prove uniqueness up to positive affine changes.
-  The current [dominance proof](mel/Textbook/Risk.lean) takes utility as given.
-* **Comparative statics.** State the differentiability and interior conditions
-  where the book uses Roy's identity or Slutsky derivatives. A supporting
-  inequality by itself need not yield an ordinary derivative.
-* **Second welfare theorem.** Separate a feasible efficient allocation from
-  improvements. Establish the price support and explain which assumptions
-  turn a quasi equilibrium into individual optimality. Keep the quasilinear
-  transfer calculation separate from this general result.
+| Preferences | Fixed point variables | Lean entry |
+|---|---|---|
+| Strictly quasiconcave utility | Prices alone, using continuity of unique demand | `via_brouwer` |
+| Convex upper contours | Prices and chosen bundles, allowing ties | `ordinalUtility` and `via_kakutani` |
+
+Both routes call `from_price_update` in [Walrasian](mel/Textbook/Walrasian.lean).
+If `a` is the positive part of excess demand and `S` its sum, a fixed
+point gives `a = S p`. Affordability implies `∑ aᵢ² = S (p · z) ≤ 0`.
+All shortages vanish. Each consumer therefore lies strictly below the
+cap. Remove it, rule out free goods by strict monotonicity and use
+budget exhaustion to turn weak market inequalities into equalities.
+
+## A price that supports an allocation
+
+What prevents all households from gaining at once? In the
+[second welfare theorem](mel/Textbook/Welfare.lean), combine feasible
+production with bundles that each household weakly prefers. Call the
+resources left over after consumption the slack. The proposed allocation
+leaves zero slack. If every good had strictly positive slack, local
+nonsatiation would let one household improve and leave the others no
+worse off. Efficiency rules that out.
+
+The [production argument](mel/Textbook/Technology.lean) separates this
+convex set from the strictly positive orthant. The resulting price supports
+each firm’s plan and minimizes the bill for each household’s utility level.
+This gives a quasi equilibrium. Suppose a household could afford a strictly
+preferred bundle. Mix in a little of a strictly cheaper bundle. Continuity
+preserves the strict preference while the bill falls below the minimum.
+That contradiction is the step from support to demand.
+
+| Where the argument is used | What is reused |
+|---|---|
+| [Rankings and transfers](mel/Textbook/OrdinalWelfare.lean) | The [continuous ranking](mel/Textbook/Ordinal.lean) from the existence proof, without its strong monotonicity hypothesis |
+| [Interior allocations and inattention](mel/Textbook/SmoothWelfare.lean) | Apply the same separation to feasible directions. Each household’s gradient and perceived price vector must lie on the same ray. |
+| [Production costs](mel/Textbook/Cost.lean) | A technology target plays the role of a utility level in the Hicksian problem. The same envelope argument gives conditional demands and their price effects. |
+| [Partial equilibrium](mel/Textbook/Partial.lean) | One increasing marginal schedule works for supply and for demand after changing signs. The same cutoff handles a firm that stays idle and a household that buys nothing. |
+
+## What can move between projects?
+
+For a dataset with prices and purchases indexed by observation, the two
+libraries use the same signed expenditure gap. WGARP also requires at least
+two goods and nonzero purchases. [PairTests](mel/Textbook/PairTests.lean)
+expresses both tests on the common fields. The audit compiles the same
+source against both interfaces, changing only the import and namespace,
+then checks definitional equality with WGARP and the strict WARP predicate.
+The [full characterization](Econ803/Consumer/CompactCMUCharacterizations.lean)
+uses WGARP’s pairwise certificates and minimax theorem. The same
+[matrix construction](Econ803/Consumer/MatrixCoalitions.lean) handles
+strict and weak utility comparisons. Only the [strict pair
+construction](Econ803/Consumer/StrictPairUtilities.lean) needs new curvature.
+
+The same design keeps the economic inputs explicit in other chapters.
+
+* The [portfolio](mel/Textbook/RiskDemand.lean) and [risk data](mel/Textbook/RiskTest.lean)
+  arguments use supporting slopes. Differentiability pins down the slope in
+  the portfolio problem. At a kink equal consumption levels may support
+  different slopes in different observations.
+* The [continuum goods proof](mel/Textbook/Continuum.lean) feeds a finite
+  matrix of bills to the library’s GARP theorem. The choice set still
+  contains arbitrary positive elements of the weak dual. A positive price
+  floor bounds their norm and weak star compactness gives attainment.
+* [Shannon choice](mel/Textbook/Shannon.lean) uses MathEconLib’s finite
+  probability distributions. The Gibbs bound handles zero probabilities.
+  The converse restricts deviations to the active actions.
+* [Compact lotteries](mel/Textbook/CompactLottery.lean) use Mathlib’s weak
+  topology on probability laws. [Quantiles](mel/Textbook/Quantiles.lean)
+  couple distributions with atoms. The [surplus proof](mel/Textbook/WDZ.lean)
+  derives the choice gradient under almost sure uniqueness.
+* The [housing algorithm](mel/Textbook/Housing.lean) adapts the cycle
+  routine in the author’s matching project. The [strong core proof](mel/Textbook/StrongCore.lean)
+  uses removal stages twice. Earlier houses cost more. The first stage where
+  another allocation differs supplies a blocking coalition.
 
 ## Maintain the correspondence
 

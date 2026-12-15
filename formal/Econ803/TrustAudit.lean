@@ -29,6 +29,40 @@ rejected.
 #print axioms Econ803.Consumer.finite_Afriat_constructive
 #print axioms Econ803.Consumer.compensated_law_of_demand
 #print axioms Econ803.Consumer.finite_wgarp_cmu_characterization
+#print axioms Econ803.Consumer.CMU.diff_continuous
+#print axioms Econ803.Consumer.CMU.lower_attained
+#print axioms Econ803.Consumer.CMU.lower_le
+#print axioms Econ803.Consumer.CMU.lower_continuous
+#print axioms Econ803.Consumer.CMU.value_attained
+#print axioms Econ803.Consumer.CMU.lower_le_value
+#print axioms Econ803.Consumer.CMU.value_self
+#print axioms Econ803.Consumer.CMU.asymmetric
+#print axioms Econ803.Consumer.CMU.increasing
+#print axioms Econ803.Consumer.CMU.strictStarConcave
+#print axioms Econ803.Consumer.CMU.agent_continuous
+#print axioms Econ803.Consumer.CMU.row_continuous
+#print axioms Econ803.Consumer.CMU.matrixFamily_value
+#print axioms Econ803.Consumer.CMU.matrixFamily_coherence
+#print axioms Econ803.Consumer.CMU.matrixFamily_members
+#print axioms Econ803.Consumer.CMU.matrixFamily_continuous
+#print axioms Econ803.Consumer.CMU.matrixFamily_skew
+#print axioms Econ803.Consumer.CMU.matrixFamily_rationalizes
+#print axioms Econ803.Consumer.CMU.agent_increasing
+#print axioms Econ803.Consumer.CMU.agent_concave
+#print axioms Econ803.Consumer.CMU.agent_strictConcave
+#print axioms Econ803.Consumer.CMU.strict_matrix
+#print axioms Econ803.Consumer.CMU.hausdorff_compact
+#print axioms Econ803.Consumer.CMU.preference_of_coherent
+#print axioms Econ803.Consumer.CMU.coherent_of_concave
+#print axioms Econ803.Consumer.CMU.coherent_of_strictConcave
+#print axioms Econ803.Consumer.CMU.wgarp_of_preference
+#print axioms Econ803.Consumer.CMU.warp_of_preference
+#print axioms Econ803.Consumer.CMU.skew_of_wgarp
+#print axioms Econ803.Consumer.CMU.skew_of_warp
+#print axioms Econ803.Consumer.full_wgarp_cmu_characterization
+#print axioms Econ803.Consumer.full_warp_cmu_characterization
+#print axioms Econ803.Consumer.wgarp_and_coherent_cmu
+#print axioms Econ803.Consumer.warp_and_strict_coherent_cmu
 #check Econ803.Consumer.IsExpenditureValue
 #check Econ803.Consumer.IsSupergradientOn
 #print axioms Econ803.Consumer.expenditure_homogeneous
@@ -95,3 +129,4 @@ rejected.
 #print axioms Econ803.BookNarrative.bakery_order
 #print axioms Econ803.BookNarrative.margins_in_order
 #print axioms Econ803.BookNarrative.replica_in_order
+#print axioms Econ803.BookNarrative.study_in_order

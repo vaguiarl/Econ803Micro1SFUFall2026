@@ -1,6 +1,8 @@
 name = "Textbook"
 version = "0.1.0"
 defaultTargets = ["Textbook"]
+# The textbook imports both ordinary mathlib files and module system libraries.
+allowNonModules = true
 
 [leanOptions]
 autoImplicit = false
@@ -12,3 +14,8 @@ name = "Textbook"
 name = "matheconlib"
 git = "https://github.com/matheconlib/matheconlib.git"
 rev = "e32922f1c700f7a0f2571e6cf13a1be5fd5adbe5"
+
+[[require]]
+name = "fixed-point-theorems"
+git = "https://github.com/harfe/fixed-point-theorems-lean4.git"
+rev = "93a3eed3364281a9dbf9652bb52356a8db65057c"

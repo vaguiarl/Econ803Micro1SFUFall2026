@@ -3191,7 +3191,7 @@ Input substitution in a multi-input firm
 \series bold
 Chapter use case.\series default
  Seed: Problem 9.1. Fixed: all unlisted primitives and assumptions. Scaled: the input dimension from two to \begin_inset Formula $L$\end_inset
-, with the output target and technology family fixed. Tool: Codex + Python; Lean for finite algebra. Verification: Recover the two-input cost benchmark; check Shephard derivatives, Hessian symmetry, negative semidefiniteness, and the homogeneity null direction; state the analytic assumptions not encoded in Lean.
+, with the output target and technology family fixed. Tool: Codex + Python + Lean. Verification: Recover the two-input cost benchmark. Check Shephard derivatives, Hessian symmetry, negative semidefiniteness, and the homogeneity null direction. Identify where the Lean proof uses attainment and smoothness of cost.
 \end_layout
 
 \begin_layout Exercise*
@@ -5847,7 +5847,7 @@ Housing allocation and coalitional stability
 \series bold
 Chapter use case.\series default
  Seed: Problem 15.3. Fixed: all unlisted primitives and assumptions. Scaled: the number of agents and houses from three to \begin_inset Formula $n$\end_inset
-. Tool: Codex + Python; Lean target. Verification: Recover the three-agent top-trading-cycles allocation; check permutation, individual rationality, Pareto comparisons, and coalition blocking by enumeration. Top trading cycles and housing-core claims remain future Lean targets.
+. Tool: Codex + Python + Lean. Verification: Recover the three-agent top-trading-cycles allocation. Check permutation, individual rationality, Pareto comparisons, and coalition blocking by enumeration. Lean verifies termination, strong core uniqueness, Pareto efficiency, and price support.
 \end_layout
 
 \begin_layout Exercise*

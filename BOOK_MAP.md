@@ -7,21 +7,21 @@ Generated from the LyX source by `scripts/book_map.pl`. Generated problems are c
 | The Classical Rational Consumer | Utility Maximization and Consumer Demand | 5 | 4 | 2 | 15 |
 | The Classical Rational Consumer | Duality, Comparative Statics, and Welfare | 1 | 22 | 3 | 14 |
 | The Classical Rational Consumer | Revealed Preference and Recoverability | 10 | 14 | 2 | 9 |
-| The Classical Rational Consumer | Choice Without Budget Geometry | 7 | 4 | 2 | 4 |
-| Risk, Stochastic Choice, and Attention | Expected Utility and Risk | 8 | 10 | 0 | 5 |
+| The Classical Rational Consumer | Choice Without Budget Geometry | 7 | 4 | 1 | 4 |
+| Risk, Stochastic Choice, and Attention | Expected Utility and Risk | 8 | 10 | 3 | 5 |
 | Risk, Stochastic Choice, and Attention | Stochastic Choice and Random Utility | 3 | 4 | 2 | 5 |
-| Risk, Stochastic Choice, and Attention | Limited Attention and Costly Information | 1 | 3 | 1 | 6 |
-| Aggregation and Markets | Aggregate Demand and Representative Consumers | 4 | 2 | 1 | 3 |
-| Production and Equilibrium | Theory of the Firm | 4 | 6 | 2 | 13 |
-| Production and Equilibrium | Competitive Markets and Partial Equilibrium | 4 | 4 | 0 | 13 |
-| Production and Equilibrium | General Equilibrium | 16 | 12 | 7 | 29 |
+| Risk, Stochastic Choice, and Attention | Limited Attention and Costly Information | 1 | 3 | 1 | 4 |
+| Aggregation and Markets | Aggregate Demand and Representative Consumers | 4 | 2 | 2 | 3 |
+| Production and Equilibrium | Theory of the Firm | 4 | 6 | 4 | 12 |
+| Production and Equilibrium | Competitive Markets and Partial Equilibrium | 4 | 4 | 5 | 9 |
+| Production and Equilibrium | General Equilibrium | 16 | 12 | 10 | 30 |
 | Advanced Equilibrium Applications | Niche Consumption and Product Space | 1 | 2 | 2 | 0 |
 | Advanced Equilibrium Applications | Sequential Trade | 3 | 1 | 1 | 4 |
-| Advanced Equilibrium Applications | Matching | 1 | 2 | 2 | 3 |
+| Advanced Equilibrium Applications | Matching | 1 | 2 | 3 | 3 |
 | Advanced Equilibrium Applications | Computable General Equilibrium | 1 | 0 | 0 | 6 |
-| Supplemental material | Additional Practice Reserve | 0 | 0 | 0 | 10 |
-| Mathematical appendices | Order Theory | 7 | 6 | 6 | 9 |
-| Mathematical appendices | Fixed Points and Equilibrium Existence | 0 | 4 | 0 | 0 |
+| Supplemental material | Additional Practice Reserve | 0 | 0 | 0 | 15 |
+| Mathematical appendices | Order Theory | 7 | 6 | 5 | 9 |
+| Mathematical appendices | Fixed Points and Equilibrium Existence | 0 | 4 | 2 | 0 |
 | Mathematical appendices | Technical Theorem Records | 0 | 2 | 0 | 0 |
 | Mathematical appendices | Glossary of Symbols | 0 | 0 | 0 | 0 |
 
@@ -123,7 +123,7 @@ Generated from the LyX source by `scripts/book_map.pl`. Generated problems are c
 ### Limited Attention and Costly Information
 
 - The Sparse-Max Decision Rule
-- Cobb--Douglas Sparse-Max Demand
+- Cobb–Douglas Sparse-Max Demand
 - Perceived Prices and Limited Attention
 - Rational Inattention: Choosing an Information Structure
 - A Gaussian Precision-Choice Illustration
@@ -256,6 +256,8 @@ Generated from the LyX source by `scripts/book_map.pl`. Generated problems are c
 - Abstract Choice and Order Foundations
 - Production and Competitive Markets
 - Equilibrium, Trade, and Computation
+- Production
+- Partial equilibrium
 
 ### Order Theory
 

@@ -44,7 +44,7 @@ theorem marshallian_to_hicksian (hn : LocallyNonsatiated u)
 
 /-- If a bundle exceeds the target, it still exceeds it after a sufficiently
 small proportional contraction. This also covers bundles on the boundary. -/
-private theorem contract_above_target
+theorem contract_above_target
     (hu : ContinuousOn u {y | Nonnegative y}) {y : Bundle L}
     (hy : Nonnegative y) (hyu : v < u y) :
     ∃ t : ℝ, 0 < t ∧ t < 1 ∧ v < u (t • y) := by

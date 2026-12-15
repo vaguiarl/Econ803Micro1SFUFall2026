@@ -434,9 +434,10 @@ def separator() -> str:
 
 def problem_layout(problem: Problem) -> str:
     parts: list[str] = []
+    end = "" if problem.title.endswith((".", "?", "!")) else "."
     heading = (
         "\\series bold\n"
-        + f"Problem {problem.identifier} [{problem.level}]. {problem.title}.\n"
+        + f"Problem {problem.identifier} [{problem.level}]. {problem.title}{end}\n"
         + "\\series default"
         + "\n\\begin_inset ERT\nstatus collapsed\n\n"
         + "\\begin_layout Plain Layout\n\n\\backslash\npar"
@@ -821,6 +822,10 @@ def main() -> None:
     group_path = args.groups or args.bank.with_name("BOOK_CHAPTER_GROUPS.tsv")
     groups = parse_book_chapter_groups(group_path, chapters) if group_path.exists() else None
     original = args.lyx.read_text(encoding="utf-8")
+    if groups is not None and args.bank.with_name("BOOK_REPLICATION.md").is_file():
+        from book_edition import project
+        edition = project(original, chapters, pathways, groups)
+        chapters, pathways = edition.chapters, edition.pathways
     revised = inject(original, chapters, pathways, groups)
     if args.check:
         if original != revised:
